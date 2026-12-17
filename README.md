@@ -197,6 +197,17 @@
 - 本机原有的 14:30 / 16:00 两个 DSH 定时任务已暂停；笔记本可以关机，已发布页面仍可打开。`publish_github.py` 是早期的本机推送脚本，仅保留作历史参考；GitHub Pages 现在只由 Actions 工作流部署，云端不需要本机保存的 GitHub token。
 - 云端测试运行（2026-12-17 22:51）确认 22/22 个数据源实时读取成功，并成功提交数据、部署 Pages。以后若个别数据源失败，程序会回退到仓库缓存并把来源写入页脚，不会编造数据。
 
+### 体积预警与邮件提醒
+
+`.github/workflows/storage-warning.yml` 每天 **18:00**（Asia/Shanghai）检查一次仓库体积（GitHub API 的 `size`，KB 换算为 MB）：
+
+- 达到 **300MB** 时创建 `[体积提醒]` Issue；达到 **700MB** 时创建 `[体积预警]` Issue。相同标题的 Issue 只创建一次（包括已关闭的），避免重复提醒。
+- Issue 会指派给 `yanghongliv8` 并在正文中 @ 仓库主人；真实阈值触发时，该工作流步骤会主动失败，让 GitHub 同时发送失败的工作流通知邮件。
+- 邮件由 **GitHub 自身通知系统**发送到账号绑定的邮箱，不需要额外服务；收不到时，请检查 GitHub 的 **Settings → Notifications → Email** 是否开启 Issues 和 Actions 通知。
+- 手动验证入口：仓库 **Actions → 云端体积预警 → Run workflow**；`simulate_mb` 可以模拟体积，`dry_run` 只记录不创建 Issue。
+- 2026-12-17 用 `simulate_mb=350` 做过一次测试：创建并指派了 `[测试]` Issue #1，随后已关闭；正文和触发记录均标明是测试。
+- 阈值按 GitHub API 统计口径设置；这只是提前提醒，不会自动升级仓库、添加支付方式或产生费用。
+
 ## 上传到托管平台 / 发微信
 
 - 每次运行 `build.py` 会同步生成 `site/` 目录，里面只有：
@@ -234,6 +245,7 @@ GitHub Pages 只负责展示上传的静态文件；当前已改用 GitHub Actio
 |---|---|
 | `build.py` | 生成九指数总榜、最新模型单页、两时段对比页、9 个单指数页面和每日文字结果 |
 | `.github/workflows/update-dashboard.yml` | GitHub Actions 云端定时构建、提交数据快照并把 `site/` 部署到 GitHub Pages |
+| `.github/workflows/storage-warning.yml` | 每日检查仓库体积，到 300MB / 700MB 时创建 Issue、指派给仓库主人并通过 GitHub 发送邮件/失败通知 |
 | `publish_github.py` | 早期本机 GitHub API 发布脚本（已停用；Pages 现由 Actions 工作流部署） |
 | `model.py` | 拉数、11 因子计算、两套锚点校准、九指数模型 |
 | `list_template.html` | 九指数总榜模板（筛选/排序/模式切换，CSS/JS 内联） |
