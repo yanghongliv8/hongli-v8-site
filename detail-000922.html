@@ -284,6 +284,132 @@
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
+  
+<style>
+    .rating-legend {
+      margin: 0 0 16px;
+      padding: 15px 17px 13px;
+      border: 1px solid var(--line, rgba(28, 42, 72, .1));
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: var(--shadow-soft, none);
+    }
+    .rating-legend-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+    .rating-kicker {
+      color: var(--purple, #6c43d8);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .14em;
+    }
+    .rating-legend-head h2 {
+      margin: 4px 0 0;
+      color: var(--ink, #172033);
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+    .rating-legend-head p {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted, #6e788c);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: right;
+    }
+    .rating-bands {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rating-band {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-soft, rgba(28, 42, 72, .06));
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .66);
+    }
+    .rating-range {
+      color: #526075;
+      font-family: var(--num, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .rating-band b { font-size: 12px; }
+    .rating-action { color: #6a768a; font-size: 11px; }
+    .rating-band--strong,
+    .rating-band--watch-strong {
+      border-color: rgba(36, 135, 101, .18);
+      background: rgba(36, 135, 101, .055);
+    }
+    .rating-band--strong b,
+    .rating-band--watch-strong b { color: var(--green, #248765); }
+    .rating-band--watch { border-color: rgba(62, 96, 184, .16); background: rgba(62, 96, 184, .055); }
+    .rating-band--watch b { color: var(--blue, #3e60b8); }
+    .rating-band--neutral b { color: #5c697e; }
+    .rating-band--weak { border-color: rgba(196, 130, 43, .2); background: rgba(196, 130, 43, .06); }
+    .rating-band--weak b { color: var(--amber, #c4822b); }
+    .rating-band--avoid { border-color: rgba(207, 77, 71, .18); background: rgba(207, 77, 71, .055); }
+    .rating-band--avoid b { color: var(--red, #cf4d47); }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #5d697d;
+      background: rgba(110, 120, 140, .1);
+      font-size: 10px;
+      font-weight: 750;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .rating-badge--strong,
+    .rating-badge--watch-strong {
+      color: var(--green, #248765);
+      background: rgba(36, 135, 101, .1);
+    }
+    .rating-badge--watch { color: var(--blue, #3e60b8); background: rgba(62, 96, 184, .1); }
+    .rating-badge--neutral { color: #5d697d; background: rgba(110, 120, 140, .11); }
+    .rating-badge--weak { color: #98641f; background: rgba(196, 130, 43, .13); }
+    .rating-badge--avoid { color: var(--red, #cf4d47); background: rgba(207, 77, 71, .11); }
+    .idx-rating { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; }
+    .rating-action-inline { margin-left: 6px; font-size: 10px; font-weight: 650; opacity: .85; }
+    .rating-text--strong,
+    .rating-text--watch-strong { color: var(--green, #248765); }
+    .rating-text--watch { color: var(--blue, #3e60b8); }
+    .rating-text--neutral { color: #5d697d; }
+    .rating-text--weak { color: #98641f; }
+    .rating-text--avoid { color: var(--red, #cf4d47); }
+    .rating-cell-action,
+    .m-score-action {
+      display: block;
+      margin-top: 1px;
+      font-family: var(--sans, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 9px;
+      font-weight: 750;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    @media (max-width: 980px) {
+      .rating-bands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .rating-legend { padding: 13px 13px 11px; }
+      .rating-legend-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .rating-legend-head p { max-width: none; text-align: left; }
+      .rating-bands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    }
+</style>
+
 </head>
 <body>
   <div class="page">
@@ -309,6 +435,7 @@
             <div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:52.82%"></span></span><span class="metric-value">52.82</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:8.02%"></span></span><span class="metric-value">8.02%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:30.99%"></span></span><span class="metric-value">30.99%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:68.01%"></span></span><span class="metric-value">68.01%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:31.64%"></span></span><span class="metric-value">31.64%</span></div>
           </div>
           <p class="metric-note">当前值为自建代理模型输出，用于观察方向，不是作者原模型在同一日期的真实结果。</p>
+          <div class="idx-rating"><span class="rating-badge rating-badge--weak">偏弱观察 · 谨慎对待</span></div>
         </section>
 
         <section class="card compare-card" aria-labelledby="compare-title">
@@ -328,6 +455,21 @@
           <p class="compare-note">本指数没有单独公开的单指数原图；以 2026-12-09 九指数截图里的这一行作为锚点。</p>
         </section>
       </div>
+
+      
+    <section class="rating-legend" aria-label="分数对应的操作策略">
+      <div class="rating-legend-head">
+        <div>
+          <div class="rating-kicker">SCORE → ACTION</div>
+          <h2>分数对应的操作策略（复刻分档）</h2>
+        </div>
+        <p>按综合评分 0–100 分分档；分档与操作提示是复刻设定，作者未公开原始规则。仅作研究提示，不构成投资建议。</p>
+      </div>
+      <div class="rating-bands">
+        <div class="rating-band rating-band--strong"><span class="rating-range">≥ 90</span><b>强势信号</b><span class="rating-action">积极跟踪</span></div><div class="rating-band rating-band--watch-strong"><span class="rating-range">80–89.99</span><b>偏强观察</b><span class="rating-action">重点跟踪</span></div><div class="rating-band rating-band--watch"><span class="rating-range">70–79.99</span><b>观察</b><span class="rating-action">等待确认</span></div><div class="rating-band rating-band--neutral"><span class="rating-range">55–69.99</span><b>中性</b><span class="rating-action">暂不主动</span></div><div class="rating-band rating-band--weak"><span class="rating-range">40–54.99</span><b>偏弱观察</b><span class="rating-action">谨慎对待</span></div><div class="rating-band rating-band--avoid"><span class="rating-range">0–39.99</span><b>回避</b><span class="rating-action">不参与</span></div>
+      </div>
+    </section>
+    
 
       <div class="section-head">
         <div class="eyebrow">SELF-BUILT FACTOR BREAKDOWN</div>
@@ -380,8 +522,8 @@
                 
                 <div class="factor-row">
                   <div class="factor-name">USD/CNH 60日<small>人民币偏强 · 权重 7</small></div>
-                  <div class="factor-bar"><span style="width:43.71%"></span></div>
-                  <div class="factor-pct">43.7%</div>
+                  <div class="factor-bar"><span style="width:43.53%"></span></div>
+                  <div class="factor-pct">43.5%</div>
                 </div>
                 
           </div>
@@ -445,7 +587,7 @@
           <li>最新值 = 作者锚点值 + 0.5 ×（自建因子变化）。阻尼是为了避免把短历史指数的小样本波动放大。</li>
           <li>数据来源：中证指数有限公司（指数行情与 PE 历史）、东方财富（十年国债 ETF、USD/CNH）。</li>
         </ul>
-        <p class="sample-line">样本窗口：2022-04-26 → 2026-12-17 · 1128 条完整观测 · 生成于 2026-12-17 21:31（Asia/Shanghai） · 数据源：22/22 实时读取</p>
+        <p class="sample-line">样本窗口：2022-04-26 → 2026-12-17 · 1128 条完整观测 · 生成于 2026-12-17 21:57（Asia/Shanghai） · 数据源：22/22 实时读取</p>
       </section>
     </main>
 
