@@ -204,6 +204,96 @@
 
     .latest-callout a:hover { text-decoration: underline; }
 
+    .slot-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: var(--shadow-soft);
+      color: #6e788c;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .slot-nav-label {
+      color: var(--purple-deep);
+      font-weight: 750;
+    }
+
+    .slot-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .09);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .slot-nav a:hover { background: rgba(108, 67, 216, .16); }
+
+    .slot-nav-note {
+      margin-left: auto;
+      color: #8d97a8;
+      font-size: 11px;
+    }
+
+    .slot-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+      padding: 15px 18px;
+      border: 1px solid rgba(108, 67, 216, .22);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(108, 67, 216, .1), rgba(255, 255, 255, .82));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .slot-banner--1600 {
+      border-color: rgba(36, 135, 101, .26);
+      background: linear-gradient(135deg, rgba(63, 151, 117, .11), rgba(255, 255, 255, .84));
+    }
+
+    .slot-banner-kicker {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    .slot-banner--1600 .slot-banner-kicker { color: var(--green); }
+
+    .slot-banner h2 {
+      margin: 3px 0 4px;
+      font-size: 21px;
+      letter-spacing: -.02em;
+    }
+
+    .slot-banner p {
+      margin: 0;
+      color: #687489;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .slot-banner-meta {
+      flex: 0 0 auto;
+      text-align: right;
+      color: #6c788b;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .slot-banner-meta b { color: #3e4960; }
+
     .mode-row {
       display: flex;
       align-items: center;
@@ -717,6 +807,10 @@
       .mode-note { max-width: none; text-align: left; }
       .latest-callout { align-items: flex-start; flex-direction: column; gap: 6px; padding: 11px 13px; }
       .latest-callout a { white-space: normal; }
+      .slot-nav { gap: 6px; padding: 8px 10px; }
+      .slot-nav-note { flex-basis: 100%; margin-left: 0; }
+      .slot-banner { flex-direction: column; gap: 10px; padding: 13px 14px; }
+      .slot-banner-meta { text-align: left; }
       .controls { align-items: flex-start; flex-direction: column; padding: 11px 12px; }
       .sort-controls { width: 100%; justify-content: space-between; }
       .sort-label { flex: 1 1 auto; }
@@ -769,6 +863,12 @@
       </div>
     </nav>
 
+    <div class="slot-nav" aria-label="每日更新快照">
+      <span class="slot-nav-label">每日两次更新</span>
+      <a href="compare.html">14:30 / 16:00 时段对比 →</a>
+      <span class="slot-nav-note">同一个页面看两个时间点</span>
+    </div>
+
     <header class="list-hero">
       <div class="eyebrow">DIVIDEND V6 · LATEST SELF-BUILT MODEL</div>
       <h1><span class="title-bar" aria-hidden="true"></span>九只红利指数 · 最新模型得分</h1>
@@ -806,14 +906,14 @@
 
     <section class="board" data-board="latest" aria-label="最新模型">
       <a class="idx-card" href="detail-932315.html" data-code="932315" data-family="quality" data-score="73.9775" data-valuation="1.000000" data-macro="0.866523" data-technical="0.535422" data-overall="0.989861"><div class="idx-head"><h2>中证全指红利质量指数</h2><span class="idx-code">932315.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:73.98%"></span></span><span class="metric-value">73.98</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:100.00%"></span></span><span class="metric-value">100.00%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:86.65%"></span></span><span class="metric-value">86.65%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:53.54%"></span></span><span class="metric-value">53.54%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:98.99%"></span></span><span class="metric-value">98.99%</span></div></div></a>
-<a class="idx-card" href="detail-931468.html" data-code="931468" data-family="quality" data-score="80.9446" data-valuation="0.569700" data-macro="0.763038" data-technical="0.703307" data-overall="0.744441"><div class="idx-head"><h2>中证红利质量指数</h2><span class="idx-code">931468.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:80.94%"></span></span><span class="metric-value">80.94</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:56.97%"></span></span><span class="metric-value">56.97%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:76.30%"></span></span><span class="metric-value">76.30%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:70.33%"></span></span><span class="metric-value">70.33%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:74.44%"></span></span><span class="metric-value">74.44%</span></div></div></a>
+<a class="idx-card" href="detail-931468.html" data-code="931468" data-family="quality" data-score="80.9430" data-valuation="0.569700" data-macro="0.761964" data-technical="0.703307" data-overall="0.744441"><div class="idx-head"><h2>中证红利质量指数</h2><span class="idx-code">931468.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:80.94%"></span></span><span class="metric-value">80.94</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:56.97%"></span></span><span class="metric-value">56.97%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:76.20%"></span></span><span class="metric-value">76.20%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:70.33%"></span></span><span class="metric-value">70.33%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:74.44%"></span></span><span class="metric-value">74.44%</span></div></div></a>
 <a class="idx-card" href="detail-932422.html" data-code="932422" data-family="lowvol" data-score="31.4292" data-valuation="0.448504" data-macro="0.570310" data-technical="0.316388" data-overall="0.465006"><div class="idx-head"><h2>中证A500红利低波动指数</h2><span class="idx-code">932422.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:31.43%"></span></span><span class="metric-value">31.43</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:44.85%"></span></span><span class="metric-value">44.85%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:57.03%"></span></span><span class="metric-value">57.03%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:31.64%"></span></span><span class="metric-value">31.64%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:46.50%"></span></span><span class="metric-value">46.50%</span></div></div></a>
-<a class="idx-card" href="detail-000922.html" data-code="000922" data-family="dividend" data-score="52.8243" data-valuation="0.080155" data-macro="0.310771" data-technical="0.680107" data-overall="0.316385"><div class="idx-head"><h2>中证红利指数</h2><span class="idx-code">000922.SH</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:52.82%"></span></span><span class="metric-value">52.82</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:8.02%"></span></span><span class="metric-value">8.02%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:31.08%"></span></span><span class="metric-value">31.08%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:68.01%"></span></span><span class="metric-value">68.01%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:31.64%"></span></span><span class="metric-value">31.64%</span></div></div></a>
-<a class="idx-card" href="detail-H30269.html" data-code="H30269" data-family="lowvol" data-score="41.2196" data-valuation="0.203891" data-macro="0.316971" data-technical="0.379354" data-overall="0.227652"><div class="idx-head"><h2>中证红利低波动指数</h2><span class="idx-code">H30269.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:41.22%"></span></span><span class="metric-value">41.22</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:20.39%"></span></span><span class="metric-value">20.39%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:31.70%"></span></span><span class="metric-value">31.70%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:37.94%"></span></span><span class="metric-value">37.94%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:22.77%"></span></span><span class="metric-value">22.77%</span></div></div></a>
-<a class="idx-card" href="detail-H50040.html" data-code="H50040" data-family="lowvol" data-score="42.9983" data-valuation="0.138491" data-macro="0.376471" data-technical="0.423179" data-overall="0.192962"><div class="idx-head"><h2>上证红利低波动指数</h2><span class="idx-code">H50040.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:43.00%"></span></span><span class="metric-value">43.00</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:13.85%"></span></span><span class="metric-value">13.85%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:37.65%"></span></span><span class="metric-value">37.65%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:42.32%"></span></span><span class="metric-value">42.32%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:19.30%"></span></span><span class="metric-value">19.30%</span></div></div></a>
-<a class="idx-card" href="detail-000015.html" data-code="000015" data-family="dividend" data-score="38.9768" data-valuation="0.130649" data-macro="0.299771" data-technical="0.277596" data-overall="0.168958"><div class="idx-head"><h2>上证红利指数</h2><span class="idx-code">000015.SH</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:38.98%"></span></span><span class="metric-value">38.98</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:13.06%"></span></span><span class="metric-value">13.06%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:29.98%"></span></span><span class="metric-value">29.98%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:27.76%"></span></span><span class="metric-value">27.76%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:16.90%"></span></span><span class="metric-value">16.90%</span></div></div></a>
-<a class="idx-card" href="detail-930955.html" data-code="930955" data-family="lowvol" data-score="39.9256" data-valuation="0.066180" data-macro="0.111771" data-technical="0.359952" data-overall="0.101962"><div class="idx-head"><h2>中证红利低波动100指数</h2><span class="idx-code">930955.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:39.93%"></span></span><span class="metric-value">39.93</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:6.62%"></span></span><span class="metric-value">6.62%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:11.18%"></span></span><span class="metric-value">11.18%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:36.00%"></span></span><span class="metric-value">36.00%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:10.20%"></span></span><span class="metric-value">10.20%</span></div></div></a>
-<a class="idx-card" href="detail-931446.html" data-code="931446" data-family="lowvol" data-score="32.5234" data-valuation="0.021492" data-macro="0.136871" data-technical="0.326575" data-overall="0.075616"><div class="idx-head"><h2>中证东方红红利低波动指数</h2><span class="idx-code">931446.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:32.52%"></span></span><span class="metric-value">32.52</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:2.15%"></span></span><span class="metric-value">2.15%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:13.69%"></span></span><span class="metric-value">13.69%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:32.66%"></span></span><span class="metric-value">32.66%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:7.56%"></span></span><span class="metric-value">7.56%</span></div></div></a>
+<a class="idx-card" href="detail-000922.html" data-code="000922" data-family="dividend" data-score="52.8236" data-valuation="0.080155" data-macro="0.309884" data-technical="0.680107" data-overall="0.316385"><div class="idx-head"><h2>中证红利指数</h2><span class="idx-code">000922.SH</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:52.82%"></span></span><span class="metric-value">52.82</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:8.02%"></span></span><span class="metric-value">8.02%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:30.99%"></span></span><span class="metric-value">30.99%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:68.01%"></span></span><span class="metric-value">68.01%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:31.64%"></span></span><span class="metric-value">31.64%</span></div></div></a>
+<a class="idx-card" href="detail-H30269.html" data-code="H30269" data-family="lowvol" data-score="41.2188" data-valuation="0.203891" data-macro="0.316084" data-technical="0.379354" data-overall="0.227652"><div class="idx-head"><h2>中证红利低波动指数</h2><span class="idx-code">H30269.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:41.22%"></span></span><span class="metric-value">41.22</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:20.39%"></span></span><span class="metric-value">20.39%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:31.61%"></span></span><span class="metric-value">31.61%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:37.94%"></span></span><span class="metric-value">37.94%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:22.77%"></span></span><span class="metric-value">22.77%</span></div></div></a>
+<a class="idx-card" href="detail-H50040.html" data-code="H50040" data-family="lowvol" data-score="42.9975" data-valuation="0.138491" data-macro="0.375584" data-technical="0.423179" data-overall="0.192962"><div class="idx-head"><h2>上证红利低波动指数</h2><span class="idx-code">H50040.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:43.00%"></span></span><span class="metric-value">43.00</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:13.85%"></span></span><span class="metric-value">13.85%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:37.56%"></span></span><span class="metric-value">37.56%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:42.32%"></span></span><span class="metric-value">42.32%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:19.30%"></span></span><span class="metric-value">19.30%</span></div></div></a>
+<a class="idx-card" href="detail-000015.html" data-code="000015" data-family="dividend" data-score="38.9760" data-valuation="0.130649" data-macro="0.298884" data-technical="0.277596" data-overall="0.168958"><div class="idx-head"><h2>上证红利指数</h2><span class="idx-code">000015.SH</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:38.98%"></span></span><span class="metric-value">38.98</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:13.06%"></span></span><span class="metric-value">13.06%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:29.89%"></span></span><span class="metric-value">29.89%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:27.76%"></span></span><span class="metric-value">27.76%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:16.90%"></span></span><span class="metric-value">16.90%</span></div></div></a>
+<a class="idx-card" href="detail-930955.html" data-code="930955" data-family="lowvol" data-score="39.9248" data-valuation="0.066180" data-macro="0.110884" data-technical="0.359952" data-overall="0.101962"><div class="idx-head"><h2>中证红利低波动100指数</h2><span class="idx-code">930955.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:39.92%"></span></span><span class="metric-value">39.92</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:6.62%"></span></span><span class="metric-value">6.62%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:11.09%"></span></span><span class="metric-value">11.09%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:36.00%"></span></span><span class="metric-value">36.00%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:10.20%"></span></span><span class="metric-value">10.20%</span></div></div></a>
+<a class="idx-card" href="detail-931446.html" data-code="931446" data-family="lowvol" data-score="32.5226" data-valuation="0.021492" data-macro="0.135984" data-technical="0.326575" data-overall="0.075173"><div class="idx-head"><h2>中证东方红红利低波动指数</h2><span class="idx-code">931446.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:32.52%"></span></span><span class="metric-value">32.52</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:2.15%"></span></span><span class="metric-value">2.15%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:13.60%"></span></span><span class="metric-value">13.60%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:32.66%"></span></span><span class="metric-value">32.66%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:7.52%"></span></span><span class="metric-value">7.52%</span></div></div></a>
     </section>
 
     <div class="board-foot">
@@ -847,7 +947,7 @@
 
     <footer class="page-footer">
       <p>数据：<a href="https://www.csindex.com.cn/" target="_blank" rel="noreferrer">中证指数有限公司</a>（指数与 PE 历史）· <a href="https://quote.eastmoney.com/" target="_blank" rel="noreferrer">东方财富</a>（十年国债 ETF、USD/CNH）· 原始榜单：<a href="https://mp.weixin.qq.com/s/hTcA9uOl4vRoxjOmssNBTw" target="_blank" rel="noreferrer">公众号「纳指红利养老之路」《红利指数策略评分-20261209》</a>。</p>
-      <p>生成于 2026-12-17 20:56（Asia/Shanghai） · 数据源：22/22 实时读取 · <a href="#notes">口径与限制</a></p>
+      <p>生成于 2026-12-17 21:31（Asia/Shanghai） · 数据源：22/22 实时读取 · <a href="#notes">口径与限制</a></p>
     </footer>
   </div>
 
