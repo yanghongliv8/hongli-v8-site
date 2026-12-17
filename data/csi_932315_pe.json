@@ -1,0 +1,3871 @@
+{
+  "code": "200",
+  "msg": "Success",
+  "data": [
+    {
+      "tradeDate": "20240628",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.9
+    },
+    {
+      "tradeDate": "20240701",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.81
+    },
+    {
+      "tradeDate": "20240702",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.96
+    },
+    {
+      "tradeDate": "20240703",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.92
+    },
+    {
+      "tradeDate": "20240704",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.86
+    },
+    {
+      "tradeDate": "20240705",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.69
+    },
+    {
+      "tradeDate": "20240708",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.49
+    },
+    {
+      "tradeDate": "20240709",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.67
+    },
+    {
+      "tradeDate": "20240710",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.64
+    },
+    {
+      "tradeDate": "20240711",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.83
+    },
+    {
+      "tradeDate": "20240712",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.95
+    },
+    {
+      "tradeDate": "20240715",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.9
+    },
+    {
+      "tradeDate": "20240716",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.86
+    },
+    {
+      "tradeDate": "20240717",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.92
+    },
+    {
+      "tradeDate": "20240718",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.01
+    },
+    {
+      "tradeDate": "20240719",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.1
+    },
+    {
+      "tradeDate": "20240722",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.93
+    },
+    {
+      "tradeDate": "20240723",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.48
+    },
+    {
+      "tradeDate": "20240724",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.28
+    },
+    {
+      "tradeDate": "20240725",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.16
+    },
+    {
+      "tradeDate": "20240726",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.33
+    },
+    {
+      "tradeDate": "20240729",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.17
+    },
+    {
+      "tradeDate": "20240730",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.97
+    },
+    {
+      "tradeDate": "20240731",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.44
+    },
+    {
+      "tradeDate": "20240801",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.21
+    },
+    {
+      "tradeDate": "20240802",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.15
+    },
+    {
+      "tradeDate": "20240805",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.18
+    },
+    {
+      "tradeDate": "20240806",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.12
+    },
+    {
+      "tradeDate": "20240807",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.22
+    },
+    {
+      "tradeDate": "20240808",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.32
+    },
+    {
+      "tradeDate": "20240809",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.31
+    },
+    {
+      "tradeDate": "20240812",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.36
+    },
+    {
+      "tradeDate": "20240813",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.28
+    },
+    {
+      "tradeDate": "20240814",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.17
+    },
+    {
+      "tradeDate": "20240815",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.26
+    },
+    {
+      "tradeDate": "20240816",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.33
+    },
+    {
+      "tradeDate": "20240819",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.37
+    },
+    {
+      "tradeDate": "20240820",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.34
+    },
+    {
+      "tradeDate": "20240821",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.28
+    },
+    {
+      "tradeDate": "20240822",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.29
+    },
+    {
+      "tradeDate": "20240823",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.38
+    },
+    {
+      "tradeDate": "20240826",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.34
+    },
+    {
+      "tradeDate": "20240827",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.25
+    },
+    {
+      "tradeDate": "20240828",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.03
+    },
+    {
+      "tradeDate": "20240829",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.17
+    },
+    {
+      "tradeDate": "20240830",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.4
+    },
+    {
+      "tradeDate": "20240902",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.83
+    },
+    {
+      "tradeDate": "20240903",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.97
+    },
+    {
+      "tradeDate": "20240904",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.9
+    },
+    {
+      "tradeDate": "20240905",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.88
+    },
+    {
+      "tradeDate": "20240906",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.77
+    },
+    {
+      "tradeDate": "20240909",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.53
+    },
+    {
+      "tradeDate": "20240910",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.54
+    },
+    {
+      "tradeDate": "20240911",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.59
+    },
+    {
+      "tradeDate": "20240912",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.34
+    },
+    {
+      "tradeDate": "20240913",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.22
+    },
+    {
+      "tradeDate": "20240916",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.22
+    },
+    {
+      "tradeDate": "20240917",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.22
+    },
+    {
+      "tradeDate": "20240918",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.17
+    },
+    {
+      "tradeDate": "20240919",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.16
+    },
+    {
+      "tradeDate": "20240920",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.21
+    },
+    {
+      "tradeDate": "20240923",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.29
+    },
+    {
+      "tradeDate": "20240924",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.0
+    },
+    {
+      "tradeDate": "20240925",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.28
+    },
+    {
+      "tradeDate": "20240926",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.3
+    },
+    {
+      "tradeDate": "20240927",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.01
+    },
+    {
+      "tradeDate": "20240930",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 18.26
+    },
+    {
+      "tradeDate": "20241001",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 18.26
+    },
+    {
+      "tradeDate": "20241002",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 18.26
+    },
+    {
+      "tradeDate": "20241003",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 18.26
+    },
+    {
+      "tradeDate": "20241004",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 18.26
+    },
+    {
+      "tradeDate": "20241007",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 18.26
+    },
+    {
+      "tradeDate": "20241008",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 18.53
+    },
+    {
+      "tradeDate": "20241009",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.19
+    },
+    {
+      "tradeDate": "20241010",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.65
+    },
+    {
+      "tradeDate": "20241011",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.26
+    },
+    {
+      "tradeDate": "20241014",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.42
+    },
+    {
+      "tradeDate": "20241015",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.91
+    },
+    {
+      "tradeDate": "20241016",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.68
+    },
+    {
+      "tradeDate": "20241017",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.4
+    },
+    {
+      "tradeDate": "20241018",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.85
+    },
+    {
+      "tradeDate": "20241021",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.78
+    },
+    {
+      "tradeDate": "20241022",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.03
+    },
+    {
+      "tradeDate": "20241023",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.16
+    },
+    {
+      "tradeDate": "20241024",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.02
+    },
+    {
+      "tradeDate": "20241025",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.07
+    },
+    {
+      "tradeDate": "20241028",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.13
+    },
+    {
+      "tradeDate": "20241029",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.84
+    },
+    {
+      "tradeDate": "20241030",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.72
+    },
+    {
+      "tradeDate": "20241031",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.54
+    },
+    {
+      "tradeDate": "20241101",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.39
+    },
+    {
+      "tradeDate": "20241104",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.54
+    },
+    {
+      "tradeDate": "20241105",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.79
+    },
+    {
+      "tradeDate": "20241106",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.61
+    },
+    {
+      "tradeDate": "20241107",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.21
+    },
+    {
+      "tradeDate": "20241108",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.99
+    },
+    {
+      "tradeDate": "20241111",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.86
+    },
+    {
+      "tradeDate": "20241112",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.75
+    },
+    {
+      "tradeDate": "20241113",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.83
+    },
+    {
+      "tradeDate": "20241114",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.74
+    },
+    {
+      "tradeDate": "20241115",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.53
+    },
+    {
+      "tradeDate": "20241118",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.42
+    },
+    {
+      "tradeDate": "20241119",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.4
+    },
+    {
+      "tradeDate": "20241120",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.45
+    },
+    {
+      "tradeDate": "20241121",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.42
+    },
+    {
+      "tradeDate": "20241122",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.05
+    },
+    {
+      "tradeDate": "20241125",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.99
+    },
+    {
+      "tradeDate": "20241126",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.03
+    },
+    {
+      "tradeDate": "20241127",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.24
+    },
+    {
+      "tradeDate": "20241128",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.11
+    },
+    {
+      "tradeDate": "20241129",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.22
+    },
+    {
+      "tradeDate": "20241202",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.29
+    },
+    {
+      "tradeDate": "20241203",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.31
+    },
+    {
+      "tradeDate": "20241204",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.3
+    },
+    {
+      "tradeDate": "20241205",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.22
+    },
+    {
+      "tradeDate": "20241206",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.33
+    },
+    {
+      "tradeDate": "20241209",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.36
+    },
+    {
+      "tradeDate": "20241210",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.58
+    },
+    {
+      "tradeDate": "20241211",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.61
+    },
+    {
+      "tradeDate": "20241212",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.84
+    },
+    {
+      "tradeDate": "20241213",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.44
+    },
+    {
+      "tradeDate": "20241216",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.93
+    },
+    {
+      "tradeDate": "20241217",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.99
+    },
+    {
+      "tradeDate": "20241218",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.09
+    },
+    {
+      "tradeDate": "20241219",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.0
+    },
+    {
+      "tradeDate": "20241220",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.8
+    },
+    {
+      "tradeDate": "20241223",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.86
+    },
+    {
+      "tradeDate": "20241224",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.02
+    },
+    {
+      "tradeDate": "20241225",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.04
+    },
+    {
+      "tradeDate": "20241226",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.97
+    },
+    {
+      "tradeDate": "20241227",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.97
+    },
+    {
+      "tradeDate": "20241230",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.05
+    },
+    {
+      "tradeDate": "20241231",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.0
+    },
+    {
+      "tradeDate": "20250101",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.0
+    },
+    {
+      "tradeDate": "20250102",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.65
+    },
+    {
+      "tradeDate": "20250103",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.5
+    },
+    {
+      "tradeDate": "20250106",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.36
+    },
+    {
+      "tradeDate": "20250107",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.35
+    },
+    {
+      "tradeDate": "20250108",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.43
+    },
+    {
+      "tradeDate": "20250109",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.32
+    },
+    {
+      "tradeDate": "20250110",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.15
+    },
+    {
+      "tradeDate": "20250113",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.1
+    },
+    {
+      "tradeDate": "20250114",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.35
+    },
+    {
+      "tradeDate": "20250115",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.33
+    },
+    {
+      "tradeDate": "20250116",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.27
+    },
+    {
+      "tradeDate": "20250117",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.34
+    },
+    {
+      "tradeDate": "20250120",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250121",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.32
+    },
+    {
+      "tradeDate": "20250122",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.15
+    },
+    {
+      "tradeDate": "20250123",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.22
+    },
+    {
+      "tradeDate": "20250124",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.28
+    },
+    {
+      "tradeDate": "20250127",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250128",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250129",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250130",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250131",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250203",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250204",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250205",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.07
+    },
+    {
+      "tradeDate": "20250206",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.13
+    },
+    {
+      "tradeDate": "20250207",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.29
+    },
+    {
+      "tradeDate": "20250210",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.23
+    },
+    {
+      "tradeDate": "20250211",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.17
+    },
+    {
+      "tradeDate": "20250212",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.28
+    },
+    {
+      "tradeDate": "20250213",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.33
+    },
+    {
+      "tradeDate": "20250214",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.43
+    },
+    {
+      "tradeDate": "20250217",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.33
+    },
+    {
+      "tradeDate": "20250218",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.27
+    },
+    {
+      "tradeDate": "20250219",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.31
+    },
+    {
+      "tradeDate": "20250220",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.24
+    },
+    {
+      "tradeDate": "20250221",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.25
+    },
+    {
+      "tradeDate": "20250224",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.27
+    },
+    {
+      "tradeDate": "20250225",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.07
+    },
+    {
+      "tradeDate": "20250226",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.15
+    },
+    {
+      "tradeDate": "20250227",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.29
+    },
+    {
+      "tradeDate": "20250228",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.22
+    },
+    {
+      "tradeDate": "20250303",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.19
+    },
+    {
+      "tradeDate": "20250304",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.12
+    },
+    {
+      "tradeDate": "20250305",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.15
+    },
+    {
+      "tradeDate": "20250306",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.36
+    },
+    {
+      "tradeDate": "20250307",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.41
+    },
+    {
+      "tradeDate": "20250310",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.45
+    },
+    {
+      "tradeDate": "20250311",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.58
+    },
+    {
+      "tradeDate": "20250312",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.5
+    },
+    {
+      "tradeDate": "20250313",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.55
+    },
+    {
+      "tradeDate": "20250314",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.07
+    },
+    {
+      "tradeDate": "20250317",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.09
+    },
+    {
+      "tradeDate": "20250318",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.05
+    },
+    {
+      "tradeDate": "20250319",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.09
+    },
+    {
+      "tradeDate": "20250320",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.85
+    },
+    {
+      "tradeDate": "20250321",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.69
+    },
+    {
+      "tradeDate": "20250324",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.83
+    },
+    {
+      "tradeDate": "20250325",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.82
+    },
+    {
+      "tradeDate": "20250326",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.8
+    },
+    {
+      "tradeDate": "20250327",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.9
+    },
+    {
+      "tradeDate": "20250328",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.87
+    },
+    {
+      "tradeDate": "20250331",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.8
+    },
+    {
+      "tradeDate": "20250401",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.81
+    },
+    {
+      "tradeDate": "20250402",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.79
+    },
+    {
+      "tradeDate": "20250403",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.76
+    },
+    {
+      "tradeDate": "20250404",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.76
+    },
+    {
+      "tradeDate": "20250407",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 13.96
+    },
+    {
+      "tradeDate": "20250408",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.31
+    },
+    {
+      "tradeDate": "20250409",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.32
+    },
+    {
+      "tradeDate": "20250410",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.43
+    },
+    {
+      "tradeDate": "20250411",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.47
+    },
+    {
+      "tradeDate": "20250414",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.45
+    },
+    {
+      "tradeDate": "20250415",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.53
+    },
+    {
+      "tradeDate": "20250416",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.57
+    },
+    {
+      "tradeDate": "20250417",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.61
+    },
+    {
+      "tradeDate": "20250418",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.6
+    },
+    {
+      "tradeDate": "20250421",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.57
+    },
+    {
+      "tradeDate": "20250422",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.56
+    },
+    {
+      "tradeDate": "20250423",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.57
+    },
+    {
+      "tradeDate": "20250424",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.63
+    },
+    {
+      "tradeDate": "20250425",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.61
+    },
+    {
+      "tradeDate": "20250428",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.55
+    },
+    {
+      "tradeDate": "20250429",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.51
+    },
+    {
+      "tradeDate": "20250430",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.48
+    },
+    {
+      "tradeDate": "20250501",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.48
+    },
+    {
+      "tradeDate": "20250502",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.48
+    },
+    {
+      "tradeDate": "20250505",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.48
+    },
+    {
+      "tradeDate": "20250506",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.01
+    },
+    {
+      "tradeDate": "20250507",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.11
+    },
+    {
+      "tradeDate": "20250508",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.23
+    },
+    {
+      "tradeDate": "20250509",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.29
+    },
+    {
+      "tradeDate": "20250512",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.4
+    },
+    {
+      "tradeDate": "20250513",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250514",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.67
+    },
+    {
+      "tradeDate": "20250515",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.65
+    },
+    {
+      "tradeDate": "20250516",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.5
+    },
+    {
+      "tradeDate": "20250519",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.37
+    },
+    {
+      "tradeDate": "20250520",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.47
+    },
+    {
+      "tradeDate": "20250521",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.51
+    },
+    {
+      "tradeDate": "20250522",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.53
+    },
+    {
+      "tradeDate": "20250523",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.42
+    },
+    {
+      "tradeDate": "20250526",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.3
+    },
+    {
+      "tradeDate": "20250527",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.25
+    },
+    {
+      "tradeDate": "20250528",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.28
+    },
+    {
+      "tradeDate": "20250529",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.32
+    },
+    {
+      "tradeDate": "20250530",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.21
+    },
+    {
+      "tradeDate": "20250602",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.21
+    },
+    {
+      "tradeDate": "20250603",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.17
+    },
+    {
+      "tradeDate": "20250604",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.22
+    },
+    {
+      "tradeDate": "20250605",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.24
+    },
+    {
+      "tradeDate": "20250606",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.2
+    },
+    {
+      "tradeDate": "20250609",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.05
+    },
+    {
+      "tradeDate": "20250610",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.0
+    },
+    {
+      "tradeDate": "20250611",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.09
+    },
+    {
+      "tradeDate": "20250612",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 14.01
+    },
+    {
+      "tradeDate": "20250613",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 13.86
+    },
+    {
+      "tradeDate": "20250616",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.93
+    },
+    {
+      "tradeDate": "20250617",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.95
+    },
+    {
+      "tradeDate": "20250618",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.94
+    },
+    {
+      "tradeDate": "20250619",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.83
+    },
+    {
+      "tradeDate": "20250620",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.88
+    },
+    {
+      "tradeDate": "20250623",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.77
+    },
+    {
+      "tradeDate": "20250624",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.96
+    },
+    {
+      "tradeDate": "20250625",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.0
+    },
+    {
+      "tradeDate": "20250626",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.88
+    },
+    {
+      "tradeDate": "20250627",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.8
+    },
+    {
+      "tradeDate": "20250630",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.9
+    },
+    {
+      "tradeDate": "20250701",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.93
+    },
+    {
+      "tradeDate": "20250702",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.98
+    },
+    {
+      "tradeDate": "20250703",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.08
+    },
+    {
+      "tradeDate": "20250704",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.11
+    },
+    {
+      "tradeDate": "20250707",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.0
+    },
+    {
+      "tradeDate": "20250708",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.05
+    },
+    {
+      "tradeDate": "20250709",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.03
+    },
+    {
+      "tradeDate": "20250710",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.07
+    },
+    {
+      "tradeDate": "20250711",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.2
+    },
+    {
+      "tradeDate": "20250714",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.2
+    },
+    {
+      "tradeDate": "20250715",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.16
+    },
+    {
+      "tradeDate": "20250716",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.14
+    },
+    {
+      "tradeDate": "20250717",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.2
+    },
+    {
+      "tradeDate": "20250718",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.35
+    },
+    {
+      "tradeDate": "20250721",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.42
+    },
+    {
+      "tradeDate": "20250722",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.63
+    },
+    {
+      "tradeDate": "20250723",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.69
+    },
+    {
+      "tradeDate": "20250724",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.81
+    },
+    {
+      "tradeDate": "20250725",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.6
+    },
+    {
+      "tradeDate": "20250728",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.48
+    },
+    {
+      "tradeDate": "20250729",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.51
+    },
+    {
+      "tradeDate": "20250730",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.63
+    },
+    {
+      "tradeDate": "20250731",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.27
+    },
+    {
+      "tradeDate": "20250801",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.25
+    },
+    {
+      "tradeDate": "20250804",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.32
+    },
+    {
+      "tradeDate": "20250805",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.43
+    },
+    {
+      "tradeDate": "20250806",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.49
+    },
+    {
+      "tradeDate": "20250807",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.45
+    },
+    {
+      "tradeDate": "20250808",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.45
+    },
+    {
+      "tradeDate": "20250811",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.59
+    },
+    {
+      "tradeDate": "20250812",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.59
+    },
+    {
+      "tradeDate": "20250813",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.6
+    },
+    {
+      "tradeDate": "20250814",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.61
+    },
+    {
+      "tradeDate": "20250815",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.64
+    },
+    {
+      "tradeDate": "20250818",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.68
+    },
+    {
+      "tradeDate": "20250819",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.65
+    },
+    {
+      "tradeDate": "20250820",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.85
+    },
+    {
+      "tradeDate": "20250821",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.87
+    },
+    {
+      "tradeDate": "20250822",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.98
+    },
+    {
+      "tradeDate": "20250825",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.31
+    },
+    {
+      "tradeDate": "20250826",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.31
+    },
+    {
+      "tradeDate": "20250827",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.96
+    },
+    {
+      "tradeDate": "20250828",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.97
+    },
+    {
+      "tradeDate": "20250829",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.2
+    },
+    {
+      "tradeDate": "20250901",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.17
+    },
+    {
+      "tradeDate": "20250902",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.28
+    },
+    {
+      "tradeDate": "20250903",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.14
+    },
+    {
+      "tradeDate": "20250904",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20250905",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.17
+    },
+    {
+      "tradeDate": "20250908",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.39
+    },
+    {
+      "tradeDate": "20250909",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.41
+    },
+    {
+      "tradeDate": "20250910",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.43
+    },
+    {
+      "tradeDate": "20250911",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.5
+    },
+    {
+      "tradeDate": "20250912",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.42
+    },
+    {
+      "tradeDate": "20250915",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.38
+    },
+    {
+      "tradeDate": "20250916",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.26
+    },
+    {
+      "tradeDate": "20250917",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.31
+    },
+    {
+      "tradeDate": "20250918",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.04
+    },
+    {
+      "tradeDate": "20250919",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.11
+    },
+    {
+      "tradeDate": "20250922",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.92
+    },
+    {
+      "tradeDate": "20250923",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.84
+    },
+    {
+      "tradeDate": "20250924",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.91
+    },
+    {
+      "tradeDate": "20250925",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.85
+    },
+    {
+      "tradeDate": "20250926",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.77
+    },
+    {
+      "tradeDate": "20250929",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.96
+    },
+    {
+      "tradeDate": "20250930",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.93
+    },
+    {
+      "tradeDate": "20251001",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20251002",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20251003",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20251006",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20251007",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20251008",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20251009",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.01
+    },
+    {
+      "tradeDate": "20251010",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.84
+    },
+    {
+      "tradeDate": "20251013",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.66
+    },
+    {
+      "tradeDate": "20251014",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.74
+    },
+    {
+      "tradeDate": "20251015",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.91
+    },
+    {
+      "tradeDate": "20251016",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.02
+    },
+    {
+      "tradeDate": "20251017",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.7
+    },
+    {
+      "tradeDate": "20251020",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.75
+    },
+    {
+      "tradeDate": "20251021",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.84
+    },
+    {
+      "tradeDate": "20251022",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.83
+    },
+    {
+      "tradeDate": "20251023",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.98
+    },
+    {
+      "tradeDate": "20251024",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.9
+    },
+    {
+      "tradeDate": "20251027",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.96
+    },
+    {
+      "tradeDate": "20251028",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.93
+    },
+    {
+      "tradeDate": "20251029",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.01
+    },
+    {
+      "tradeDate": "20251030",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.85
+    },
+    {
+      "tradeDate": "20251031",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.93
+    },
+    {
+      "tradeDate": "20251103",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.9
+    },
+    {
+      "tradeDate": "20251104",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.77
+    },
+    {
+      "tradeDate": "20251105",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.76
+    },
+    {
+      "tradeDate": "20251106",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.97
+    },
+    {
+      "tradeDate": "20251107",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.93
+    },
+    {
+      "tradeDate": "20251110",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.2
+    },
+    {
+      "tradeDate": "20251111",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.13
+    },
+    {
+      "tradeDate": "20251112",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.22
+    },
+    {
+      "tradeDate": "20251113",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.33
+    },
+    {
+      "tradeDate": "20251114",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.15
+    },
+    {
+      "tradeDate": "20251117",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.11
+    },
+    {
+      "tradeDate": "20251118",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.03
+    },
+    {
+      "tradeDate": "20251119",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.03
+    },
+    {
+      "tradeDate": "20251120",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.01
+    },
+    {
+      "tradeDate": "20251121",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.89
+    },
+    {
+      "tradeDate": "20251124",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.84
+    },
+    {
+      "tradeDate": "20251125",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.87
+    },
+    {
+      "tradeDate": "20251126",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20251127",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.93
+    },
+    {
+      "tradeDate": "20251128",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.96
+    },
+    {
+      "tradeDate": "20251201",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.04
+    },
+    {
+      "tradeDate": "20251202",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.94
+    },
+    {
+      "tradeDate": "20251203",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.93
+    },
+    {
+      "tradeDate": "20251204",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.87
+    },
+    {
+      "tradeDate": "20251205",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.99
+    },
+    {
+      "tradeDate": "20251208",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.89
+    },
+    {
+      "tradeDate": "20251209",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.68
+    },
+    {
+      "tradeDate": "20251210",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.75
+    },
+    {
+      "tradeDate": "20251211",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.76
+    },
+    {
+      "tradeDate": "20251212",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.88
+    },
+    {
+      "tradeDate": "20251215",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.04
+    },
+    {
+      "tradeDate": "20251216",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.94
+    },
+    {
+      "tradeDate": "20251217",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.12
+    },
+    {
+      "tradeDate": "20251218",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.65
+    },
+    {
+      "tradeDate": "20251219",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.6
+    },
+    {
+      "tradeDate": "20251222",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.6
+    },
+    {
+      "tradeDate": "20251223",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.65
+    },
+    {
+      "tradeDate": "20251224",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.56
+    },
+    {
+      "tradeDate": "20251225",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.65
+    },
+    {
+      "tradeDate": "20251226",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.68
+    },
+    {
+      "tradeDate": "20251229",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.59
+    },
+    {
+      "tradeDate": "20251230",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.62
+    },
+    {
+      "tradeDate": "20251231",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.55
+    },
+    {
+      "tradeDate": "20260101",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.55
+    },
+    {
+      "tradeDate": "20260102",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.55
+    },
+    {
+      "tradeDate": "20260105",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.91
+    },
+    {
+      "tradeDate": "20260106",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.09
+    },
+    {
+      "tradeDate": "20260107",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.11
+    },
+    {
+      "tradeDate": "20260108",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.99
+    },
+    {
+      "tradeDate": "20260109",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20260112",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.09
+    },
+    {
+      "tradeDate": "20260113",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.06
+    },
+    {
+      "tradeDate": "20260114",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.99
+    },
+    {
+      "tradeDate": "20260115",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.99
+    },
+    {
+      "tradeDate": "20260116",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.88
+    },
+    {
+      "tradeDate": "20260119",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.92
+    },
+    {
+      "tradeDate": "20260120",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.97
+    },
+    {
+      "tradeDate": "20260121",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.83
+    },
+    {
+      "tradeDate": "20260122",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.8
+    },
+    {
+      "tradeDate": "20260123",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.73
+    },
+    {
+      "tradeDate": "20260126",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.94
+    },
+    {
+      "tradeDate": "20260127",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.85
+    },
+    {
+      "tradeDate": "20260128",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.93
+    },
+    {
+      "tradeDate": "20260129",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.55
+    },
+    {
+      "tradeDate": "20260130",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.22
+    },
+    {
+      "tradeDate": "20260202",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.01
+    },
+    {
+      "tradeDate": "20260203",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.26
+    },
+    {
+      "tradeDate": "20260204",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.73
+    },
+    {
+      "tradeDate": "20260205",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.79
+    },
+    {
+      "tradeDate": "20260206",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.6
+    },
+    {
+      "tradeDate": "20260209",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.7
+    },
+    {
+      "tradeDate": "20260210",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.67
+    },
+    {
+      "tradeDate": "20260211",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.72
+    },
+    {
+      "tradeDate": "20260212",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.62
+    },
+    {
+      "tradeDate": "20260213",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20260216",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20260217",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20260218",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20260219",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20260220",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20260223",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20260224",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.49
+    },
+    {
+      "tradeDate": "20260225",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.64
+    },
+    {
+      "tradeDate": "20260226",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.45
+    },
+    {
+      "tradeDate": "20260227",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.44
+    },
+    {
+      "tradeDate": "20260302",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.54
+    },
+    {
+      "tradeDate": "20260303",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.43
+    },
+    {
+      "tradeDate": "20260304",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.29
+    },
+    {
+      "tradeDate": "20260305",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.29
+    },
+    {
+      "tradeDate": "20260306",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.29
+    },
+    {
+      "tradeDate": "20260309",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.31
+    },
+    {
+      "tradeDate": "20260310",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.31
+    },
+    {
+      "tradeDate": "20260311",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.47
+    },
+    {
+      "tradeDate": "20260312",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.54
+    },
+    {
+      "tradeDate": "20260313",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.53
+    },
+    {
+      "tradeDate": "20260316",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.64
+    },
+    {
+      "tradeDate": "20260317",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.66
+    },
+    {
+      "tradeDate": "20260318",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.57
+    },
+    {
+      "tradeDate": "20260319",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.44
+    },
+    {
+      "tradeDate": "20260320",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.35
+    },
+    {
+      "tradeDate": "20260323",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.93
+    },
+    {
+      "tradeDate": "20260324",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.0
+    },
+    {
+      "tradeDate": "20260325",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.02
+    },
+    {
+      "tradeDate": "20260326",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.95
+    },
+    {
+      "tradeDate": "20260327",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.09
+    },
+    {
+      "tradeDate": "20260330",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.13
+    },
+    {
+      "tradeDate": "20260331",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.26
+    },
+    {
+      "tradeDate": "20260401",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20260402",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.48
+    },
+    {
+      "tradeDate": "20260403",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.35
+    },
+    {
+      "tradeDate": "20260406",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.35
+    },
+    {
+      "tradeDate": "20260407",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.33
+    },
+    {
+      "tradeDate": "20260408",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.55
+    },
+    {
+      "tradeDate": "20260409",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.49
+    },
+    {
+      "tradeDate": "20260410",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.43
+    },
+    {
+      "tradeDate": "20260413",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.32
+    },
+    {
+      "tradeDate": "20260414",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.38
+    },
+    {
+      "tradeDate": "20260415",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.46
+    },
+    {
+      "tradeDate": "20260416",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.49
+    },
+    {
+      "tradeDate": "20260417",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.2
+    },
+    {
+      "tradeDate": "20260420",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.23
+    },
+    {
+      "tradeDate": "20260421",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.25
+    },
+    {
+      "tradeDate": "20260422",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.23
+    },
+    {
+      "tradeDate": "20260423",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.29
+    },
+    {
+      "tradeDate": "20260424",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.44
+    },
+    {
+      "tradeDate": "20260427",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.18
+    },
+    {
+      "tradeDate": "20260428",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.36
+    },
+    {
+      "tradeDate": "20260429",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.43
+    },
+    {
+      "tradeDate": "20260430",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.28
+    },
+    {
+      "tradeDate": "20260504",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.27
+    },
+    {
+      "tradeDate": "20260505",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.27
+    },
+    {
+      "tradeDate": "20260506",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.25
+    },
+    {
+      "tradeDate": "20260507",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.11
+    },
+    {
+      "tradeDate": "20260508",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.07
+    },
+    {
+      "tradeDate": "20260511",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.04
+    },
+    {
+      "tradeDate": "20260512",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.01
+    },
+    {
+      "tradeDate": "20260513",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.91
+    },
+    {
+      "tradeDate": "20260514",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.83
+    },
+    {
+      "tradeDate": "20260515",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.74
+    },
+    {
+      "tradeDate": "20260518",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.63
+    },
+    {
+      "tradeDate": "20260519",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.63
+    },
+    {
+      "tradeDate": "20260520",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.61
+    },
+    {
+      "tradeDate": "20260521",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.49
+    },
+    {
+      "tradeDate": "20260522",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.4
+    },
+    {
+      "tradeDate": "20260525",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.3
+    },
+    {
+      "tradeDate": "20260526",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.31
+    },
+    {
+      "tradeDate": "20260527",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.42
+    },
+    {
+      "tradeDate": "20260528",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.24
+    },
+    {
+      "tradeDate": "20260529",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.49
+    },
+    {
+      "tradeDate": "20260601",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.58
+    },
+    {
+      "tradeDate": "20260602",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.57
+    },
+    {
+      "tradeDate": "20260603",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.47
+    },
+    {
+      "tradeDate": "20260604",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.29
+    },
+    {
+      "tradeDate": "20260605",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.24
+    },
+    {
+      "tradeDate": "20260608",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.25
+    },
+    {
+      "tradeDate": "20260609",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.1
+    },
+    {
+      "tradeDate": "20260610",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.16
+    },
+    {
+      "tradeDate": "20260611",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.19
+    },
+    {
+      "tradeDate": "20260612",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.21
+    },
+    {
+      "tradeDate": "20260615",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.44
+    },
+    {
+      "tradeDate": "20260616",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.39
+    },
+    {
+      "tradeDate": "20260617",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.29
+    },
+    {
+      "tradeDate": "20260618",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.01
+    },
+    {
+      "tradeDate": "20260619",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.01
+    },
+    {
+      "tradeDate": "20260622",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.41
+    },
+    {
+      "tradeDate": "20260623",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.02
+    },
+    {
+      "tradeDate": "20260624",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.21
+    },
+    {
+      "tradeDate": "20260625",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.25
+    },
+    {
+      "tradeDate": "20260626",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.68
+    },
+    {
+      "tradeDate": "20260629",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.76
+    },
+    {
+      "tradeDate": "20260630",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.66
+    },
+    {
+      "tradeDate": "20260701",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.7
+    },
+    {
+      "tradeDate": "20260702",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.61
+    },
+    {
+      "tradeDate": "20260703",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.74
+    },
+    {
+      "tradeDate": "20260706",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.76
+    },
+    {
+      "tradeDate": "20260707",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.5
+    },
+    {
+      "tradeDate": "20260708",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.44
+    },
+    {
+      "tradeDate": "20260709",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.48
+    },
+    {
+      "tradeDate": "20260710",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.51
+    },
+    {
+      "tradeDate": "20260713",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.29
+    },
+    {
+      "tradeDate": "20260714",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.6
+    },
+    {
+      "tradeDate": "20260715",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.0
+    },
+    {
+      "tradeDate": "20260716",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.92
+    },
+    {
+      "tradeDate": "20260717",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.6
+    },
+    {
+      "tradeDate": "20260720",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.21
+    },
+    {
+      "tradeDate": "20260721",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.27
+    },
+    {
+      "tradeDate": "20260722",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.32
+    },
+    {
+      "tradeDate": "20260723",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.28
+    },
+    {
+      "tradeDate": "20260724",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.03
+    },
+    {
+      "tradeDate": "20260727",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.17
+    },
+    {
+      "tradeDate": "20260728",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.21
+    },
+    {
+      "tradeDate": "20260729",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.37
+    },
+    {
+      "tradeDate": "20260730",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.6
+    },
+    {
+      "tradeDate": "20260731",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.68
+    },
+    {
+      "tradeDate": "20260803",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.66
+    },
+    {
+      "tradeDate": "20260804",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.6
+    },
+    {
+      "tradeDate": "20260805",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.67
+    },
+    {
+      "tradeDate": "20260806",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.65
+    },
+    {
+      "tradeDate": "20260807",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.78
+    },
+    {
+      "tradeDate": "20260810",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 18.1
+    },
+    {
+      "tradeDate": "20260811",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.86
+    },
+    {
+      "tradeDate": "20260812",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.93
+    },
+    {
+      "tradeDate": "20260813",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.84
+    },
+    {
+      "tradeDate": "20260814",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.74
+    },
+    {
+      "tradeDate": "20260817",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.6
+    },
+    {
+      "tradeDate": "20260818",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.61
+    },
+    {
+      "tradeDate": "20260819",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.41
+    },
+    {
+      "tradeDate": "20260820",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.38
+    },
+    {
+      "tradeDate": "20260821",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.39
+    },
+    {
+      "tradeDate": "20260824",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.51
+    },
+    {
+      "tradeDate": "20260825",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.5
+    },
+    {
+      "tradeDate": "20260826",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.54
+    },
+    {
+      "tradeDate": "20260827",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.57
+    },
+    {
+      "tradeDate": "20260828",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.67
+    },
+    {
+      "tradeDate": "20260831",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.74
+    },
+    {
+      "tradeDate": "20260901",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.98
+    },
+    {
+      "tradeDate": "20260902",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.85
+    },
+    {
+      "tradeDate": "20260903",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.93
+    },
+    {
+      "tradeDate": "20260904",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 17.04
+    },
+    {
+      "tradeDate": "20260907",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.99
+    },
+    {
+      "tradeDate": "20260908",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.92
+    },
+    {
+      "tradeDate": "20260909",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.95
+    },
+    {
+      "tradeDate": "20260910",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.83
+    },
+    {
+      "tradeDate": "20260911",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.63
+    },
+    {
+      "tradeDate": "20260914",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.61
+    },
+    {
+      "tradeDate": "20260915",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.57
+    },
+    {
+      "tradeDate": "20260916",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.52
+    },
+    {
+      "tradeDate": "20260917",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.49
+    },
+    {
+      "tradeDate": "20260918",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.5
+    },
+    {
+      "tradeDate": "20260921",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.5
+    },
+    {
+      "tradeDate": "20260922",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.47
+    },
+    {
+      "tradeDate": "20260923",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.37
+    },
+    {
+      "tradeDate": "20260924",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20260925",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20260928",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.03
+    },
+    {
+      "tradeDate": "20260929",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.99
+    },
+    {
+      "tradeDate": "20260930",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20261001",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20261002",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20261005",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20261006",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20261007",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.15
+    },
+    {
+      "tradeDate": "20261008",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.25
+    },
+    {
+      "tradeDate": "20261009",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.29
+    },
+    {
+      "tradeDate": "20261012",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.28
+    },
+    {
+      "tradeDate": "20261013",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.31
+    },
+    {
+      "tradeDate": "20261014",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.4
+    },
+    {
+      "tradeDate": "20261015",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.3
+    },
+    {
+      "tradeDate": "20261016",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.34
+    },
+    {
+      "tradeDate": "20261019",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20261020",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.36
+    },
+    {
+      "tradeDate": "20261021",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.14
+    },
+    {
+      "tradeDate": "20261022",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.96
+    },
+    {
+      "tradeDate": "20261023",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.19
+    },
+    {
+      "tradeDate": "20261026",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.28
+    },
+    {
+      "tradeDate": "20261027",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.2
+    },
+    {
+      "tradeDate": "20261028",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.07
+    },
+    {
+      "tradeDate": "20261029",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.17
+    },
+    {
+      "tradeDate": "20261030",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.31
+    },
+    {
+      "tradeDate": "20261102",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.26
+    },
+    {
+      "tradeDate": "20261103",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.5
+    },
+    {
+      "tradeDate": "20261104",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.41
+    },
+    {
+      "tradeDate": "20261105",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.42
+    },
+    {
+      "tradeDate": "20261106",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.31
+    },
+    {
+      "tradeDate": "20261109",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.24
+    },
+    {
+      "tradeDate": "20261110",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.17
+    },
+    {
+      "tradeDate": "20261111",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.98
+    },
+    {
+      "tradeDate": "20261112",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.91
+    },
+    {
+      "tradeDate": "20261113",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.0
+    },
+    {
+      "tradeDate": "20261116",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.1
+    },
+    {
+      "tradeDate": "20261117",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.14
+    },
+    {
+      "tradeDate": "20261118",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.08
+    },
+    {
+      "tradeDate": "20261119",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.14
+    },
+    {
+      "tradeDate": "20261120",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.17
+    },
+    {
+      "tradeDate": "20261123",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.97
+    },
+    {
+      "tradeDate": "20261124",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.98
+    },
+    {
+      "tradeDate": "20261125",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.94
+    },
+    {
+      "tradeDate": "20261126",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 15.92
+    },
+    {
+      "tradeDate": "20261127",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.17
+    },
+    {
+      "tradeDate": "20261130",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.26
+    },
+    {
+      "tradeDate": "20261201",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.32
+    },
+    {
+      "tradeDate": "20261202",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.33
+    },
+    {
+      "tradeDate": "20261203",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.35
+    },
+    {
+      "tradeDate": "20261204",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.37
+    },
+    {
+      "tradeDate": "20261207",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.6
+    },
+    {
+      "tradeDate": "20261208",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.53
+    },
+    {
+      "tradeDate": "20261209",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.59
+    },
+    {
+      "tradeDate": "20261210",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.64
+    },
+    {
+      "tradeDate": "20261211",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 16.64
+    },
+    {
+      "tradeDate": "20261214",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 13.32
+    },
+    {
+      "tradeDate": "20261215",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 13.24
+    },
+    {
+      "tradeDate": "20261216",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 13.16
+    },
+    {
+      "tradeDate": "20261217",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 13.13
+    }
+  ],
+  "success": true
+}

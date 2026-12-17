@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Tests for the Hongli V6 replica model and its anchor calibration."""
+
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+import sys
+
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import build  # noqa: E402
+import model  # noqa: E402
+
+
+class AnchorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.config = model.load_config()
+        cls.bundle = model.prepare_model(cls.config, offline=True)
+        cls.anchor = cls.bundle["anchor"]
+        cls.latest = cls.bundle["latest"]
+        cls.author = cls.config["author_display"]
+
+    def test_group_weights_match_the_known_denominators(self):
+        for key, maximum in (("valuation", 34), ("macro", 26), ("technical", 40)):
+            group = model.GROUPS[key]
+            self.assertEqual(sum(f["weight"] for f in group["factors"]), maximum)
+            self.assertEqual(group["max"], maximum)
+
+    def test_sample_size_is_1128(self):
+        self.assertEqual(self.anchor["sample_count"], 1128)
+        self.assertEqual(self.latest["sample_count"], 1128)
+
+    def test_anchor_screenshot_numbers(self):
+        self.assertEqual(build.fmt_score(self.anchor["overall"]["raw"]), build.fmt_score(self.author["score"]))
+        self.assertEqual(
+            build.fmt_raw(self.anchor["dimensions"]["valuation"]["raw"], 34),
+            f"{self.author['valuation_raw']:.2f} / {self.author['valuation_max']}",
+        )
+        self.assertEqual(
+            build.fmt_raw(self.anchor["dimensions"]["macro"]["raw"], 26),
+            f"{self.author['macro_raw']:.2f} / {self.author['macro_max']}",
+        )
+        self.assertEqual(
+            build.fmt_raw(self.anchor["dimensions"]["technical"]["raw"], 40),
+            f"{self.author['technical_raw']:.2f} / {self.author['technical_max']}",
+        )
+        self.assertAlmostEqual(self.anchor["overall"]["raw"], self.author["overall_raw"], places=9)
+
+    def test_anchor_screenshot_percentiles(self):
+        self.assertAlmostEqual(
+            self.anchor["dimensions"]["valuation"]["percentile"],
+            self.author["valuation_pct"] / 100.0,
+            places=10,
+        )
+        self.assertAlmostEqual(
+            self.anchor["dimensions"]["macro"]["percentile"],
+            self.author["macro_pct"] / 100.0,
+            places=10,
+        )
+        self.assertAlmostEqual(
+            self.anchor["dimensions"]["technical"]["percentile"],
+            self.author["technical_pct"] / 100.0,
+            places=10,
+        )
+        self.assertAlmostEqual(
+            self.anchor["overall"]["percentile"],
+            self.author["overall_pct"] / 100.0,
+            places=10,
+        )
+
+    def test_rendered_audit_has_no_mismatch(self):
+        page, all_match = build.render_detail_html(self.bundle, self.config)
+        self.assertTrue(all_match)
+        self.assertNotIn("✗ 需复核", page)
+        self.assertIn("2026-12-14 锚点一致", page)
+        self.assertIn("分数对应的操作策略（复刻分档）", page)
+        self.assertIn("偏强观察", page)
+        self.assertIn("重点跟踪", page)
+
+    def test_rating_thresholds(self):
+        self.assertEqual(model.rating_for_score(81.0), ("偏强观察", "watch-strong"))
+        self.assertEqual(model.rating_for_score(80.94), ("偏强观察", "watch-strong"))
+        self.assertEqual(model.rating_for_score(79.99), ("观察", "watch"))
+        self.assertEqual(model.rating_for_score(0.0), ("回避", "avoid"))
+        self.assertEqual(model.rating_action_for_score(90.0), "积极跟踪")
+        self.assertEqual(model.rating_action_for_score(80.0), "重点跟踪")
+        self.assertEqual(model.rating_action_for_score(40.0), "谨慎对待")
+        self.assertEqual(model.rating_action_for_key("avoid"), "不参与")
+
+    def test_cache_merge_keeps_old_kline_history(self):
+        cached = {
+            "data": {
+                "klines": [
+                    "2015-01-05,1,100,1,1,1,1,0,0,0,0",
+                    "2021-04-09,1,200,1,1,1,1,0,0,0,0",
+                ]
+            }
+        }
+        latest = {
+            "data": {
+                "klines": [
+                    "2021-04-09,1,201,1,1,1,1,0,0,0,0",
+                    "2026-12-16,1,300,1,1,1,1,0,0,0,0",
+                ]
+            }
+        }
+        merged = model._merge_source("em_kline", cached, latest)
+        rows = merged["data"]["klines"]
+        self.assertEqual([row[:10] for row in rows], ["2015-01-05", "2021-04-09", "2026-12-16"])
+        self.assertIn("2021-04-09,1,201", rows[1])
+
+    def test_cache_merge_keeps_old_csi_rows(self):
+        cached = {"data": [{"tradeDate": "20200501", "close": 1.0}, {"tradeDate": "20200504", "close": 2.0}]}
+        latest = {"data": [{"tradeDate": "20200504", "close": 3.0}, {"tradeDate": "20200505", "close": 4.0}]}
+        merged = model._merge_source("csi_index", cached, latest)
+        self.assertEqual([row["tradeDate"] for row in merged["data"]], ["20200501", "20200504", "20200505"])
+        self.assertEqual(merged["data"][1]["close"], 3.0)
+
+    def test_nine_index_board_and_author_order(self):
+        listing = self.bundle["list"]
+        self.assertEqual(listing["anchor_date"], "2026-12-09")
+        self.assertRegex(listing["latest_date"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertGreaterEqual(listing["latest_date"], "2026-12-16")
+        self.assertEqual(len(listing["entries"]), 9)
+        self.assertEqual(len(model.sources_for(self.config)), 22)
+        order = [
+            entry["code"] for entry in build._sorted_entries(listing["entries"], "author")
+        ]
+        self.assertEqual(
+            order,
+            ["932315", "931468", "932422", "000922", "H30269", "H50040", "000015", "931446", "930955"],
+        )
+        by_code = {entry["code"]: entry for entry in listing["entries"]}
+        configured = {item["code"]: item for item in self.config["list_indices"]}
+        for code, meta in configured.items():
+            for field in ("score", "valuation_pct", "macro_pct", "technical_pct", "overall_pct"):
+                self.assertAlmostEqual(by_code[code]["author"][field], meta["author"][field])
+            self.assertGreater(by_code[code]["latest"]["sample_count"], 30)
+
+    def test_list_render_contains_both_boards(self):
+        page = build.render_list_html(self.bundle, self.config)
+        self.assertEqual(page.count('class="idx-card"'), 18)
+        self.assertIn('data-board="author"', page)
+        self.assertIn('data-board="latest"', page)
+        self.assertIn('data-board="latest" hidden', page)
+        self.assertIn('data-family="quality"', page)
+        self.assertIn('data-family="lowvol"', page)
+        self.assertIn("中证红利质量指数", page)
+        self.assertIn("中证全指红利质量指数", page)
+        self.assertIn("作者原榜", page)
+        # 932315 的作者原榜行数据必须原样出现在服务端 HTML 中
+        self.assertIn('data-score="72.0400" data-valuation="0.857100"', page)
+        self.assertIn('href="detail-932315.html"', page)
+        self.assertIn('href="detail-931468.html"', page)
+        self.assertIn("分数对应的操作策略（复刻分档）", page)
+        self.assertIn("rating-badge rating-badge--watch-strong", page)
+        self.assertIn("偏强观察 · 重点跟踪", page)
+
+    def test_proxy_detail_pages_render(self):
+        listing = self.bundle["list"]
+        proxy_entries = [entry for entry in listing["entries"] if not entry["use_detail"]]
+        self.assertEqual(len(proxy_entries), 8)
+        for entry in proxy_entries:
+            page = build.render_proxy_detail_html(entry, self.bundle, self.config)
+            self.assertNotIn("%%", page)
+            self.assertIn(entry["name"], page)
+            self.assertIn(entry["symbol"], page)
+            self.assertIn("与作者原榜对照", page)
+            self.assertIn("子因子拆解", page)
+            self.assertIn("返回九只指数总榜", page)
+            self.assertIn("分数对应的操作策略（复刻分档）", page)
+            self.assertIn("rating-badge", page)
+
+    def test_931468_list_uses_detail_calibration(self):
+        listing = self.bundle["list"]
+        entry = next(item for item in listing["entries"] if item["code"] == "931468")
+        self.assertTrue(entry["use_detail"])
+        self.assertAlmostEqual(entry["latest"]["score"], self.bundle["latest"]["overall"]["raw"], places=10)
+        for key, field in (("valuation", "valuation_pct"), ("macro", "macro_pct"), ("technical", "technical_pct")):
+            self.assertAlmostEqual(
+                entry["latest"][field],
+                self.bundle["latest"]["dimensions"][key]["percentile"],
+                places=10,
+            )
+
+    def test_generic_index_types_and_families(self):
+        listing = self.bundle["list"]
+        families = {}
+        for entry in listing["entries"]:
+            families[entry["family"]] = families.get(entry["family"], 0) + 1
+        self.assertEqual(families, {"quality": 2, "lowvol": 5, "dividend": 2})
+        self.assertEqual(self.config["list_source_title"], "红利指数策略评分-20261209")
+
+    def test_previous_and_nine_index_versions_are_merged(self):
+        list_page = build.render_list_html(self.bundle, self.config)
+        self.assertIn('href="latest.html"', list_page)
+        self.assertIn('id="merged-931468"', list_page)
+        self.assertIn("上一版 12-14 详细模型", list_page)
+        self.assertIn("打开上一版完整看板", list_page)
+        self.assertIn("其余 8 只只有 12-09 的单行数据", list_page)
+        self.assertIn("上一版 931468 双锚点看板", list_page)
+
+        detail_page, _ = build.render_detail_html(self.bundle, self.config)
+        self.assertIn("第二张作者截图", detail_page)
+        self.assertIn("同一指数在 2026-12-09 九指数榜单里的另一条", detail_page)
+        self.assertIn("931468 的综合评分是 <b>80.20</b>", detail_page)
+        self.assertIn("53.65% / 64.59% / 72.78% / 72.06%", detail_page)
+        self.assertIn("打开九指数总榜", detail_page)
+
+    def test_latest_only_page_shows_nine_latest_scores_without_author_mode(self):
+        page = build.render_latest_html(self.bundle, self.config)
+        listing = self.bundle["list"]
+        self.assertEqual(page.count('class="idx-card"'), 9)
+        self.assertIn('<section class="board" data-board="latest" aria-label="最新模型">', page)
+        self.assertNotIn('data-board="latest" hidden', page)
+        self.assertNotIn('data-board="author"', page)
+        self.assertNotIn('role="tablist"', page)
+        self.assertNotIn('id="merged-931468"', page)
+        self.assertNotIn("上一版 12-14 详细模型，已接入", page)
+        self.assertIn("九只红利指数 · 最新模型得分", page)
+        self.assertIn("完整对照版（含作者原榜）", page)
+        self.assertIn('href="compare.html"', page)
+        for entry in listing["entries"]:
+            self.assertIn(f'data-code="{entry["code"]}"', page)
+            self.assertIn(f'href="detail-{entry["code"]}.html"', page)
+        entry_931468 = next(item for item in listing["entries"] if item["code"] == "931468")
+        self.assertIn(f'{entry_931468["latest"]["score"]:.2f}', page)
+        self.assertIn("仅显示最新模型估算", page)
+        self.assertIn("分数对应的操作策略（复刻分档）", page)
+        self.assertIn("偏强观察 · 重点跟踪", page)
+
+    def test_compare_page_shows_two_time_slots_side_by_side(self):
+        snap1430 = build._slot_snapshot_payload(self.bundle, "1430")
+        snap1600 = build._slot_snapshot_payload(self.bundle, "1600")
+        snap1430["generated_at"] = "2026-12-18 14:30"
+        snap1600["generated_at"] = "2026-12-18 16:00"
+        page = build.render_compare_html(
+            self.bundle,
+            self.config,
+            snapshots={"1430": snap1430, "1600": snap1600},
+        )
+        self.assertIn("14:30 / 16:00 两时段对比", page)
+        self.assertIn("14:30 更新", page)
+        self.assertIn("16:00 更新", page)
+        self.assertIn("更新 2026-12-18 14:30", page)
+        self.assertIn("更新 2026-12-18 16:00", page)
+        self.assertIn("16:00 − 14:30", page)
+        self.assertIn("综合分变化", page)
+        self.assertEqual(page.count('<td class="index-cell">'), 9)
+        self.assertEqual(page.count('<article class="m-cmp-card">'), 9)
+        self.assertIn("中证红利质量指数", page)
+        self.assertIn("931468.CSI", page)
+        self.assertIn('href="latest.html"', page)
+        self.assertIn('href="index.html"', page)
+        self.assertIn("每天 14:30 和 16:00", page)
+        self.assertIn("分数对应的操作策略（复刻分档）", page)
+        self.assertIn("rating-cell-action", page)
+        self.assertIn("m-score-action", page)
+
+    def test_compare_page_marks_a_pending_slot(self):
+        snap1430 = build._slot_snapshot_payload(self.bundle, "1430")
+        snap1600 = build._slot_snapshot_payload(self.bundle, "1600")
+        snap1430["generated_at"] = "2026-12-18 14:30"
+        snap1600["generated_at"] = "2026-12-17 16:00"
+        page = build.render_compare_html(
+            self.bundle,
+            self.config,
+            snapshots={"1430": snap1430, "1600": snap1600},
+        )
+        self.assertIn("16:00 待更新", page)
+        self.assertIn("今日 16:00 尚未生成", page)
+        self.assertIn("上次更新 <b>2026-12-17 16:00</b>", page)
+        self.assertIn("中证红利质量指数", page)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

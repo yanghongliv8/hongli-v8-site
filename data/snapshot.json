@@ -1,0 +1,2434 @@
+{
+  "latest": {
+    "date": "2026-12-17",
+    "sample_start": "2022-04-26",
+    "sample_end": "2026-12-17",
+    "sample_count": 1128,
+    "overall": {
+      "raw": 80.93991551599315,
+      "max": 100,
+      "percentile": 0.7444409287862845,
+      "rating": "偏强观察",
+      "rating_key": "watch-strong"
+    },
+    "dimensions": {
+      "valuation": {
+        "key": "valuation",
+        "title": "估值面",
+        "percentile_title": "估值面历史百分位",
+        "max": 34.0,
+        "raw": 28.77008957689712,
+        "percentile": 0.5697000000000001,
+        "percentile_raw": 0.3000886524822695,
+        "factors": [
+          {
+            "key": "pe_cheap",
+            "name": "PE 分位",
+            "hint": "低=便宜",
+            "weight": 20,
+            "pct": 0.48404255319148937
+          },
+          {
+            "key": "pe_chg_cheap",
+            "name": "PE 一年变化",
+            "hint": "下行=便宜",
+            "weight": 14,
+            "pct": 0.18173758865248224
+          }
+        ]
+      },
+      "macro": {
+        "key": "macro",
+        "title": "宏观面",
+        "percentile_title": "宏观面历史百分位",
+        "max": 26.0,
+        "raw": 23.63910433090542,
+        "percentile": 0.7619635400272522,
+        "percentile_raw": 0.5155141843971631,
+        "factors": [
+          {
+            "key": "broad_cheap",
+            "name": "沪深300 PE",
+            "hint": "低=环境偏宽",
+            "weight": 10,
+            "pct": 0.27748226950354615
+          },
+          {
+            "key": "bond_up",
+            "name": "十年国债 ETF 动量",
+            "hint": "价格涨=利率降",
+            "weight": 9,
+            "pct": 0.7934397163120568
+          },
+          {
+            "key": "fx_down",
+            "name": "USD/CNH 60日",
+            "hint": "人民币偏强",
+            "weight": 7,
+            "pct": 0.43528368794326244
+          }
+        ]
+      },
+      "technical": {
+        "key": "technical",
+        "title": "技术面",
+        "percentile_title": "技术面历史百分位",
+        "max": 40.0,
+        "raw": 28.53072160819061,
+        "percentile": 0.7033072134884458,
+        "percentile_raw": 0.1449468085106383,
+        "factors": [
+          {
+            "key": "trend",
+            "name": "相对200日均线",
+            "hint": "站上=趋势强",
+            "weight": 8,
+            "pct": 0.1773049645390071
+          },
+          {
+            "key": "ma_cross",
+            "name": "50/200日均线",
+            "hint": "多头=趋势强",
+            "weight": 6,
+            "pct": 0.06028368794326241
+          },
+          {
+            "key": "mom60",
+            "name": "60日动量",
+            "hint": "涨得稳=强",
+            "weight": 8,
+            "pct": 0.16489361702127658
+          },
+          {
+            "key": "mom20",
+            "name": "20日动量",
+            "hint": "短期趋势",
+            "weight": 4,
+            "pct": 0.6604609929078015
+          },
+          {
+            "key": "rs60",
+            "name": "相对沪深300 60日",
+            "hint": "跑赢=强",
+            "weight": 8,
+            "pct": 0.7349290780141844
+          },
+          {
+            "key": "rsi_low",
+            "name": "RSI14 低位",
+            "hint": "越低=越超卖",
+            "weight": 6,
+            "pct": 0.4228723404255319
+          }
+        ]
+      }
+    }
+  },
+  "anchor": {
+    "date": "2026-12-14",
+    "sample_start": "2022-04-21",
+    "sample_end": "2026-12-14",
+    "sample_count": 1128,
+    "overall": {
+      "raw": 81.0,
+      "max": 100,
+      "percentile": 0.7471,
+      "rating": "偏强观察",
+      "rating_key": "watch-strong"
+    },
+    "dimensions": {
+      "valuation": {
+        "key": "valuation",
+        "title": "估值面",
+        "percentile_title": "估值面历史百分位",
+        "max": 34.0,
+        "raw": 28.766,
+        "percentile": 0.5697000000000001,
+        "percentile_raw": 0.3000886524822695,
+        "factors": [
+          {
+            "key": "pe_cheap",
+            "name": "PE 分位",
+            "hint": "低=便宜",
+            "weight": 20,
+            "pct": 0.4822695035460993
+          },
+          {
+            "key": "pe_chg_cheap",
+            "name": "PE 一年变化",
+            "hint": "下行=便宜",
+            "weight": 14,
+            "pct": 0.18351063829787229
+          }
+        ]
+      },
+      "macro": {
+        "key": "macro",
+        "title": "宏观面",
+        "percentile_title": "宏观面历史百分位",
+        "max": 26.0,
+        "raw": 23.576,
+        "percentile": 0.7489,
+        "percentile_raw": 0.4942375886524823,
+        "factors": [
+          {
+            "key": "broad_cheap",
+            "name": "沪深300 PE",
+            "hint": "低=环境偏宽",
+            "weight": 10,
+            "pct": 0.2655141843971631
+          },
+          {
+            "key": "bond_up",
+            "name": "十年国债 ETF 动量",
+            "hint": "价格涨=利率降",
+            "weight": 9,
+            "pct": 0.7712765957446809
+          },
+          {
+            "key": "fx_down",
+            "name": "USD/CNH 60日",
+            "hint": "人民币偏强",
+            "weight": 7,
+            "pct": 0.4450354609929078
+          }
+        ]
+      },
+      "technical": {
+        "key": "technical",
+        "title": "技术面",
+        "percentile_title": "技术面历史百分位",
+        "max": 40.0,
+        "raw": 28.658,
+        "percentile": 0.7161,
+        "percentile_raw": 0.1600177304964539,
+        "factors": [
+          {
+            "key": "trend",
+            "name": "相对200日均线",
+            "hint": "站上=趋势强",
+            "weight": 8,
+            "pct": 0.18173758865248227
+          },
+          {
+            "key": "ma_cross",
+            "name": "50/200日均线",
+            "hint": "多头=趋势强",
+            "weight": 6,
+            "pct": 0.07358156028368794
+          },
+          {
+            "key": "mom60",
+            "name": "60日动量",
+            "hint": "涨得稳=强",
+            "weight": 8,
+            "pct": 0.17907801418439717
+          },
+          {
+            "key": "mom20",
+            "name": "20日动量",
+            "hint": "短期趋势",
+            "weight": 4,
+            "pct": 0.6099290780141844
+          },
+          {
+            "key": "rs60",
+            "name": "相对沪深300 60日",
+            "hint": "跑赢=强",
+            "weight": 8,
+            "pct": 0.7898936170212766
+          },
+          {
+            "key": "rsi_low",
+            "name": "RSI14 低位",
+            "hint": "越低=越超卖",
+            "weight": 6,
+            "pct": 0.37765957446808507
+          }
+        ]
+      }
+    }
+  },
+  "list": {
+    "anchor_date": "2026-12-09",
+    "latest_date": "2026-12-17",
+    "damping": 0.5,
+    "entries": [
+      {
+        "code": "932315",
+        "symbol": "932315.CSI",
+        "name": "中证全指红利质量指数",
+        "family": "quality",
+        "family_label": "红利质量",
+        "use_detail": false,
+        "author": {
+          "score": 72.04,
+          "valuation_pct": 0.8571,
+          "macro_pct": 0.9107,
+          "technical_pct": 0.4762,
+          "overall_pct": 0.8333
+        },
+        "latest": {
+          "score": 73.97748915958229,
+          "valuation_pct": 1.0,
+          "macro_pct": 0.866523385432765,
+          "technical_pct": 0.535421682942518,
+          "overall_pct": 0.9898614375099202,
+          "sample_count": 349,
+          "sample_start": "2025-07-14",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.997134670487106
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.997134670487106
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.8080229226361031
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 1.0
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.011461318051575908
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.2492836676217765
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.10315186246418338
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.30945558739255014
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.6074498567335244
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.7650429799426934
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.46704871060171915
+                }
+              ]
+            }
+          },
+          "method": "anchored-damped",
+          "model_total_raw": 88.50074504918963,
+          "model_p_raw": {
+            "valuation": 0.998567335243553,
+            "macro": 0.8008595988538681,
+            "technical": 0.3123209169054441,
+            "overall": 0.7664756446991404
+          }
+        },
+        "anchor_model": {
+          "date": "2026-12-09",
+          "sample_start": "2025-07-14",
+          "sample_end": "2026-12-09",
+          "sample_count": 343,
+          "total_raw": 84.62576673002505,
+          "overall_p_raw": 0.45335276967930027,
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "max": 34.0,
+              "raw": 31.23123327821792,
+              "percentile_raw": 0.6224489795918368,
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.46355685131195334
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7813411078717201
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "max": 26.0,
+              "raw": 24.757425243183796,
+              "percentile_raw": 0.8892128279883382,
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.8629737609329446
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.9970845481049563
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.08163265306122447
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "max": 40.0,
+              "raw": 28.63710820862333,
+              "percentile_raw": 0.19387755102040816,
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.24489795918367346
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.026239067055393587
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.25072886297376096
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.5801749271137027
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.7463556851311953
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.3177842565597667
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "931468",
+        "symbol": "931468.CSI",
+        "name": "中证红利质量指数",
+        "family": "quality",
+        "family_label": "红利质量",
+        "use_detail": true,
+        "author": {
+          "score": 80.2,
+          "valuation_pct": 0.5365,
+          "macro_pct": 0.6459,
+          "technical_pct": 0.7278,
+          "overall_pct": 0.7206
+        },
+        "latest": {
+          "score": 80.93991551599315,
+          "valuation_pct": 0.5697000000000001,
+          "macro_pct": 0.7619635400272522,
+          "technical_pct": 0.7033072134884458,
+          "overall_pct": 0.7444409287862845,
+          "sample_count": 1128,
+          "sample_start": "2022-04-26",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.48404255319148937
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.18173758865248224
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.27748226950354615
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.7934397163120568
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.43528368794326244
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.1773049645390071
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.06028368794326241
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.16489361702127658
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.6604609929078015
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.7349290780141844
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.4228723404255319
+                }
+              ]
+            }
+          },
+          "method": "detail-calibration"
+        },
+        "anchor_model": null
+      },
+      {
+        "code": "932422",
+        "symbol": "932422.CSI",
+        "name": "中证A500红利低波动指数",
+        "family": "lowvol",
+        "family_label": "红利低波",
+        "use_detail": false,
+        "author": {
+          "score": 29.85,
+          "valuation_pct": 0.3396,
+          "macro_pct": 0.6038,
+          "technical_pct": 0.3585,
+          "overall_pct": 0.3962
+        },
+        "latest": {
+          "score": 31.429241432978763,
+          "valuation_pct": 0.44850436746987954,
+          "macro_pct": 0.5703097891566264,
+          "technical_pct": 0.3163878012048193,
+          "overall_pct": 0.46500647590361444,
+          "sample_count": 166,
+          "sample_start": "2026-04-16",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.27108433734939763
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.45783132530120485
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.7590361445783133
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 1.0
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.0060240963855421326
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.8734939759036144
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 1.0
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.8975903614457831
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.3795180722891566
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.8433734939759037
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.536144578313253
+                }
+              ]
+            }
+          },
+          "method": "anchored-damped",
+          "model_total_raw": 90.14202069412153,
+          "model_p_raw": {
+            "valuation": 0.35843373493975905,
+            "macro": 0.786144578313253,
+            "technical": 0.9126506024096386,
+            "overall": 0.9969879518072289
+          }
+        },
+        "anchor_model": {
+          "date": "2026-12-09",
+          "sample_start": "2026-04-16",
+          "sample_end": "2026-12-09",
+          "sample_count": 160,
+          "total_raw": 86.983537828164,
+          "overall_p_raw": 0.859375,
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "max": 34.0,
+              "raw": 24.665312284301248,
+              "percentile_raw": 0.140625,
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.09375
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.20625000000000004
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "max": 26.0,
+              "raw": 24.694051248189343,
+              "percentile_raw": 0.853125,
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.871875
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.99375
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.025000000000000022
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "max": 40.0,
+              "raw": 37.624174295673406,
+              "percentile_raw": 0.996875,
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.925
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 1.0
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.875
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.775
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.91875
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.38125
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "000922",
+        "symbol": "000922.SH",
+        "name": "中证红利指数",
+        "family": "dividend",
+        "family_label": "红利",
+        "use_detail": false,
+        "author": {
+          "score": 51.75,
+          "valuation_pct": 0.0509,
+          "macro_pct": 0.2957,
+          "technical_pct": 0.5704,
+          "overall_pct": 0.2233
+        },
+        "latest": {
+          "score": 52.822015125451344,
+          "valuation_pct": 0.08015531914893617,
+          "macro_pct": 0.30988439716312055,
+          "technical_pct": 0.6801074468085107,
+          "overall_pct": 0.31638510638297873,
+          "sample_count": 1128,
+          "sample_start": "2022-04-26",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.049645390070921946
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7304964539007093
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.27748226950354615
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.7934397163120568
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.43528368794326244
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.3519503546099291
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.34131205673758863
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.5336879432624113
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.4698581560283688
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9335106382978723
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.4769503546099291
+                }
+              ]
+            }
+          },
+          "method": "anchored-damped",
+          "model_total_raw": 84.61517874391774,
+          "model_p_raw": {
+            "valuation": 0.33023049645390073,
+            "macro": 0.5155141843971631,
+            "technical": 0.6170212765957447,
+            "overall": 0.46852836879432624
+          }
+        },
+        "anchor_model": {
+          "date": "2026-12-09",
+          "sample_start": "2022-04-18",
+          "sample_end": "2026-12-09",
+          "sample_count": 1128,
+          "total_raw": 82.47114849301505,
+          "overall_p_raw": 0.2823581560283688,
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "max": 34.0,
+              "raw": 27.927112448709792,
+              "percentile_raw": 0.2717198581560284,
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.018617021276595702
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7012411347517731
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "max": 26.0,
+              "raw": 23.55751449490804,
+              "percentile_raw": 0.487145390070922,
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.30053191489361697
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.6870567375886525
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.4929078014184397
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "max": 40.0,
+              "raw": 30.986521549397217,
+              "percentile_raw": 0.3976063829787234,
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.2907801418439716
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.31117021276595747
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.24911347517730498
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.46631205673758863
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9042553191489362
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.49379432624113473
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "H30269",
+        "symbol": "H30269.CSI",
+        "name": "中证红利低波动指数",
+        "family": "lowvol",
+        "family_label": "红利低波",
+        "use_detail": false,
+        "author": {
+          "score": 40.91,
+          "valuation_pct": 0.1671,
+          "macro_pct": 0.3019,
+          "technical_pct": 0.3829,
+          "overall_pct": 0.2015
+        },
+        "latest": {
+          "score": 41.217252079026416,
+          "valuation_pct": 0.20389078014184395,
+          "macro_pct": 0.31608439716312053,
+          "technical_pct": 0.37935390070921987,
+          "overall_pct": 0.22765248226950358,
+          "sample_count": 1128,
+          "sample_start": "2022-04-26",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.06294326241134751
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7828014184397163
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.27748226950354615
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.7934397163120568
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.43528368794326244
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.4849290780141844
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.6312056737588653
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.6347517730496454
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.17907801418439717
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9202127659574468
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.7455673758865249
+                }
+              ]
+            }
+          },
+          "method": "anchored-damped",
+          "model_total_raw": 86.86653450818727,
+          "model_p_raw": {
+            "valuation": 0.337322695035461,
+            "macro": 0.5155141843971631,
+            "technical": 0.762854609929078,
+            "overall": 0.6467198581560284
+          }
+        },
+        "anchor_model": {
+          "date": "2026-12-09",
+          "sample_start": "2022-04-18",
+          "sample_end": "2026-12-09",
+          "sample_count": 1128,
+          "total_raw": 86.25203035013443,
+          "overall_p_raw": 0.5944148936170213,
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "max": 34.0,
+              "raw": 28.090485542382375,
+              "percentile_raw": 0.2637411347517731,
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.017287234042553168
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7296099290780143
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "max": 26.0,
+              "raw": 23.55751449490804,
+              "percentile_raw": 0.487145390070922,
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.30053191489361697
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.6870567375886525
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.4929078014184397
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "max": 40.0,
+              "raw": 34.60403031284402,
+              "percentile_raw": 0.7699468085106383,
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.5416666666666666
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.5673758865248227
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.5638297872340425
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.5301418439716312
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9166666666666666
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.6533687943262412
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "H50040",
+        "symbol": "H50040.CSI",
+        "name": "上证红利低波动指数",
+        "family": "lowvol",
+        "family_label": "红利低波",
+        "use_detail": false,
+        "author": {
+          "score": 42.94,
+          "valuation_pct": 0.1478,
+          "macro_pct": 0.3614,
+          "technical_pct": 0.4152,
+          "overall_pct": 0.1872
+        },
+        "latest": {
+          "score": 42.99597008007049,
+          "valuation_pct": 0.1384914893617021,
+          "macro_pct": 0.37558439716312053,
+          "technical_pct": 0.42317872340425533,
+          "overall_pct": 0.19296241134751774,
+          "sample_count": 1128,
+          "sample_start": "2022-04-26",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.024822695035460973
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.6436170212765957
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.27748226950354615
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.7934397163120568
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.43528368794326244
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.43351063829787234
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.5053191489361702
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.6471631205673759
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.22783687943262412
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9228723404255319
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.625886524822695
+                }
+              ]
+            }
+          },
+          "method": "anchored-damped",
+          "model_total_raw": 85.00133952734446,
+          "model_p_raw": {
+            "valuation": 0.21320921985815602,
+            "macro": 0.5155141843971631,
+            "technical": 0.7318262411347518,
+            "overall": 0.5013297872340425
+          }
+        },
+        "anchor_model": {
+          "date": "2026-12-09",
+          "sample_start": "2022-04-18",
+          "sample_end": "2026-12-09",
+          "sample_count": 1128,
+          "total_raw": 84.88939936720347,
+          "overall_p_raw": 0.48980496453900707,
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "max": 34.0,
+              "raw": 27.742295773223873,
+              "percentile_raw": 0.23182624113475178,
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.01817375886524819
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.6728723404255319
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "max": 26.0,
+              "raw": 23.55751449490804,
+              "percentile_raw": 0.487145390070922,
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.30053191489361697
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.6870567375886525
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.4929078014184397
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "max": 40.0,
+              "raw": 33.58958909907155,
+              "percentile_raw": 0.7158687943262412,
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.4228723404255319
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.4228723404255319
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.5434397163120568
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.5398936170212766
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9140070921985816
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.6072695035460993
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "000015",
+        "symbol": "000015.SH",
+        "name": "上证红利指数",
+        "family": "dividend",
+        "family_label": "红利",
+        "use_detail": false,
+        "author": {
+          "score": 38.52,
+          "valuation_pct": 0.124,
+          "macro_pct": 0.2847,
+          "technical_pct": 0.251,
+          "overall_pct": 0.1366
+        },
+        "latest": {
+          "score": 38.97447127091251,
+          "valuation_pct": 0.13064893617021275,
+          "macro_pct": 0.29888439716312054,
+          "technical_pct": 0.2775957446808511,
+          "overall_pct": 0.16895815602836883,
+          "sample_count": 1128,
+          "sample_start": "2022-04-26",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.03767730496453903
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7340425531914894
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.27748226950354615
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.7934397163120568
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.43528368794326244
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.6852836879432624
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.726063829787234
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.5771276595744681
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.5159574468085106
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9166666666666666
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.3856382978723404
+                }
+              ]
+            }
+          },
+          "method": "anchored-damped",
+          "model_total_raw": 86.77147905381646,
+          "model_p_raw": {
+            "valuation": 0.3257978723404255,
+            "macro": 0.5155141843971631,
+            "technical": 0.7912234042553191,
+            "overall": 0.6538120567375887
+          }
+        },
+        "anchor_model": {
+          "date": "2026-12-09",
+          "sample_start": "2022-04-18",
+          "sample_end": "2026-12-09",
+          "sample_count": 1128,
+          "total_raw": 85.86253651199145,
+          "overall_p_raw": 0.589095744680851,
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "max": 34.0,
+              "raw": 28.204807020675055,
+              "percentile_raw": 0.3125,
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.027482269503546153
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7340425531914894
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "max": 26.0,
+              "raw": 23.55751449490804,
+              "percentile_raw": 0.487145390070922,
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.30053191489361697
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.6870567375886525
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.4929078014184397
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "max": 40.0,
+              "raw": 34.100214996408354,
+              "percentile_raw": 0.738031914893617,
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.6675531914893617
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.7207446808510638
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.34308510638297873
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.6418439716312057
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.8882978723404256
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.401595744680851
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "931446",
+        "symbol": "931446.CSI",
+        "name": "中证东方红红利低波动指数",
+        "family": "lowvol",
+        "family_label": "红利低波",
+        "use_detail": false,
+        "author": {
+          "score": 32.52,
+          "valuation_pct": 0.0144,
+          "macro_pct": 0.1218,
+          "technical_pct": 0.3381,
+          "overall_pct": 0.0734
+        },
+        "latest": {
+          "score": 32.52104549764964,
+          "valuation_pct": 0.021492198581560266,
+          "macro_pct": 0.13598439716312055,
+          "technical_pct": 0.32657517730496455,
+          "overall_pct": 0.07472978723404254,
+          "sample_count": 1128,
+          "sample_start": "2022-04-26",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.05319148936170215
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7074468085106382
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.27748226950354615
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.7934397163120568
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.43528368794326244
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.4787234042553192
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.5177304964539007
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.6781914893617021
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.2632978723404255
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9370567375886525
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.6586879432624113
+                }
+              ]
+            }
+          },
+          "method": "anchored-damped",
+          "model_total_raw": 86.17113831779635,
+          "model_p_raw": {
+            "valuation": 0.28679078014184395,
+            "macro": 0.5155141843971631,
+            "technical": 0.7681737588652482,
+            "overall": 0.587322695035461
+          }
+        },
+        "anchor_model": {
+          "date": "2026-12-09",
+          "sample_start": "2022-04-18",
+          "sample_end": "2026-12-09",
+          "sample_count": 1128,
+          "total_raw": 86.16904732249708,
+          "overall_p_raw": 0.5846631205673759,
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "max": 34.0,
+              "raw": 28.13497244582959,
+              "percentile_raw": 0.2726063829787234,
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.04166666666666663
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.7021276595744681
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "max": 26.0,
+              "raw": 23.55751449490804,
+              "percentile_raw": 0.487145390070922,
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.30053191489361697
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.6870567375886525
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.4929078014184397
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "max": 40.0,
+              "raw": 34.476560381759455,
+              "percentile_raw": 0.7912234042553191,
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.5203900709219859
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.47606382978723405
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.6471631205673759
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.6586879432624113
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9583333333333334
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.47251773049645385
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "code": "930955",
+        "symbol": "930955.CSI",
+        "name": "中证红利低波动100指数",
+        "family": "lowvol",
+        "family_label": "红利低波",
+        "use_detail": false,
+        "author": {
+          "score": 39.15,
+          "valuation_pct": 0.0254,
+          "macro_pct": 0.0967,
+          "technical_pct": 0.3338,
+          "overall_pct": 0.0501
+        },
+        "latest": {
+          "score": 39.923276705310506,
+          "valuation_pct": 0.06618014184397164,
+          "macro_pct": 0.11088439716312055,
+          "technical_pct": 0.35995248226950355,
+          "overall_pct": 0.10196170212765956,
+          "sample_count": 1128,
+          "sample_start": "2022-04-26",
+          "sample_end": "2026-12-17",
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.14982269503546097
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.8803191489361702
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.27748226950354615
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.7934397163120568
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.43528368794326244
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.6090425531914894
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.4725177304964539
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.8625886524822695
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.48138297872340424
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9858156028368794
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.38475177304964536
+                }
+              ]
+            }
+          },
+          "method": "anchored-damped",
+          "model_total_raw": 88.57263296581593,
+          "model_p_raw": {
+            "valuation": 0.4773936170212766,
+            "macro": 0.5155141843971631,
+            "technical": 0.8816489361702128,
+            "overall": 0.7610815602836879
+          }
+        },
+        "anchor_model": {
+          "date": "2026-12-09",
+          "sample_start": "2022-04-18",
+          "sample_end": "2026-12-09",
+          "sample_count": 1128,
+          "total_raw": 87.02607955519491,
+          "overall_p_raw": 0.6573581560283688,
+          "dimensions": {
+            "valuation": {
+              "key": "valuation",
+              "title": "估值面",
+              "percentile_title": "估值面历史百分位",
+              "max": 34.0,
+              "raw": 28.950450251196223,
+              "percentile_raw": 0.3958333333333333,
+              "factors": [
+                {
+                  "key": "pe_cheap",
+                  "name": "PE 分位",
+                  "hint": "低=便宜",
+                  "weight": 20,
+                  "pct": 0.04432624113475181
+                },
+                {
+                  "key": "pe_chg_cheap",
+                  "name": "PE 一年变化",
+                  "hint": "下行=便宜",
+                  "weight": 14,
+                  "pct": 0.8439716312056738
+                }
+              ]
+            },
+            "macro": {
+              "key": "macro",
+              "title": "宏观面",
+              "percentile_title": "宏观面历史百分位",
+              "max": 26.0,
+              "raw": 23.55751449490804,
+              "percentile_raw": 0.487145390070922,
+              "factors": [
+                {
+                  "key": "broad_cheap",
+                  "name": "沪深300 PE",
+                  "hint": "低=环境偏宽",
+                  "weight": 10,
+                  "pct": 0.30053191489361697
+                },
+                {
+                  "key": "bond_up",
+                  "name": "十年国债 ETF 动量",
+                  "hint": "价格涨=利率降",
+                  "weight": 9,
+                  "pct": 0.6870567375886525
+                },
+                {
+                  "key": "fx_down",
+                  "name": "USD/CNH 60日",
+                  "hint": "人民币偏强",
+                  "weight": 7,
+                  "pct": 0.4929078014184397
+                }
+              ]
+            },
+            "technical": {
+              "key": "technical",
+              "title": "技术面",
+              "percentile_title": "技术面历史百分位",
+              "max": 40.0,
+              "raw": 34.518114809090655,
+              "percentile_raw": 0.8293439716312057,
+              "factors": [
+                {
+                  "key": "trend",
+                  "name": "相对200日均线",
+                  "hint": "站上=趋势强",
+                  "weight": 8,
+                  "pct": 0.5806737588652482
+                },
+                {
+                  "key": "ma_cross",
+                  "name": "50/200日均线",
+                  "hint": "多头=趋势强",
+                  "weight": 6,
+                  "pct": 0.37145390070921985
+                },
+                {
+                  "key": "mom60",
+                  "name": "60日动量",
+                  "hint": "涨得稳=强",
+                  "weight": 8,
+                  "pct": 0.800531914893617
+                },
+                {
+                  "key": "mom20",
+                  "name": "20日动量",
+                  "hint": "短期趋势",
+                  "weight": 4,
+                  "pct": 0.7384751773049646
+                },
+                {
+                  "key": "rs60",
+                  "name": "相对沪深300 60日",
+                  "hint": "跑赢=强",
+                  "weight": 8,
+                  "pct": 0.9831560283687943
+                },
+                {
+                  "key": "rsi_low",
+                  "name": "RSI14 低位",
+                  "hint": "越低=越超卖",
+                  "weight": 6,
+                  "pct": 0.22163120567375882
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "benchmark_code": "000300",
+    "source_article": "https://mp.weixin.qq.com/s/hTcA9uOl4vRoxjOmssNBTw",
+    "source_title": "红利指数策略评分-20261209"
+  },
+  "calibration": {
+    "gamma": {
+      "valuation": 0.16329091560638628,
+      "macro": 0.13677028928636406,
+      "technical": 0.32533560278711654
+    },
+    "delta": {
+      "valuation": 0.4674387013328391,
+      "macro": 0.41029351997123364,
+      "technical": 0.18223236273299373,
+      "overall": 0.15910554055455314
+    },
+    "anchor_p_raw": {
+      "valuation": 0.3000886524822695,
+      "macro": 0.4942375886524823,
+      "technical": 0.1600177304964539
+    },
+    "overall_p_raw": 0.1600177304964539,
+    "anchor_sample_start": "2022-04-21"
+  },
+  "fetch": {
+    "offline": false,
+    "total": 22,
+    "used_cache": [],
+    "live": 22,
+    "fetched_at": "2026-12-17 21:57"
+  },
+  "author_display": {
+    "date": "2026-12-14",
+    "score": 81.0,
+    "valuation_raw": 28.77,
+    "valuation_max": 34,
+    "macro_raw": 23.58,
+    "macro_max": 26,
+    "technical_raw": 28.66,
+    "technical_max": 40,
+    "overall_raw": 81.0,
+    "overall_max": 100,
+    "valuation_pct": 56.97,
+    "macro_pct": 74.89,
+    "technical_pct": 71.61,
+    "overall_pct": 74.71,
+    "sample_count": 1128
+  },
+  "generated_at": "2026-12-17 21:57"
+}

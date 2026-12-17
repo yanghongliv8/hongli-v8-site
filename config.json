@@ -1,0 +1,176 @@
+{
+  "index_code": "931468",
+  "index_symbol": "931468.CSI",
+  "index_name": "中证红利质量指数",
+  "anchor_date": "2026-12-14",
+  "sample_size": 1128,
+  "authors_contract": "V6_SCORE_MODEL_V4_CONTRACT",
+  "model_id": "V6_RECON_MODEL_V1",
+  "anchor_targets": {
+    "valuation_raw": 28.766,
+    "macro_raw": 23.576,
+    "technical_raw": 28.658,
+    "valuation_pct": 0.5697,
+    "macro_pct": 0.7489,
+    "technical_pct": 0.7161,
+    "overall_pct": 0.7471
+  },
+  "author_display": {
+    "date": "2026-12-14",
+    "score": 81.00,
+    "valuation_raw": 28.77,
+    "valuation_max": 34,
+    "macro_raw": 23.58,
+    "macro_max": 26,
+    "technical_raw": 28.66,
+    "technical_max": 40,
+    "overall_raw": 81.00,
+    "overall_max": 100,
+    "valuation_pct": 56.97,
+    "macro_pct": 74.89,
+    "technical_pct": 71.61,
+    "overall_pct": 74.71,
+    "sample_count": 1128
+  },
+  "source_article": "https://mp.weixin.qq.com/s/h5BzzgZJEkjH33TmFSSw1A",
+  "source_account": "纳指红利养老之路",
+  "list_anchor_date": "2026-12-09",
+  "list_default_mode": "author",
+  "list_update_damping": 0.5,
+  "list_source_article": "https://mp.weixin.qq.com/s/hTcA9uOl4vRoxjOmssNBTw",
+  "list_source_title": "红利指数策略评分-20261209",
+  "benchmark": {
+    "code": "000300",
+    "symbol": "000300.SH",
+    "name": "沪深300"
+  },
+  "list_indices": [
+    {
+      "code": "932315",
+      "symbol": "932315.CSI",
+      "name": "中证全指红利质量指数",
+      "family": "quality",
+      "family_label": "红利质量",
+      "author": {
+        "score": 72.04,
+        "valuation_pct": 0.8571,
+        "macro_pct": 0.9107,
+        "technical_pct": 0.4762,
+        "overall_pct": 0.8333
+      }
+    },
+    {
+      "code": "931468",
+      "symbol": "931468.CSI",
+      "name": "中证红利质量指数",
+      "family": "quality",
+      "family_label": "红利质量",
+      "use_detail": true,
+      "author": {
+        "score": 80.20,
+        "valuation_pct": 0.5365,
+        "macro_pct": 0.6459,
+        "technical_pct": 0.7278,
+        "overall_pct": 0.7206
+      }
+    },
+    {
+      "code": "932422",
+      "symbol": "932422.CSI",
+      "name": "中证A500红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "author": {
+        "score": 29.85,
+        "valuation_pct": 0.3396,
+        "macro_pct": 0.6038,
+        "technical_pct": 0.3585,
+        "overall_pct": 0.3962
+      }
+    },
+    {
+      "code": "000922",
+      "symbol": "000922.SH",
+      "name": "中证红利指数",
+      "family": "dividend",
+      "family_label": "红利",
+      "author": {
+        "score": 51.75,
+        "valuation_pct": 0.0509,
+        "macro_pct": 0.2957,
+        "technical_pct": 0.5704,
+        "overall_pct": 0.2233
+      }
+    },
+    {
+      "code": "H30269",
+      "symbol": "H30269.CSI",
+      "name": "中证红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "author": {
+        "score": 40.91,
+        "valuation_pct": 0.1671,
+        "macro_pct": 0.3019,
+        "technical_pct": 0.3829,
+        "overall_pct": 0.2015
+      }
+    },
+    {
+      "code": "H50040",
+      "symbol": "H50040.CSI",
+      "name": "上证红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "author": {
+        "score": 42.94,
+        "valuation_pct": 0.1478,
+        "macro_pct": 0.3614,
+        "technical_pct": 0.4152,
+        "overall_pct": 0.1872
+      }
+    },
+    {
+      "code": "000015",
+      "symbol": "000015.SH",
+      "name": "上证红利指数",
+      "family": "dividend",
+      "family_label": "红利",
+      "author": {
+        "score": 38.52,
+        "valuation_pct": 0.1240,
+        "macro_pct": 0.2847,
+        "technical_pct": 0.2510,
+        "overall_pct": 0.1366
+      }
+    },
+    {
+      "code": "931446",
+      "symbol": "931446.CSI",
+      "name": "中证东方红红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "author": {
+        "score": 32.52,
+        "valuation_pct": 0.0144,
+        "macro_pct": 0.1218,
+        "technical_pct": 0.3381,
+        "overall_pct": 0.0734
+      }
+    },
+    {
+      "code": "930955",
+      "symbol": "930955.CSI",
+      "name": "中证红利低波动100指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "author": {
+        "score": 39.15,
+        "valuation_pct": 0.0254,
+        "macro_pct": 0.0967,
+        "technical_pct": 0.3338,
+        "overall_pct": 0.0501
+      }
+    }
+  ]
+}

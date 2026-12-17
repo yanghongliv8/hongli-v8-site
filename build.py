@@ -1,0 +1,1466 @@
+#!/usr/bin/env python3
+"""Render the Hongli V6 replica dashboard and its daily report."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+from typing import Any
+
+import model
+
+
+ROOT = Path(__file__).resolve().parent
+TEMPLATE_PATH = ROOT / "template.html"
+LIST_TEMPLATE_PATH = ROOT / "list_template.html"
+LATEST_TEMPLATE_PATH = ROOT / "latest_template.html"
+COMPARE_TEMPLATE_PATH = ROOT / "compare_template.html"
+PROXY_DETAIL_TEMPLATE_PATH = ROOT / "detail_proxy_template.html"
+OUTPUT_LIST = ROOT / "index.html"
+OUTPUT_LATEST = ROOT / "latest.html"
+OUTPUT_COMPARE = ROOT / "compare.html"
+OUTPUT_DETAIL_931468 = ROOT / "detail-931468.html"
+OUTPUT_REPORT = ROOT / "daily_report.md"
+OUTPUT_SNAPSHOT = ROOT / "data" / "snapshot.json"
+SITE_DIR = ROOT / "site"
+SLOT_SNAPSHOT_DIR = ROOT / "data" / "slots"
+SITE_REFERENCE_FILES = (
+    "author_2026-12-14.jpg",
+    "author_list_2026-12-09_bottom.jpg",
+    "author_list_2026-12-09_header.jpg",
+    "author_list_2026-12-09_top.jpg",
+)
+SLOT_TIMES = {
+    "1430": "14:30",
+    "1600": "16:00",
+}
+
+DIM_ORDER = ("valuation", "macro", "technical")
+FAMILY_ORDER = (
+    ("all", "全部"),
+    ("quality", "红利质量"),
+    ("dividend", "红利"),
+    ("lowvol", "红利低波"),
+)
+PROXY_METRICS = (
+    ("score", "综合评分", "score"),
+    ("valuation_pct", "估值面历史百分位", "valuation"),
+    ("macro_pct", "宏观面历史百分位", "macro"),
+    ("technical_pct", "技术面历史百分位", "technical"),
+    ("overall_pct", "综合评分历史百分位", "overall"),
+)
+
+RATING_STYLE_HTML = """
+<style>
+    .rating-legend {
+      margin: 0 0 16px;
+      padding: 15px 17px 13px;
+      border: 1px solid var(--line, rgba(28, 42, 72, .1));
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: var(--shadow-soft, none);
+    }
+    .rating-legend-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+    .rating-kicker {
+      color: var(--purple, #6c43d8);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .14em;
+    }
+    .rating-legend-head h2 {
+      margin: 4px 0 0;
+      color: var(--ink, #172033);
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+    .rating-legend-head p {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted, #6e788c);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: right;
+    }
+    .rating-bands {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rating-band {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-soft, rgba(28, 42, 72, .06));
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .66);
+    }
+    .rating-range {
+      color: #526075;
+      font-family: var(--num, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .rating-band b { font-size: 12px; }
+    .rating-action { color: #6a768a; font-size: 11px; }
+    .rating-band--strong,
+    .rating-band--watch-strong {
+      border-color: rgba(36, 135, 101, .18);
+      background: rgba(36, 135, 101, .055);
+    }
+    .rating-band--strong b,
+    .rating-band--watch-strong b { color: var(--green, #248765); }
+    .rating-band--watch { border-color: rgba(62, 96, 184, .16); background: rgba(62, 96, 184, .055); }
+    .rating-band--watch b { color: var(--blue, #3e60b8); }
+    .rating-band--neutral b { color: #5c697e; }
+    .rating-band--weak { border-color: rgba(196, 130, 43, .2); background: rgba(196, 130, 43, .06); }
+    .rating-band--weak b { color: var(--amber, #c4822b); }
+    .rating-band--avoid { border-color: rgba(207, 77, 71, .18); background: rgba(207, 77, 71, .055); }
+    .rating-band--avoid b { color: var(--red, #cf4d47); }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #5d697d;
+      background: rgba(110, 120, 140, .1);
+      font-size: 10px;
+      font-weight: 750;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .rating-badge--strong,
+    .rating-badge--watch-strong {
+      color: var(--green, #248765);
+      background: rgba(36, 135, 101, .1);
+    }
+    .rating-badge--watch { color: var(--blue, #3e60b8); background: rgba(62, 96, 184, .1); }
+    .rating-badge--neutral { color: #5d697d; background: rgba(110, 120, 140, .11); }
+    .rating-badge--weak { color: #98641f; background: rgba(196, 130, 43, .13); }
+    .rating-badge--avoid { color: var(--red, #cf4d47); background: rgba(207, 77, 71, .11); }
+    .idx-rating { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; }
+    .rating-action-inline { margin-left: 6px; font-size: 10px; font-weight: 650; opacity: .85; }
+    .rating-text--strong,
+    .rating-text--watch-strong { color: var(--green, #248765); }
+    .rating-text--watch { color: var(--blue, #3e60b8); }
+    .rating-text--neutral { color: #5d697d; }
+    .rating-text--weak { color: #98641f; }
+    .rating-text--avoid { color: var(--red, #cf4d47); }
+    .rating-cell-action,
+    .m-score-action {
+      display: block;
+      margin-top: 1px;
+      font-family: var(--sans, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 9px;
+      font-weight: 750;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    @media (max-width: 980px) {
+      .rating-bands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .rating-legend { padding: 13px 13px 11px; }
+      .rating-legend-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .rating-legend-head p { max-width: none; text-align: left; }
+      .rating-bands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    }
+</style>
+"""
+
+
+def _rating_style_html() -> str:
+    return RATING_STYLE_HTML
+
+
+def _rating_badge_html(score: float) -> str:
+    band = model.rating_band_for_score(float(score))
+    text = f"{band['label']} · {band['action']}"
+    return (
+        f'<span class="rating-badge rating-badge--{band["key"]}">'
+        f"{html.escape(text)}</span>"
+    )
+
+
+def _rating_action_html(score: float) -> str:
+    band = model.rating_band_for_score(float(score))
+    return (
+        f'<span class="rating-text--{band["key"]}">'
+        f"{html.escape(str(band['action']))}</span>"
+    )
+
+
+def _rating_legend_html() -> str:
+    bands = []
+    for band in model.RATING_BANDS:
+        bands.append(
+            f'<div class="rating-band rating-band--{html.escape(str(band["key"]))}">'
+            f'<span class="rating-range">{html.escape(str(band["range"]))}</span>'
+            f"<b>{html.escape(str(band['label']))}</b>"
+            f'<span class="rating-action">{html.escape(str(band["action"]))}</span>'
+            "</div>"
+        )
+    return f"""
+    <section class="rating-legend" aria-label="分数对应的操作策略">
+      <div class="rating-legend-head">
+        <div>
+          <div class="rating-kicker">SCORE → ACTION</div>
+          <h2>分数对应的操作策略（复刻分档）</h2>
+        </div>
+        <p>按综合评分 0–100 分分档；分档与操作提示是复刻设定，作者未公开原始规则。仅作研究提示，不构成投资建议。</p>
+      </div>
+      <div class="rating-bands">
+        {"".join(bands)}
+      </div>
+    </section>
+    """
+
+
+def fmt_score(value: float) -> str:
+    rounded = round(value)
+    if abs(value - rounded) < 0.005:
+        return str(int(rounded))
+    return f"{value:.2f}"
+
+
+def fmt_pct(value: float) -> str:
+    return f"{value * 100:.2f}%"
+
+
+def fmt_raw(value: float, maximum: float) -> str:
+    return f"{value:.2f} / {maximum:g}"
+
+
+def _dim_card(
+    key: str,
+    title: str,
+    percentile: float,
+    raw: float,
+    maximum: float,
+    sample_count: int,
+) -> str:
+    return f"""
+        <article class="dim-card dim-card--{key}">
+          <div class="dim-title">{html.escape(title)}</div>
+          <div class="dim-value">{fmt_pct(percentile)}</div>
+          <div class="dim-raw">原始得分 <b>{fmt_raw(raw, maximum)}</b></div>
+          <div class="dim-samples">可比历史样本 <b>{sample_count}</b> 条</div>
+        </article>
+    """
+
+
+def _dim_cards(snapshot: dict[str, Any]) -> str:
+    cards = []
+    for key in DIM_ORDER:
+        dim = snapshot["dimensions"][key]
+        cards.append(
+            _dim_card(
+                key,
+                dim["percentile_title"],
+                dim["percentile"],
+                dim["raw"],
+                dim["max"],
+                snapshot["sample_count"],
+            )
+        )
+    cards.append(
+        _dim_card(
+            "overall",
+            "综合评分历史百分位",
+            snapshot["overall"]["percentile"],
+            snapshot["overall"]["raw"],
+            snapshot["overall"]["max"],
+            snapshot["sample_count"],
+        )
+    )
+    return "\n".join(cards)
+
+
+def _audit_rows(
+    bundle: dict[str, Any], config: dict[str, Any]
+) -> tuple[str, bool]:
+    author = config["author_display"]
+    anchor = bundle["anchor"]
+    rows: list[str] = []
+
+    def add(label: str, author_text: str, ours_text: str, ok: bool) -> None:
+        badge = (
+            '<span class="ok">✓ 一致</span>'
+            if ok
+            else '<span class="warn">✗ 需复核</span>'
+        )
+        rows.append(
+            "<tr>"
+            f"<td>{html.escape(label)}</td>"
+            f'<td class="num">{html.escape(author_text)}</td>'
+            f'<td class="num">{html.escape(ours_text)}</td>'
+            f"<td>{badge}</td>"
+            "</tr>"
+        )
+
+    author_score = fmt_score(float(author["score"]))
+    ours_score = fmt_score(float(anchor["overall"]["raw"]))
+    add(
+        "综合值博率评分",
+        f"{author_score} / {author['overall_max']}",
+        f"{ours_score} / {anchor['overall']['max']}",
+        author_score == ours_score,
+    )
+
+    for key, label, raw_key, max_key in (
+        ("valuation", "估值面原始分", "valuation_raw", "valuation_max"),
+        ("macro", "宏观面原始分", "macro_raw", "macro_max"),
+        ("technical", "技术面原始分", "technical_raw", "technical_max"),
+    ):
+        dim = anchor["dimensions"][key]
+        author_text = f"{float(author[raw_key]):.2f} / {author[max_key]}"
+        ours_text = fmt_raw(dim["raw"], dim["max"])
+        add(label, author_text, ours_text, author_text == ours_text)
+
+    for key, label, pct_key in (
+        ("valuation", "估值面历史百分位", "valuation_pct"),
+        ("macro", "宏观面历史百分位", "macro_pct"),
+        ("technical", "技术面历史百分位", "technical_pct"),
+    ):
+        author_text = f"{float(author[pct_key]):.2f}%"
+        ours_text = fmt_pct(anchor["dimensions"][key]["percentile"])
+        add(label, author_text, ours_text, author_text == ours_text)
+
+    author_overall_pct = f"{float(author['overall_pct']):.2f}%"
+    ours_overall_pct = fmt_pct(anchor["overall"]["percentile"])
+    add(
+        "综合评分历史百分位",
+        author_overall_pct,
+        ours_overall_pct,
+        author_overall_pct == ours_overall_pct,
+    )
+
+    author_samples = str(author["sample_count"])
+    ours_samples = str(anchor["sample_count"])
+    add(
+        "可比历史样本",
+        f"{author_samples} 条",
+        f"{ours_samples} 条",
+        author_samples == ours_samples,
+    )
+    return "\n".join(rows), all("✓ 一致" in row for row in rows)
+
+
+def _factor_card_markup(
+    key: str,
+    title: str,
+    maximum: float,
+    factors: list[dict[str, Any]],
+) -> str:
+    rows = []
+    for factor in factors:
+        pct = float(factor["pct"]) * 100.0
+        rows.append(
+            """
+                <div class="factor-row">
+                  <div class="factor-name">%s<small>%s · 权重 %s</small></div>
+                  <div class="factor-bar"><span style="width:%.2f%%"></span></div>
+                  <div class="factor-pct">%.1f%%</div>
+                </div>
+                """
+            % (
+                html.escape(factor["name"]),
+                html.escape(factor["hint"]),
+                factor["weight"],
+                min(100.0, max(0.0, pct)),
+                pct,
+            )
+        )
+    return f"""
+        <article class="factor-card factor-card--{key}">
+          <header class="factor-card-head">
+            <h3>{html.escape(title)}</h3>
+            <span>合计 {maximum:g} 分</span>
+          </header>
+          <div class="factor-list">
+            {''.join(rows)}
+          </div>
+        </article>
+            """
+
+
+def _factor_cards(snapshot: dict[str, Any]) -> str:
+    cards = []
+    for key in DIM_ORDER:
+        dim = snapshot["dimensions"][key]
+        cards.append(
+            _factor_card_markup(
+                key,
+                dim["title"],
+                float(dim["max"]),
+                dim["factors"],
+            )
+        )
+    return "\n".join(cards)
+
+
+def _fetch_label(key: str, config: dict[str, Any]) -> str:
+    if key == "kline_511260":
+        return "十年国债 ETF 行情"
+    if key == "kline_usdcnh":
+        return "USD/CNH 行情"
+    for item in config.get("list_indices", []):
+        code = str(item["code"])
+        if key == f"index_{code}":
+            return f"{item['name']} 行情"
+        if key == f"pe_{code}":
+            return f"{item['name']} PE"
+    benchmark = config.get("benchmark") or {}
+    code = str(benchmark.get("code") or "000300")
+    if key == f"index_{code}":
+        return f"{benchmark.get('name', code)} 行情"
+    if key == f"pe_{code}":
+        return f"{benchmark.get('name', code)} PE"
+    return key
+
+
+def _fetch_note(fetch: dict[str, Any], config: dict[str, Any]) -> str:
+    total = int(fetch["total"])
+    used = fetch["used_cache"]
+    live = int(fetch["live"])
+    if not used:
+        return f"数据源：{total}/{total} 实时读取"
+    labels = [_fetch_label(key, config) for key in used]
+    if len(labels) > 3:
+        return (
+            f"数据源：实时 {live}/{total}；缓存回退 {len(used)} 项"
+            f"（{'、'.join(labels[:3])} 等）"
+        )
+    return f"数据源：实时 {live}/{total}；缓存回退 {len(used)} 项（{'、'.join(labels)}）"
+
+
+def _replacements(
+    bundle: dict[str, Any],
+    config: dict[str, Any],
+) -> tuple[dict[str, str], bool]:
+    latest = bundle["latest"]
+    anchor = bundle["anchor"]
+    author = config["author_display"]
+    audit_html, all_match = _audit_rows(bundle, config)
+    check_badge = (
+        f"✓ {config['anchor_date']} 锚点一致"
+        if all_match
+        else f"⚠ {config['anchor_date']} 锚点需复核"
+    )
+    overall = latest["overall"]
+    page_title = (
+        f"红利V6策略看板（复刻） · {config['index_name']} "
+        f"{config['index_symbol']} · {latest['date']}"
+    )
+    list_entry = next(
+        entry
+        for entry in config.get("list_indices", [])
+        if str(entry.get("code")) == str(config.get("index_code"))
+    )
+    list_author = list_entry["author"]
+    replacements = {
+        "%%PAGE_TITLE%%": html.escape(page_title),
+        "%%INDEX_NAME%%": html.escape(config["index_name"]),
+        "%%INDEX_SYMBOL%%": html.escape(config["index_symbol"]),
+        "%%MODEL_ID%%": html.escape(config["model_id"]),
+        "%%LATEST_DATE%%": html.escape(latest["date"]),
+        "%%GEN_TIME%%": html.escape(bundle["generated_at"]),
+        "%%OVERALL_SCORE%%": fmt_score(float(overall["raw"])),
+        "%%RATING%%": html.escape(overall["rating"]),
+        "%%RATING_CLASS%%": f"rating--{overall['rating_key']}",
+        "%%SCORE_PCT_STYLE%%": f"{float(overall['raw']):.2f}%",
+        "%%SCORE_AXIS_LABEL%%": f"{float(overall['raw']):.2f}",
+        "%%OVERALL_PCT%%": fmt_pct(float(overall["percentile"])),
+        "%%SAMPLE_COUNT%%": str(latest["sample_count"]),
+        "%%DIM_CARDS%%": _dim_cards(latest),
+        "%%AUTHOR_DATE%%": html.escape(config["anchor_date"]),
+        "%%AUTHOR_SHORT_DATE%%": html.escape(str(author["date"])),
+        "%%CHECK_BADGE%%": html.escape(check_badge),
+        "%%CHECK_BADGE_CLASS%%": "" if all_match else "check-badge--warn",
+        "%%AUDIT_ROWS%%": audit_html,
+        "%%FACTOR_CARDS%%": _factor_cards(latest),
+        "%%AUTHOR_SCORE%%": fmt_score(float(author["score"])),
+        "%%AUTHOR_VALUATION_RAW%%": f"{float(author['valuation_raw']):.2f}",
+        "%%AUTHOR_MACRO_RAW%%": f"{float(author['macro_raw']):.2f}",
+        "%%AUTHOR_TECHNICAL_RAW%%": f"{float(author['technical_raw']):.2f}",
+        "%%AUTHOR_VALUATION_PCT%%": f"{float(author['valuation_pct']):.2f}%",
+        "%%AUTHOR_MACRO_PCT%%": f"{float(author['macro_pct']):.2f}%",
+        "%%AUTHOR_TECHNICAL_PCT%%": f"{float(author['technical_pct']):.2f}%",
+        "%%AUTHOR_OVERALL_PCT%%": f"{float(author['overall_pct']):.2f}%",
+        "%%AUTHOR_SAMPLE_COUNT%%": str(author["sample_count"]),
+        "%%AUTHOR_CONTRACT%%": html.escape(config["authors_contract"]),
+        "%%SOURCE_ACCOUNT%%": html.escape(config["source_account"]),
+        "%%ARTICLE_URL%%": html.escape(config["source_article"], quote=True),
+        "%%SAMPLE_START%%": html.escape(latest["sample_start"]),
+        "%%SAMPLE_END%%": html.escape(latest["sample_end"]),
+        "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
+        "%%LIST_SECOND_DATE%%": html.escape(str(config["list_anchor_date"])),
+        "%%LIST_AUTHOR_SCORE%%": f"{float(list_author['score']):.2f}",
+        "%%LIST_AUTHOR_VALUATION_PCT%%": fmt_pct(float(list_author["valuation_pct"])),
+        "%%LIST_AUTHOR_MACRO_PCT%%": fmt_pct(float(list_author["macro_pct"])),
+        "%%LIST_AUTHOR_TECHNICAL_PCT%%": fmt_pct(float(list_author["technical_pct"])),
+        "%%LIST_AUTHOR_OVERALL_PCT%%": fmt_pct(float(list_author["overall_pct"])),
+        "%%RATING_STYLE%%": _rating_style_html(),
+        "%%RATING_LEGEND%%": _rating_legend_html(),
+        "%%RATING_ACTION%%": html.escape(
+            model.rating_action_for_score(float(overall["raw"]))
+        ),
+    }
+    return replacements, all_match
+
+
+def render_detail_html(bundle: dict[str, Any], config: dict[str, Any]) -> tuple[str, bool]:
+    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    replacements, all_match = _replacements(bundle, config)
+    for key, value in replacements.items():
+        template = template.replace(key, value)
+    unresolved = sorted(set(re.findall(r"%%[A-Z0-9_]+%%", template)))
+    if unresolved:
+        raise RuntimeError(f"模板仍有未替换占位符: {', '.join(unresolved)}")
+    return template, all_match
+
+
+# Backward-compatible name for the original 931468 detail renderer.
+render_html = render_detail_html
+
+
+def _metric_row_html(
+    class_key: str,
+    label: str,
+    value: float,
+    is_percent: bool,
+) -> str:
+    if is_percent:
+        width = min(100.0, max(0.0, value * 100.0))
+        display = fmt_pct(value)
+    else:
+        width = min(100.0, max(0.0, value))
+        display = f"{value:.2f}"
+    return (
+        f'<div class="metric-row metric--{class_key}">'
+        f'<span class="metric-label">{html.escape(label)}</span>'
+        f'<span class="metric-bar"><span style="width:{width:.2f}%"></span></span>'
+        f'<span class="metric-value">{display}</span>'
+        "</div>"
+    )
+
+
+def _board_card(entry: dict[str, Any], mode: str) -> str:
+    values = entry[mode]
+    rows = []
+    for field, label, class_key in PROXY_METRICS:
+        rows.append(
+            _metric_row_html(
+                class_key,
+                label,
+                float(values[field]),
+                field != "score",
+            )
+        )
+    attrs = {
+        "score": f"{float(values['score']):.4f}",
+        "valuation": f"{float(values['valuation_pct']):.6f}",
+        "macro": f"{float(values['macro_pct']):.6f}",
+        "technical": f"{float(values['technical_pct']):.6f}",
+        "overall": f"{float(values['overall_pct']):.6f}",
+    }
+    return (
+        f'<a class="idx-card" href="detail-{html.escape(entry["code"], quote=True)}.html" '
+        f'data-code="{html.escape(entry["code"], quote=True)}" '
+        f'data-family="{html.escape(entry["family"], quote=True)}" '
+        f'data-score="{attrs["score"]}" data-valuation="{attrs["valuation"]}" '
+        f'data-macro="{attrs["macro"]}" data-technical="{attrs["technical"]}" '
+        f'data-overall="{attrs["overall"]}">'
+        '<div class="idx-head">'
+        f'<h2>{html.escape(entry["name"])}</h2>'
+        f'<span class="idx-code">{html.escape(entry["symbol"])}</span>'
+        '<span class="idx-arrow" aria-hidden="true">›</span>'
+        '</div>'
+        f'<div class="idx-rating">{_rating_badge_html(float(values["score"]))}</div>'
+        f'<div class="metric-list">{"".join(rows)}</div>'
+        '</a>'
+    )
+
+
+def _sorted_entries(entries: list[dict[str, Any]], mode: str) -> list[dict[str, Any]]:
+    return sorted(entries, key=lambda item: float(item[mode]["overall_pct"]), reverse=True)
+
+
+def _family_filters(entries: list[dict[str, Any]]) -> str:
+    counts: dict[str, int] = {}
+    for entry in entries:
+        counts[entry["family"]] = counts.get(entry["family"], 0) + 1
+    buttons = []
+    for family, label in FAMILY_ORDER:
+        count = len(entries) if family == "all" else counts.get(family, 0)
+        active = " is-active" if family == "all" else ""
+        buttons.append(
+            f'<button type="button" class="chip{active}" data-family="{family}">'
+            f'{html.escape(label)} <small>{count}</small></button>'
+        )
+    return "".join(buttons)
+
+
+def _merged_931468_section(bundle: dict[str, Any], config: dict[str, Any]) -> str:
+    latest = bundle["latest"]
+    overall = latest["overall"]
+    dims = latest["dimensions"]
+    accounts = next(
+        entry for entry in bundle["list"]["entries"] if entry["code"] == config["index_code"]
+    )
+    list_author = accounts["author"]
+    detail_author = config["author_display"]
+    metrics = "\n".join(
+        f'<div class="merged-metric merged-metric--{css_key}">'
+        f"<span>{html.escape(title)}</span>"
+        f"<b>{fmt_pct(float(dims[key]['percentile']))}</b>"
+        "</div>"
+        for key, title, css_key in (
+            ("valuation", "估值面历史百分位", "valuation"),
+            ("macro", "宏观面历史百分位", "macro"),
+            ("technical", "技术面历史百分位", "technical"),
+        )
+    )
+    metrics += (
+        '<div class="merged-metric merged-metric--overall">'
+        "<span>综合评分历史百分位</span>"
+        f"<b>{fmt_pct(float(overall['percentile']))}</b>"
+        "</div>"
+    )
+    return f"""
+    <section class="merged-card" id="merged-931468" aria-labelledby="merged-931468-title">
+      <div class="merged-head">
+        <div>
+          <div class="eyebrow">MERGED WITH THE PREVIOUS VERSION</div>
+          <h2 id="merged-931468-title">931468：上一版 12-14 详细模型，已接入九指数最新模式</h2>
+          <p>931468 的数据最完整：2026-12-09 有九指数榜单行，2026-12-14 有带原始维度分的单指数详情图。最新模式中它直接沿用上一版详细模型；其余 8 只只有 12-09 的单行数据，无法做到同样的双锚点精度。</p>
+        </div>
+        <a class="merged-link" href="detail-931468.html">打开上一版完整看板 →</a>
+      </div>
+      <div class="merged-grid">
+        <div>
+          <div class="merged-kicker">最新模型（{html.escape(latest["date"])}）</div>
+          <div class="merged-score"><span class="big">{fmt_score(float(overall["raw"]))}</span><span class="max">/ 100</span></div>
+          <div class="merged-meta">综合分位 {fmt_pct(float(overall["percentile"]))} · {html.escape(overall["rating"])}</div>
+        </div>
+        <div class="merged-metrics">
+          {metrics}
+        </div>
+      </div>
+      <div class="merged-anchors">
+        <div class="merged-anchor">
+          <span class="merged-anchor-label">2026-12-09 作者九指数榜单行</span>
+          综合 <b>{float(list_author["score"]):.2f}</b> · 分位 <b>{fmt_pct(float(list_author["valuation_pct"]))} / {fmt_pct(float(list_author["macro_pct"]))} / {fmt_pct(float(list_author["technical_pct"]))} / {fmt_pct(float(list_author["overall_pct"]))}</b>
+        </div>
+        <div class="merged-anchor">
+          <span class="merged-anchor-label">2026-12-14 作者单指数详情图</span>
+          综合 <b>{float(detail_author["score"]):.2f}</b> · 原始维度 <b>{float(detail_author["valuation_raw"]):.2f}/34、{float(detail_author["macro_raw"]):.2f}/26、{float(detail_author["technical_raw"]):.2f}/40</b> · 分位 <b>{float(detail_author["valuation_pct"]):.2f}% / {float(detail_author["macro_pct"]):.2f}% / {float(detail_author["technical_pct"]):.2f}% / {float(detail_author["overall_pct"]):.2f}%</b>
+        </div>
+      </div>
+    </section>
+    """
+
+
+def _list_replacements(
+    bundle: dict[str, Any], config: dict[str, Any]
+) -> dict[str, str]:
+    listing = bundle["list"]
+    entries = listing["entries"]
+    default_mode = str(config.get("list_default_mode", "author"))
+    if default_mode not in ("author", "latest"):
+        raise ValueError("list_default_mode 只能是 author 或 latest")
+    author_default = default_mode == "author"
+    author_cards = "\n".join(
+        _board_card(entry, "author") for entry in _sorted_entries(entries, "author")
+    )
+    latest_cards = "\n".join(
+        _board_card(entry, "latest") for entry in _sorted_entries(entries, "latest")
+    )
+    initial_date = listing["anchor_date"] if author_default else listing["latest_date"]
+    initial_label = "作者原榜" if author_default else "最新模型"
+    source_title = str(listing.get("source_title") or "")
+    source_url = str(listing.get("source_article") or "")
+    return {
+        "%%PAGE_TITLE%%": "红利V6策略 · 九只红利指数每日评分（复刻）",
+        "%%DEFAULT_MODE%%": default_mode,
+        "%%INDEX_COUNT%%": str(len(entries)),
+        "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
+        "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
+        "%%INITIAL_DATE%%": html.escape(str(initial_date)),
+        "%%INITIAL_MODE_LABEL%%": initial_label,
+        "%%AUTHOR_TAB_CLASS%%": "is-active" if author_default else "",
+        "%%LATEST_TAB_CLASS%%": "" if author_default else "is-active",
+        "%%AUTHOR_SELECTED%%": "true" if author_default else "false",
+        "%%LATEST_SELECTED%%": "false" if author_default else "true",
+        "%%AUTHOR_BOARD_HIDDEN%%": "" if author_default else "hidden",
+        "%%LATEST_BOARD_HIDDEN%%": "hidden" if author_default else "",
+        "%%AUTHOR_NOTE_HIDDEN%%": "" if author_default else "hidden",
+        "%%LATEST_NOTE_HIDDEN%%": "hidden" if author_default else "",
+        "%%AUTHOR_BOARD%%": author_cards,
+        "%%LATEST_BOARD%%": latest_cards,
+        "%%MERGED_931468%%": _merged_931468_section(bundle, config),
+        "%%FAMILY_FILTERS%%": _family_filters(entries),
+        "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
+        "%%DETAIL_ANCHOR_DATE%%": html.escape(str(config["anchor_date"])),
+        "%%SOURCE_ACCOUNT%%": html.escape(str(config["source_account"])),
+        "%%SOURCE_TITLE%%": html.escape(source_title),
+        "%%SOURCE_URL%%": html.escape(source_url, quote=True),
+        "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
+        "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
+        "%%RATING_STYLE%%": _rating_style_html(),
+        "%%RATING_LEGEND%%": _rating_legend_html(),
+    }
+
+
+def render_list_html(bundle: dict[str, Any], config: dict[str, Any]) -> str:
+    template = LIST_TEMPLATE_PATH.read_text(encoding="utf-8")
+    for key, value in _list_replacements(bundle, config).items():
+        template = template.replace(key, value)
+    unresolved = sorted(set(re.findall(r"%%[A-Z0-9_]+%%", template)))
+    if unresolved:
+        raise RuntimeError(f"榜单模板仍有未替换占位符: {', '.join(unresolved)}")
+    return template
+
+
+def _latest_replacements(
+    bundle: dict[str, Any], config: dict[str, Any]
+) -> dict[str, str]:
+    listing = bundle["list"]
+    entries = listing["entries"]
+    latest_cards = "\n".join(
+        _board_card(entry, "latest") for entry in _sorted_entries(entries, "latest")
+    )
+    source_title = str(listing.get("source_title") or "")
+    source_url = str(listing.get("source_article") or "")
+    return {
+        "%%PAGE_TITLE%%": "红利V6 · 九只红利指数最新模型得分",
+        "%%INDEX_COUNT%%": str(len(entries)),
+        "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
+        "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
+        "%%DETAIL_ANCHOR_DATE%%": html.escape(str(config["anchor_date"])),
+        "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
+        "%%LATEST_BOARD%%": latest_cards,
+        "%%FAMILY_FILTERS%%": _family_filters(entries),
+        "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
+        "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
+        "%%SOURCE_ACCOUNT%%": html.escape(str(config["source_account"])),
+        "%%SOURCE_TITLE%%": html.escape(source_title),
+        "%%SOURCE_URL%%": html.escape(source_url, quote=True),
+        "%%RATING_STYLE%%": _rating_style_html(),
+        "%%RATING_LEGEND%%": _rating_legend_html(),
+    }
+
+
+def render_latest_html(bundle: dict[str, Any], config: dict[str, Any]) -> str:
+    template = LATEST_TEMPLATE_PATH.read_text(encoding="utf-8")
+    for key, value in _latest_replacements(bundle, config).items():
+        template = template.replace(key, value)
+    unresolved = sorted(set(re.findall(r"%%[A-Z0-9_]+%%", template)))
+    if unresolved:
+        raise RuntimeError(f"最新模型页模板仍有未替换占位符: {', '.join(unresolved)}")
+    return template
+
+
+def _proxy_metric_rows(entry: dict[str, Any]) -> str:
+    values = entry["latest"]
+    return "".join(
+        _metric_row_html(
+            class_key,
+            label,
+            float(values[field]),
+            field != "score",
+        )
+        for field, label, class_key in PROXY_METRICS
+    )
+
+
+def _delta_cell(delta: float, suffix: str = "") -> str:
+    if abs(delta) < 0.005:
+        return '<td class="delta delta-flat">0.00' + suffix + "</td>"
+    css = "delta-up" if delta > 0 else "delta-down"
+    sign = "+" if delta > 0 else "−"
+    return f'<td class="delta {css}">{sign}{abs(delta):.2f}{suffix}</td>'
+
+
+def _proxy_compare_rows(entry: dict[str, Any]) -> str:
+    author = entry["author"]
+    latest = entry["latest"]
+    rows = []
+    for field, label, _ in PROXY_METRICS:
+        if field == "score":
+            author_text = f"{float(author[field]):.2f}"
+            latest_text = f"{float(latest[field]):.2f}"
+            delta = float(latest[field]) - float(author[field])
+            delta_html = _delta_cell(delta)
+        else:
+            author_text = fmt_pct(float(author[field]))
+            latest_text = fmt_pct(float(latest[field]))
+            delta = (float(latest[field]) - float(author[field])) * 100.0
+            delta_html = _delta_cell(delta, "pp")
+        rows.append(
+            "<tr>"
+            f"<td>{html.escape(label)}</td>"
+            f'<td class="author-value">{author_text}</td>'
+            f'<td class="num">{latest_text}</td>'
+            f"{delta_html}"
+            "</tr>"
+        )
+    return "".join(rows)
+
+
+def _proxy_factor_cards(entry: dict[str, Any]) -> str:
+    cards = []
+    for key in DIM_ORDER:
+        dim = entry["latest"]["dimensions"][key]
+        group = model.GROUPS[key]
+        cards.append(
+            _factor_card_markup(
+                key,
+                dim["title"],
+                float(group["max"]),
+                dim["factors"],
+            )
+        )
+    return "\n".join(cards)
+
+
+def render_proxy_detail_html(
+    entry: dict[str, Any], bundle: dict[str, Any], config: dict[str, Any]
+) -> str:
+    template = PROXY_DETAIL_TEMPLATE_PATH.read_text(encoding="utf-8")
+    listing = bundle["list"]
+    replacements = {
+        "%%PAGE_TITLE%%": html.escape(
+            f"{entry['name']} {entry['symbol']} · 单指数拆解 · 红利V6复刻"
+        ),
+        "%%NAME%%": html.escape(entry["name"]),
+        "%%SYMBOL%%": html.escape(entry["symbol"]),
+        "%%FAMILY_LABEL%%": html.escape(entry["family_label"]),
+        "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
+        "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
+        "%%LATEST_METRIC_ROWS%%": _proxy_metric_rows(entry),
+        "%%COMPARE_ROWS%%": _proxy_compare_rows(entry),
+        "%%FACTOR_CARDS%%": _proxy_factor_cards(entry),
+        "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
+        "%%SAMPLE_START%%": html.escape(str(entry["latest"]["sample_start"])),
+        "%%SAMPLE_END%%": html.escape(str(entry["latest"]["sample_end"])),
+        "%%SAMPLE_COUNT%%": str(entry["latest"]["sample_count"]),
+        "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
+        "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
+        "%%SOURCE_ACCOUNT%%": html.escape(str(config["source_account"])),
+        "%%SOURCE_TITLE%%": html.escape(str(listing.get("source_title") or "")),
+        "%%SOURCE_URL%%": html.escape(str(listing.get("source_article") or ""), quote=True),
+        "%%RATING_STYLE%%": _rating_style_html(),
+        "%%RATING_LEGEND%%": _rating_legend_html(),
+        "%%RATING_BADGE%%": _rating_badge_html(float(entry["latest"]["score"])),
+    }
+    for key, value in replacements.items():
+        template = template.replace(key, value)
+    unresolved = sorted(set(re.findall(r"%%[A-Z0-9_]+%%", template)))
+    if unresolved:
+        raise RuntimeError(f"{entry['code']} 详情模板仍有未替换占位符: {', '.join(unresolved)}")
+    return template
+
+
+def build_report(bundle: dict[str, Any], config: dict[str, Any]) -> str:
+    latest = bundle["latest"]
+    anchor = bundle["anchor"]
+    author = config["author_display"]
+    overall = latest["overall"]
+    listing = bundle["list"]
+    lines = [
+        "# 红利V6策略看板（复刻） · 每日结果",
+        "",
+        f"生成时间：{bundle['generated_at']}（Asia/Shanghai）",
+        f"数据日期：{latest['date']}（样本 {latest['sample_start']} → {latest['sample_end']}，{latest['sample_count']} 条）",
+        "",
+        "## 931468 单指数详情",
+        "",
+        f"综合值博率评分：{fmt_score(float(overall['raw']))} / 100 · {overall['rating']}",
+        f"综合评分历史分位：{fmt_pct(float(overall['percentile']))}",
+        "",
+        "分维度：",
+    ]
+    for key in DIM_ORDER:
+        dim = latest["dimensions"][key]
+        lines.append(
+            f"- {dim['title']}：原始得分 {fmt_raw(dim['raw'], dim['max'])}，"
+            f"历史分位 {fmt_pct(dim['percentile'])}"
+        )
+    lines.extend(
+        [
+            "",
+            f"作者基准对照（{config['anchor_date']}）：",
+            f"- 截图：{fmt_score(float(author['score']))} / 100；"
+            f"原始分 {float(author['valuation_raw']):.2f}/34、{float(author['macro_raw']):.2f}/26、{float(author['technical_raw']):.2f}/40；"
+            f"历史分位 {author['valuation_pct']:.2f}% / {author['macro_pct']:.2f}% / {author['technical_pct']:.2f}% / {author['overall_pct']:.2f}%。",
+            f"- 本模型回算：{fmt_score(float(anchor['overall']['raw']))} / 100；"
+            f"历史分位 {fmt_pct(anchor['dimensions']['valuation']['percentile'])} / "
+            f"{fmt_pct(anchor['dimensions']['macro']['percentile'])} / "
+            f"{fmt_pct(anchor['dimensions']['technical']['percentile'])} / "
+            f"{fmt_pct(anchor['overall']['percentile'])}。",
+            "",
+            "## 九只红利指数总榜",
+            "",
+            f"### 作者原榜（{listing['anchor_date']}，按综合评分历史百分位降序）",
+            "",
+        ]
+    )
+    for entry in _sorted_entries(listing["entries"], "author"):
+        values = entry["author"]
+        lines.append(
+            f"- {entry['name']} {entry['symbol']}：综合评分 {values['score']:.2f}；"
+            f"估值面 {fmt_pct(values['valuation_pct'])}；宏观面 {fmt_pct(values['macro_pct'])}；"
+            f"技术面 {fmt_pct(values['technical_pct'])}；综合分位 {fmt_pct(values['overall_pct'])}"
+        )
+    lines.extend(
+        [
+            "",
+            f"### 最新模型（{listing['latest_date']}，按综合评分历史百分位降序）",
+            "",
+        ]
+    )
+    for entry in _sorted_entries(listing["entries"], "latest"):
+        values = entry["latest"]
+        lines.append(
+            f"- {entry['name']} {entry['symbol']}：综合评分 {values['score']:.2f}；"
+            f"估值面 {fmt_pct(values['valuation_pct'])}；宏观面 {fmt_pct(values['macro_pct'])}；"
+            f"技术面 {fmt_pct(values['technical_pct'])}；综合分位 {fmt_pct(values['overall_pct'])}"
+        )
+    lines.extend(
+        [
+            "",
+            "口径说明：作者没有公开 V6 的子因子、权重和阈值。本页是自建代理模型：",
+            "- 931468 同时有 2026-12-09 九指数榜单行与 2026-12-14 带原始维度分的单指数详情图；最新模型沿用 12-14 详细校准，12-09 作者原值保留在总榜的作者原榜中。",
+            f"- 其余 8 只以 2026-12-09 九指数截图为锚点，最新值 = 作者锚点 + {listing['damping']:g} × 自建因子变化；",
+            "  它们与 931468 采用的锚点日期不同，不代表作者原模型在最新交易日的原值。",
+            "- 932315（PE 自 2024-06 起）和 932422（PE 自 2025-04 起）的可用样本较短，历史分位参考性弱于长历史指数。",
+            "",
+            _fetch_note(bundle["fetch"], config) + "。",
+            "仅为个人研究复刻，不构成投资建议。",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def _slot_snapshot_payload(
+    bundle: dict[str, Any],
+    slot: str,
+    *,
+    init: bool = False,
+) -> dict[str, Any]:
+    if slot not in SLOT_TIMES:
+        raise ValueError(f"未知更新时间点：{slot}")
+    entries = []
+    for entry in bundle["list"]["entries"]:
+        latest = entry["latest"]
+        entries.append(
+            {
+                "code": entry["code"],
+                "symbol": entry["symbol"],
+                "name": entry["name"],
+                "family": entry["family"],
+                "family_label": entry.get("family_label", entry["family"]),
+                "score": float(latest["score"]),
+                "valuation_pct": float(latest["valuation_pct"]),
+                "macro_pct": float(latest["macro_pct"]),
+                "technical_pct": float(latest["technical_pct"]),
+                "overall_pct": float(latest["overall_pct"]),
+            }
+        )
+    return {
+        "slot": slot,
+        "slot_time": SLOT_TIMES[slot],
+        "generated_at": str(bundle["generated_at"]),
+        "data_date": str(bundle["list"]["latest_date"]),
+        "initialized": bool(init),
+        "entries": entries,
+    }
+
+
+def _write_slot_snapshot(
+    bundle: dict[str, Any],
+    slot: str,
+    *,
+    init: bool = False,
+) -> dict[str, Any]:
+    payload = _slot_snapshot_payload(bundle, slot, init=init)
+    SLOT_SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    path = SLOT_SNAPSHOT_DIR / f"{slot}.json"
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    tmp.replace(path)
+    return payload
+
+
+def _load_slot_snapshots() -> dict[str, dict[str, Any]]:
+    snapshots: dict[str, dict[str, Any]] = {}
+    for slot in SLOT_TIMES:
+        path = SLOT_SNAPSHOT_DIR / f"{slot}.json"
+        if not path.is_file():
+            continue
+        try:
+            snapshots[slot] = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f"时间点快照文件损坏：{path}") from exc
+    return snapshots
+
+
+def _compare_context(
+    snapshots: dict[str, dict[str, Any]],
+) -> tuple[str, dict[str, dict[str, Any]]]:
+    if not snapshots:
+        return "", {}
+    compare_date = max(
+        str(item.get("generated_at", "")) for item in snapshots.values()
+    )[:10]
+    active = {
+        slot: item
+        for slot, item in snapshots.items()
+        if str(item.get("generated_at", ""))[:10] == compare_date
+    }
+    return compare_date, active
+
+
+def _slot_summary_html(
+    snapshots: dict[str, dict[str, Any]],
+    active: dict[str, dict[str, Any]],
+) -> str:
+    cards = []
+    for slot, slot_time in SLOT_TIMES.items():
+        snap = snapshots.get(slot)
+        if snap is None:
+            state = "is-empty"
+            status = "尚未生成"
+            meta = "等待首次定时更新"
+            foot = ""
+        elif slot in active:
+            state = "is-ready"
+            status = "已更新"
+            meta = (
+                f"更新于 <b>{html.escape(str(snap.get('generated_at', '')))}</b>"
+                f"<br>数据日期 <b>{html.escape(str(snap.get('data_date', '')))}</b>"
+            )
+            foot = (
+                '<span class="init-tag">初始化快照</span>'
+                if snap.get("initialized")
+                else ""
+            )
+        else:
+            state = "is-pending"
+            status = "今日待更新"
+            meta = (
+                f"上次更新 <b>{html.escape(str(snap.get('generated_at', '')))}</b>"
+                f"<br>上次数据日期 <b>{html.escape(str(snap.get('data_date', '')))}</b>"
+            )
+            foot = ""
+        foot_html = f'<div class="slot-card-foot">{foot}</div>' if foot else ""
+        cards.append(
+            f"""
+      <div class="slot-card slot-card--{slot} {state}">
+        <div class="slot-card-head">
+          <span class="slot-time">{slot_time}</span>
+          <span class="slot-status">{status}</span>
+        </div>
+        <div class="slot-card-meta">{meta}</div>
+        {foot_html}
+      </div>"""
+        )
+    return "".join(cards)
+
+
+def _compare_notices_html(
+    active: dict[str, dict[str, Any]],
+) -> str:
+    notices = []
+    if not active:
+        notices.append(
+            '<div class="notice notice--warn"><strong>暂无数据：</strong>'
+            "还没有可用的时间点快照；任务会在每天 14:30 和 16:00 生成。</div>"
+        )
+        return "\n".join(notices)
+    if any(item.get("initialized") for item in active.values()):
+        notices.append(
+            '<div class="notice"><strong>初始化快照：</strong>'
+            "当前包含首次正式定时更新前的预览数据；之后每天 14:30 / 16:00 会自动替换。</div>"
+        )
+    missing_1430 = "1430" not in active
+    missing_1600 = "1600" not in active
+    if missing_1430 and missing_1600:
+        pass
+    elif missing_1600:
+        notices.append(
+            '<div class="notice notice--warn"><strong>16:00 待更新：</strong>'
+            "今日 16:00 尚未生成；16:00 自动更新后，本页会同时显示两个时段的对比。</div>"
+        )
+    elif missing_1430:
+        notices.append(
+            '<div class="notice notice--warn"><strong>14:30 无记录：</strong>'
+            "今日 14:30 没有可用快照；当前只显示 16:00 结果。</div>"
+        )
+    if not missing_1430 and not missing_1600:
+        date_1430 = str(active["1430"].get("data_date", ""))
+        date_1600 = str(active["1600"].get("data_date", ""))
+        if date_1430 != date_1600:
+            notices.append(
+                '<div class="notice"><strong>数据日期不同：</strong>'
+                f"14:30 为 {html.escape(date_1430)}，16:00 为 {html.escape(date_1600)}；"
+                "请以各自标注为准。</div>"
+            )
+    return "\n".join(notices)
+
+
+def _delta_cell(value: float, suffix: str = "") -> str:
+    if abs(value) < 0.005:
+        cls = "delta-zero"
+        sign = ""
+    elif value > 0:
+        cls = "delta-up"
+        sign = "+"
+    else:
+        cls = "delta-down"
+        sign = ""
+    return f'<td class="num {cls}">{sign}{value:.2f}{suffix}</td>'
+
+
+def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
+    slots = [slot for slot in ("1430", "1600") if slot in active]
+    if not slots:
+        return '<div class="empty-compare">还没有可对比的数据。</div>'
+    primary = active[slots[-1]]
+    rows = sorted(
+        primary.get("entries", []),
+        key=lambda item: float(item.get("overall_pct", 0.0)),
+        reverse=True,
+    )
+    by_slot = {
+        slot: {
+            str(item["code"]): item
+            for item in active[slot].get("entries", [])
+        }
+        for slot in slots
+    }
+    both = len(slots) == 2
+    groups = []
+    for slot in slots:
+        snap = active[slot]
+        groups.append(
+            f'<th colspan="5" class="slot-head slot-head--{slot}">'
+            f"{html.escape(str(snap.get('slot_time', SLOT_TIMES[slot])))} 更新"
+            f"<span>更新 {html.escape(str(snap.get('generated_at', '')))}"
+            f" · 数据 {html.escape(str(snap.get('data_date', '')))}</span></th>"
+        )
+    delta_head = (
+        '<th colspan="2" rowspan="2" class="delta-head">16:00 − 14:30'
+        "<span>综合分 / 综合分位</span></th>"
+        if both
+        else ""
+    )
+    subheaders = (
+        "<th>综合分</th><th>综合分位</th><th>估值分位</th>"
+        "<th>宏观分位</th><th>技术分位</th>"
+    ) * len(slots)
+    body_rows = []
+    for item in rows:
+        code = str(item["code"])
+        cells = []
+        for slot in slots:
+            values = by_slot[slot].get(code)
+            if values is None:
+                cells.append('<td class="num" colspan="5">—</td>')
+                continue
+            score = float(values["score"])
+            band = model.rating_band_for_score(score)
+            cells.extend(
+                [
+                    f'<td class="num score-cell">'
+                    f'<span class="score-value">{score:.2f}</span>'
+                    f'<span class="rating-cell-action rating-text--{band["key"]}">'
+                    f"{html.escape(str(band['action']))}</span></td>",
+                    f'<td class="num">{float(values["overall_pct"]) * 100:.2f}%</td>',
+                    f'<td class="num">{float(values["valuation_pct"]) * 100:.2f}%</td>',
+                    f'<td class="num">{float(values["macro_pct"]) * 100:.2f}%</td>',
+                    f'<td class="num">{float(values["technical_pct"]) * 100:.2f}%</td>',
+                ]
+            )
+        if both:
+            old = by_slot["1430"].get(code)
+            new = by_slot["1600"].get(code)
+            if old and new:
+                cells.append(
+                    _delta_cell(
+                        float(new["score"]) - float(old["score"]),
+                    )
+                )
+                cells.append(
+                    _delta_cell(
+                        (float(new["overall_pct"]) - float(old["overall_pct"]))
+                        * 100.0,
+                        " pp",
+                    )
+                )
+            else:
+                cells.append('<td class="num" colspan="2">—</td>')
+        body_rows.append(
+            '<tr><td class="index-cell">'
+            f"<b>{html.escape(str(item.get('name', '')))}</b>"
+            f"<span>{html.escape(str(item.get('symbol', '')))} · "
+            f"{html.escape(str(item.get('family_label', item.get('family', ''))))}</span>"
+            f"</td>{''.join(cells)}</tr>"
+        )
+    columns = len(slots) + 1 + (1 if both else 0)
+    mobile_cards = []
+    for item in rows:
+        code = str(item["code"])
+        cells = ['<div class="m-cell m-head">指标</div>']
+        for slot in slots:
+            cells.append(
+                f'<div class="m-cell m-head m-h{slot}">'
+                f"{html.escape(SLOT_TIMES[slot])}</div>"
+            )
+        if both:
+            cells.append('<div class="m-cell m-head m-delta-head">变化</div>')
+        for label, field, is_pct in (
+            ("综合分", "score", False),
+            ("综合分位", "overall_pct", True),
+            ("估值分位", "valuation_pct", True),
+            ("宏观分位", "macro_pct", True),
+            ("技术分位", "technical_pct", True),
+        ):
+            cells.append(f'<div class="m-cell m-label">{label}</div>')
+            values: dict[str, float] = {}
+            for slot in slots:
+                values_at_slot = by_slot[slot].get(code)
+                if values_at_slot is None:
+                    cells.append('<div class="m-cell m-val">—</div>')
+                    continue
+                value = float(values_at_slot[field])
+                values[slot] = value
+                text = f"{value * 100:.2f}%" if is_pct else f"{value:.2f}"
+                if field == "score":
+                    band = model.rating_band_for_score(value)
+                    cells.append(
+                        f'<div class="m-cell m-val m-score">{text}'
+                        f'<span class="m-score-action rating-text--{band["key"]}">'
+                        f"{html.escape(str(band['action']))}</span></div>"
+                    )
+                else:
+                    cells.append(f'<div class="m-cell m-val">{text}</div>')
+            if both:
+                if len(values) == 2:
+                    delta = values["1600"] - values["1430"]
+                    suffix = ""
+                    if is_pct:
+                        delta *= 100.0
+                        suffix = " pp"
+                    if abs(delta) < 0.005:
+                        delta_class, sign = "delta-zero", ""
+                    elif delta > 0:
+                        delta_class, sign = "delta-up", "+"
+                    else:
+                        delta_class, sign = "delta-down", ""
+                    cells.append(
+                        f'<div class="m-cell m-val {delta_class}">'
+                        f"{sign}{delta:.2f}{suffix}</div>"
+                    )
+                else:
+                    cells.append('<div class="m-cell m-val">—</div>')
+        mobile_cards.append(
+            '<article class="m-cmp-card">'
+            f'<div class="m-cmp-head"><b>{html.escape(str(item.get("name", "")))}</b>'
+            f"<span>{html.escape(str(item.get('symbol', '')))} · "
+            f"{html.escape(str(item.get('family_label', item.get('family', ''))))}</span></div>"
+            f'<div class="m-cmp-grid m-cmp-grid--{columns}">{"".join(cells)}</div>'
+            "</article>"
+        )
+    return (
+        '<div class="desktop-compare">'
+        '<div class="table-wrap">'
+        '<table class="compare-table" aria-label="14:30 与 16:00 九只指数对比">'
+        "<thead>"
+        '<tr><th rowspan="2" class="col-index">指数</th>'
+        f"{''.join(groups)}{delta_head}</tr>"
+        f"<tr>{subheaders}</tr>"
+        "</thead>"
+        f"<tbody>{''.join(body_rows)}</tbody>"
+        "</table></div>"
+        '<div class="table-foot">综合分变化 = 16:00 − 14:30；综合分位变化单位为百分点（pp）。'
+        "只有同一天两个时段都有快照时才显示两列和变化。</div>"
+        "</div>"
+        f'<div class="mobile-compare">{"".join(mobile_cards)}</div>'
+    )
+
+
+def render_compare_html(
+    bundle: dict[str, Any],
+    config: dict[str, Any],
+    snapshots: dict[str, dict[str, Any]] | None = None,
+) -> str:
+    if snapshots is None:
+        snapshots = _load_slot_snapshots()
+    compare_date, active = _compare_context(snapshots)
+    template = COMPARE_TEMPLATE_PATH.read_text(encoding="utf-8")
+    replacements = {
+        "%%PAGE_TITLE%%": "14:30 / 16:00 时段对比 · 红利V6九指数最新模型",
+        "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
+        "%%COMPARE_DATE%%": html.escape(compare_date or "—"),
+        "%%COMPARE_NOTICES%%": _compare_notices_html(active),
+        "%%SLOT_SUMMARY%%": _slot_summary_html(snapshots, active),
+        "%%COMPARE_TABLE%%": _compare_table_html(active),
+        "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
+        "%%RATING_STYLE%%": _rating_style_html(),
+        "%%RATING_LEGEND%%": _rating_legend_html(),
+    }
+    for key, value in replacements.items():
+        template = template.replace(key, value)
+    unresolved = sorted(set(re.findall(r"%%[A-Z0-9_]+%%", template)))
+    if unresolved:
+        raise RuntimeError(f"时段对比模板仍有未替换占位符: {', '.join(unresolved)}")
+    return template
+
+
+def _sync_site(html_pages: dict[str, str]) -> None:
+    """Write the standalone static site, without source/data/docs files."""
+    SITE_DIR.mkdir(exist_ok=True)
+    for name, content in html_pages.items():
+        (SITE_DIR / name).write_text(content, encoding="utf-8")
+    for stale in SITE_DIR.glob("*.html"):
+        if stale.name not in html_pages:
+            stale.unlink()
+    reference_dir = SITE_DIR / "reference"
+    reference_dir.mkdir(exist_ok=True)
+    for name in SITE_REFERENCE_FILES:
+        shutil.copy2(ROOT / "reference" / name, reference_dir / name)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build the Hongli V6 replica dashboard.")
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="只读取 data/ 中的缓存，不使用网络。",
+    )
+    parser.add_argument(
+        "--slot",
+        choices=tuple(SLOT_TIMES),
+        help="把本次构建保存为该定时时间点的快照（14:30 或 16:00）。",
+    )
+    parser.add_argument(
+        "--init-slots",
+        action="store_true",
+        help="首次搭建时生成两个带“初始化”标记的时间点快照。",
+    )
+    args = parser.parse_args()
+
+    try:
+        config = model.load_config()
+        bundle = model.prepare_model(config, offline=args.offline)
+        detail_page, all_match = render_detail_html(bundle, config)
+        list_page = render_list_html(bundle, config)
+        latest_page = render_latest_html(bundle, config)
+        proxy_pages = {
+            f"detail-{entry['code']}.html": render_proxy_detail_html(entry, bundle, config)
+            for entry in bundle["list"]["entries"]
+            if not entry["use_detail"]
+        }
+        if args.init_slots:
+            for slot in SLOT_TIMES:
+                _write_slot_snapshot(bundle, slot, init=True)
+        elif args.slot:
+            _write_slot_snapshot(bundle, args.slot, init=False)
+        compare_page = render_compare_html(bundle, config)
+    except Exception as exc:
+        print(f"[ERROR] {exc}")
+        return 1
+
+    OUTPUT_LIST.write_text(list_page, encoding="utf-8")
+    OUTPUT_LATEST.write_text(latest_page, encoding="utf-8")
+    OUTPUT_COMPARE.write_text(compare_page, encoding="utf-8")
+    OUTPUT_DETAIL_931468.write_text(detail_page, encoding="utf-8")
+    for name, page in proxy_pages.items():
+        (ROOT / name).write_text(page, encoding="utf-8")
+    OUTPUT_REPORT.write_text(build_report(bundle, config), encoding="utf-8")
+    _sync_site(
+        {
+            "index.html": list_page,
+            "latest.html": latest_page,
+            "compare.html": compare_page,
+            "detail-931468.html": detail_page,
+            **proxy_pages,
+        }
+    )
+    snapshot = {
+        "latest": bundle["latest"],
+        "anchor": bundle["anchor"],
+        "list": bundle["list"],
+        "calibration": {
+            "gamma": bundle["calibration"]["gamma"],
+            "delta": bundle["calibration"]["delta"],
+            "anchor_p_raw": bundle["calibration"]["anchor_p_raw"],
+            "overall_p_raw": bundle["calibration"]["overall_p_raw"],
+            "anchor_sample_start": bundle["calibration"]["anchor_sample_start"],
+        },
+        "fetch": bundle["fetch"],
+        "author_display": config["author_display"],
+        "generated_at": bundle["generated_at"],
+    }
+    OUTPUT_SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
+    tmp = OUTPUT_SNAPSHOT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(OUTPUT_SNAPSHOT)
+
+    latest = bundle["latest"]
+    overall = latest["overall"]
+    print(
+        f"[OK] {bundle['generated_at']} {latest['date']} "
+        f"综合值博率 {fmt_score(float(overall['raw']))}/100 {overall['rating']} "
+        f"（历史分位 {fmt_pct(float(overall['percentile']))}）"
+    )
+    for key in DIM_ORDER:
+        dim = latest["dimensions"][key]
+        print(
+            f"     {dim['title']}: {fmt_raw(dim['raw'], dim['max'])} "
+            f"历史分位 {fmt_pct(dim['percentile'])}"
+        )
+    print(f"[{'OK' if all_match else 'WARN'}] 作者截图锚点 {config['anchor_date']}: {'一致' if all_match else '需复核'}")
+    print(
+        f"[OK] wrote {OUTPUT_LIST.name} ({OUTPUT_LIST.stat().st_size} bytes), "
+        f"{OUTPUT_LATEST.name} ({OUTPUT_LATEST.stat().st_size} bytes), "
+        f"{OUTPUT_COMPARE.name} ({OUTPUT_COMPARE.stat().st_size} bytes), "
+        f"{OUTPUT_DETAIL_931468.name} ({OUTPUT_DETAIL_931468.stat().st_size} bytes), "
+        f"{len(proxy_pages)} 个单指数详情, {OUTPUT_REPORT.name}, "
+        f"{SITE_DIR.name}/ 发布目录"
+    )
+    listing = bundle["list"]
+    print(
+        f"[OK] 九只指数总榜：作者原榜 {listing['anchor_date']}（{len(listing['entries'])} 只） · "
+        f"最新模型 {listing['latest_date']}"
+    )
+    if bundle["fetch"]["used_cache"]:
+        print(f"[CACHE] {', '.join(bundle['fetch']['used_cache'])}")
+    if args.offline:
+        print("[MODE] offline")
+    if args.init_slots:
+        print("[OK] 时间点快照：已初始化 14:30 与 16:00")
+    elif args.slot:
+        print(f"[OK] 时间点快照：已更新 {args.slot}（{SLOT_TIMES[args.slot]}）")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

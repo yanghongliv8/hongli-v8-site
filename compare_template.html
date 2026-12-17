@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="红利V6自建模型：九只红利指数 14:30 与 16:00 两个时间点的最新得分对比。">
+  <meta name="theme-color" content="#f3f5fa">
+  <title>%%PAGE_TITLE%%</title>
+  <style>
+    :root {
+      --page: #f3f5fa;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #6e788c;
+      --faint: #98a1b2;
+      --line: rgba(28, 42, 72, .10);
+      --line-soft: rgba(28, 42, 72, .06);
+      --purple: #6c43d8;
+      --purple-deep: #5630b3;
+      --red: #cf4d47;
+      --green: #248765;
+      --amber: #c4822b;
+      --blue: #3e60b8;
+      --shadow: 0 16px 45px rgba(35, 47, 77, .07);
+      --shadow-soft: 0 7px 20px rgba(35, 47, 77, .05);
+      --num: "DIN Alternate", "Bahnschrift", "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(920px 420px at 86% -12%, rgba(108, 67, 216, .085), transparent 62%),
+        radial-gradient(720px 380px at 6% 1%, rgba(53, 147, 116, .075), transparent 64%),
+        var(--page);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #3c4659;
+      font-weight: 750;
+      letter-spacing: .02em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(145deg, #7d58e5, #5a35bd);
+      font-family: var(--num);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      box-shadow: 0 4px 11px rgba(91, 54, 187, .22);
+    }
+
+    .replica-tag {
+      padding: 2px 7px;
+      border: 1px solid rgba(86, 48, 179, .14);
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .06);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      color: #727d90;
+      font-size: 12px;
+    }
+
+    .topnav a {
+      color: #727d90;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .topnav a:hover { color: var(--purple-deep); }
+
+    .compare-hero {
+      padding: 4px 2px 20px;
+    }
+
+    .eyebrow {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .17em;
+    }
+
+    .compare-hero h1 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin: 9px 0 12px;
+      font-size: clamp(25px, 3.35vw, 38px);
+      line-height: 1.22;
+      letter-spacing: -.035em;
+    }
+
+    .title-bar {
+      flex: 0 0 auto;
+      width: 5px;
+      height: 30px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #7750e2, #5734b7);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      color: #717b90;
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      color: #5e687c;
+      font-weight: 600;
+    }
+
+    .mode-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .09);
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      max-width: 780px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .notice {
+      margin: 0 0 12px;
+      padding: 11px 14px;
+      border: 1px solid rgba(108, 67, 216, .17);
+      border-radius: 14px;
+      color: #657186;
+      background: rgba(255, 255, 255, .68);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .notice strong { color: var(--purple-deep); }
+    .notice--warn {
+      border-color: rgba(196, 130, 43, .22);
+      background: rgba(255, 250, 240, .78);
+    }
+    .notice--warn strong { color: #9a621f; }
+
+    .slot-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 18px;
+    }
+
+    .slot-card {
+      padding: 15px 18px 14px;
+      border: 1px solid var(--line);
+      border-top: 3px solid rgba(108, 67, 216, .55);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .slot-card--1600 { border-top-color: rgba(36, 135, 101, .7); }
+    .slot-card.is-pending { border-top-color: rgba(142, 151, 168, .45); }
+    .slot-card.is-empty { border-top-color: rgba(142, 151, 168, .3); }
+
+    .slot-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slot-time {
+      font-family: var(--num);
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .slot-card--1600 .slot-time { color: var(--green); }
+    .slot-card--1430 .slot-time { color: var(--purple-deep); }
+    .slot-card.is-pending .slot-time { color: #8b95a8; }
+
+    .slot-status {
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(36, 135, 101, .09);
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .slot-card--1430.is-ready .slot-status {
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .09);
+    }
+
+    .slot-card.is-pending .slot-status,
+    .slot-card.is-empty .slot-status {
+      color: #7f8a9d;
+      background: rgba(142, 151, 168, .11);
+    }
+
+    .slot-card-meta {
+      margin-top: 10px;
+      color: #6e798d;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .slot-card-meta b { color: #3f4b62; }
+
+    .slot-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      color: #8a94a6;
+      font-size: 11px;
+    }
+
+    .init-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #925f1d;
+      background: rgba(196, 130, 43, .12);
+      font-weight: 700;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 23px 2px 11px;
+    }
+
+    .section-head h2 {
+      margin: 4px 0 0;
+      font-size: clamp(22px, 2.4vw, 28px);
+      letter-spacing: -.03em;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: #8690a2;
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    .kicker {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .16em;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: var(--shadow-soft);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .compare-table thead th {
+      color: #687489;
+      background: #f7f8fc;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .compare-table thead tr:first-child th {
+      padding-top: 12px;
+      padding-bottom: 6px;
+      border-bottom: 0;
+    }
+
+    .compare-table thead tr:nth-child(2) th {
+      padding-top: 3px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table .col-index,
+    .compare-table .index-cell {
+      width: 218px;
+      padding-left: 16px;
+      text-align: left;
+    }
+
+    .compare-table .slot-head {
+      padding-right: 14px;
+      padding-left: 14px;
+      border-left: 1px solid var(--line-soft);
+      text-align: center;
+    }
+
+    .compare-table .slot-head--1430 { color: var(--purple-deep); }
+    .compare-table .slot-head--1600 { color: var(--green); }
+
+    .compare-table .slot-head span {
+      display: block;
+      margin-top: 2px;
+      color: #8b95a6;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .compare-table .delta-head {
+      padding-right: 14px;
+      padding-left: 14px;
+      border-left: 1px solid var(--line-soft);
+      text-align: center;
+    }
+
+    .compare-table .delta-head span {
+      display: block;
+      margin-top: 2px;
+      color: #8b95a6;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .compare-table tbody tr:nth-child(even) td { background: rgba(247, 249, 253, .6); }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+
+    .compare-table .index-cell b {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .compare-table .index-cell span {
+      display: block;
+      margin-top: 2px;
+      color: #8a94a6;
+      font-size: 10px;
+    }
+
+    .compare-table .num { font-family: var(--num); }
+    .compare-table .score { color: #29364d; font-size: 14px; font-weight: 750; }
+    .compare-table .score-cell .score-value {
+      display: block;
+      color: #29364d;
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .compare-table .delta-up { color: var(--green); font-weight: 750; }
+    .compare-table .delta-down { color: var(--red); font-weight: 750; }
+    .compare-table .delta-zero { color: #8e98a9; font-weight: 600; }
+
+    .table-foot {
+      margin: 10px 3px 0;
+      color: #8a94a6;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .mobile-compare { display: none; }
+
+    .m-cmp-card {
+      padding: 14px 14px 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .m-cmp-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 8px;
+    }
+
+    .m-cmp-head b {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .m-cmp-head span {
+      color: #8b95a6;
+      font-size: 10px;
+    }
+
+    .m-cmp-grid {
+      display: grid;
+      align-items: center;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .m-cmp-grid--2 { grid-template-columns: minmax(72px, 1.1fr) 1fr; }
+    .m-cmp-grid--4 { grid-template-columns: minmax(64px, 1.15fr) 1fr 1fr .95fr; }
+
+    .m-cmp-grid .m-cell {
+      padding: 5px 3px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .m-cmp-grid .m-label { color: #7c8799; text-align: left; }
+
+    .m-cmp-grid .m-val {
+      color: #3c4860;
+      font-family: var(--num);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .m-cmp-grid .m-score {
+      color: #28344a;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .m-cmp-grid .m-head {
+      color: #8a94a6;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .m-cmp-grid .m-head:first-child { text-align: left; }
+    .m-cmp-grid .m-h1430 { color: var(--purple-deep); }
+    .m-cmp-grid .m-h1600 { color: var(--green); }
+    .m-cmp-grid .m-delta-head { text-align: right; }
+    .m-cmp-grid .delta-up { color: var(--green); font-weight: 750; }
+    .m-cmp-grid .delta-down { color: var(--red); font-weight: 750; }
+    .m-cmp-grid .delta-zero { color: #8e98a9; font-weight: 600; }
+
+    .empty-compare {
+      padding: 28px 20px;
+      border: 1px dashed rgba(108, 67, 216, .22);
+      border-radius: 16px;
+      color: #758095;
+      background: rgba(255, 255, 255, .55);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .note-card {
+      padding: 19px 20px 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .68);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .note-card h3 {
+      margin: 4px 0 8px;
+      font-size: 16px;
+    }
+
+    .note-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #566175;
+      font-size: 12px;
+      line-height: 1.85;
+    }
+
+    .note-card li + li { margin-top: 4px; }
+    .note-card a { color: #6750d6; }
+
+    .page-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: #929bab;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .page-footer p { margin: 3px 0; }
+    .page-footer a { color: #6f5aaf; text-decoration: none; }
+    .page-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 620px); padding-top: 15px; }
+      .topbar { row-gap: 9px; padding-bottom: 15px; margin-bottom: 18px; }
+      .topnav { flex-wrap: wrap; gap: 6px 12px; font-size: 11px; }
+      .compare-hero { padding-bottom: 16px; }
+      .title-bar { height: 26px; }
+      .slot-summary { grid-template-columns: 1fr; gap: 10px; }
+      .slot-card { padding: 13px 15px; border-radius: 16px; }
+      .desktop-compare { display: none; }
+      .mobile-compare { display: grid; gap: 11px; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 19px; }
+      .section-head p { max-width: none; text-align: left; }
+      .notes { grid-template-columns: 1fr; gap: 11px; margin-top: 16px; }
+      .note-card { padding: 17px 17px 15px; border-radius: 16px; }
+    }
+
+    @media (max-width: 390px) {
+      .slot-time { font-size: 26px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .topbar { display: none; }
+      .table-wrap { overflow: visible; border: 0; box-shadow: none; }
+    }
+  </style>
+  %%RATING_STYLE%%
+</head>
+<body>
+  <div class="page">
+    <nav class="topbar" aria-label="站点导航">
+      <a class="brand" href="latest.html"><span class="brand-mark">V6</span> 红利V6 · 时段对比 <span class="replica-tag">自建模型</span></a>
+      <div class="topnav">
+        <a href="latest.html">只看最新模型</a>
+        <a href="index.html">完整对照版（含作者原榜）</a>
+      </div>
+    </nav>
+
+    <header class="compare-hero">
+      <div class="eyebrow">DIVIDEND V6 · DAILY TIME-SLOT COMPARISON</div>
+      <h1><span class="title-bar" aria-hidden="true"></span>14:30 / 16:00 两时段对比</h1>
+      <div class="hero-meta">
+        <span class="pill"><b>9</b> 只正式指数</span>
+        <span>更新日 <time>%%COMPARE_DATE%%</time></span>
+        <span class="mode-chip">自建模型 · 同一页看两次更新</span>
+      </div>
+      <p class="hero-sub">每天 14:30 和 16:00 各自动更新一次。本页对比同一天两个时段的最近快照；14:30 可能仍是盘中/上一交易日数据，16:00 为收盘后更新，实际数据日期以各自标注为准。</p>
+    </header>
+
+    %%COMPARE_NOTICES%%
+
+    <section class="slot-summary" aria-label="更新时间状态">
+      %%SLOT_SUMMARY%%
+    </section>
+
+    %%RATING_LEGEND%%
+
+    <section class="compare-section" aria-labelledby="compare-title">
+      <div class="section-head">
+        <div>
+          <span class="kicker">SIDE-BY-SIDE</span>
+          <h2 id="compare-title">九只指数两时段对比</h2>
+        </div>
+        <p>综合分为 0–100 分；其余为历史百分位。默认按最近可用时段的综合评分历史百分位排序；综合分变化 = 16:00 − 14:30。</p>
+      </div>
+      %%COMPARE_TABLE%%
+    </section>
+
+    <section class="notes">
+      <article class="note-card">
+        <div class="eyebrow">HOW TO READ</div>
+        <h3>怎么读这页</h3>
+        <ul>
+          <li><b>14:30 更新</b>和<b>16:00 更新</b>各保留该时段最近一次结果；只有同一天的两个时段都更新后，才会并排显示并计算变化。</li>
+          <li>两列上方分别标注<b>更新时间</b>与<b>数据日期</b>。如果官方日频数据尚未更新，14:30 或 16:00 的数据日期可能仍是上一交易日。</li>
+          <li>本页是自建模型估算，不是作者原值；作者原榜与双锚点说明在 <a href="index.html">完整对照版</a>，最新单页在 <a href="latest.html">只看最新模型</a>。</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <div class="eyebrow">MODEL &amp; SCHEDULE</div>
+        <h3>模型与自动更新</h3>
+        <ul>
+          <li>每天 14:30 和 16:00（Asia/Shanghai）各自动运行一次：更新数据 → 保存该时段快照 → 重新生成本页 → 发布到 GitHub Pages。</li>
+          <li>931468 沿用上一版 12-14 详细模型；其余 8 只以 12-09 作者原榜为锚做阻尼更新，不能保证复现作者后续原值。</li>
+          <li>932315、932422 的 PE 历史较短，历史分位参考性弱于长历史指数。</li>
+          <li>本页是个人研究复刻，与作者、公众号及中证指数有限公司无关联，不构成投资建议。</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <p>生成于 %%GENERATED_AT%%（Asia/Shanghai） · %%FETCH_NOTE%% · <a href="latest.html">只看最新模型</a> · <a href="index.html">完整对照版</a></p>
+    </footer>
+  </div>
+</body>
+</html>

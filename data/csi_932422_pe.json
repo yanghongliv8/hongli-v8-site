@@ -1,0 +1,2689 @@
+{
+  "code": "200",
+  "msg": "Success",
+  "data": [
+    {
+      "tradeDate": "20250401",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20250402",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20250403",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20250404",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20250407",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.2
+    },
+    {
+      "tradeDate": "20250408",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.42
+    },
+    {
+      "tradeDate": "20250409",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.41
+    },
+    {
+      "tradeDate": "20250410",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.41
+    },
+    {
+      "tradeDate": "20250411",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.42
+    },
+    {
+      "tradeDate": "20250414",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.46
+    },
+    {
+      "tradeDate": "20250415",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20250416",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.66
+    },
+    {
+      "tradeDate": "20250417",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.65
+    },
+    {
+      "tradeDate": "20250418",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.69
+    },
+    {
+      "tradeDate": "20250421",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20250422",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.66
+    },
+    {
+      "tradeDate": "20250423",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.63
+    },
+    {
+      "tradeDate": "20250424",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.73
+    },
+    {
+      "tradeDate": "20250425",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.67
+    },
+    {
+      "tradeDate": "20250428",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.73
+    },
+    {
+      "tradeDate": "20250429",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.7
+    },
+    {
+      "tradeDate": "20250430",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20250501",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20250502",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20250505",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20250506",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.5
+    },
+    {
+      "tradeDate": "20250507",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20250508",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.64
+    },
+    {
+      "tradeDate": "20250509",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.72
+    },
+    {
+      "tradeDate": "20250512",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.74
+    },
+    {
+      "tradeDate": "20250513",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.81
+    },
+    {
+      "tradeDate": "20250514",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.91
+    },
+    {
+      "tradeDate": "20250515",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.92
+    },
+    {
+      "tradeDate": "20250516",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.82
+    },
+    {
+      "tradeDate": "20250519",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.78
+    },
+    {
+      "tradeDate": "20250520",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.81
+    },
+    {
+      "tradeDate": "20250521",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.84
+    },
+    {
+      "tradeDate": "20250522",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.88
+    },
+    {
+      "tradeDate": "20250523",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.79
+    },
+    {
+      "tradeDate": "20250526",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.72
+    },
+    {
+      "tradeDate": "20250527",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.74
+    },
+    {
+      "tradeDate": "20250528",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.73
+    },
+    {
+      "tradeDate": "20250529",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.72
+    },
+    {
+      "tradeDate": "20250530",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.73
+    },
+    {
+      "tradeDate": "20250602",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.73
+    },
+    {
+      "tradeDate": "20250603",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.73
+    },
+    {
+      "tradeDate": "20250604",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.71
+    },
+    {
+      "tradeDate": "20250605",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.71
+    },
+    {
+      "tradeDate": "20250606",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.72
+    },
+    {
+      "tradeDate": "20250609",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.7
+    },
+    {
+      "tradeDate": "20250610",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.69
+    },
+    {
+      "tradeDate": "20250611",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.72
+    },
+    {
+      "tradeDate": "20250612",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.68
+    },
+    {
+      "tradeDate": "20250613",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.63
+    },
+    {
+      "tradeDate": "20250616",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.42
+    },
+    {
+      "tradeDate": "20250617",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.44
+    },
+    {
+      "tradeDate": "20250618",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.49
+    },
+    {
+      "tradeDate": "20250619",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.49
+    },
+    {
+      "tradeDate": "20250620",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20250623",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.59
+    },
+    {
+      "tradeDate": "20250624",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.6
+    },
+    {
+      "tradeDate": "20250625",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.67
+    },
+    {
+      "tradeDate": "20250626",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.66
+    },
+    {
+      "tradeDate": "20250627",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.46
+    },
+    {
+      "tradeDate": "20250630",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.48
+    },
+    {
+      "tradeDate": "20250701",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20250702",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.58
+    },
+    {
+      "tradeDate": "20250703",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20250704",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.66
+    },
+    {
+      "tradeDate": "20250707",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.64
+    },
+    {
+      "tradeDate": "20250708",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.65
+    },
+    {
+      "tradeDate": "20250709",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.68
+    },
+    {
+      "tradeDate": "20250710",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.77
+    },
+    {
+      "tradeDate": "20250711",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.68
+    },
+    {
+      "tradeDate": "20250714",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.71
+    },
+    {
+      "tradeDate": "20250715",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.65
+    },
+    {
+      "tradeDate": "20250716",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.62
+    },
+    {
+      "tradeDate": "20250717",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.56
+    },
+    {
+      "tradeDate": "20250718",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20250721",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.62
+    },
+    {
+      "tradeDate": "20250722",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.64
+    },
+    {
+      "tradeDate": "20250723",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.67
+    },
+    {
+      "tradeDate": "20250724",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.62
+    },
+    {
+      "tradeDate": "20250725",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.53
+    },
+    {
+      "tradeDate": "20250728",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.49
+    },
+    {
+      "tradeDate": "20250729",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.45
+    },
+    {
+      "tradeDate": "20250730",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.53
+    },
+    {
+      "tradeDate": "20250731",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.48
+    },
+    {
+      "tradeDate": "20250801",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.47
+    },
+    {
+      "tradeDate": "20250804",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.51
+    },
+    {
+      "tradeDate": "20250805",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.62
+    },
+    {
+      "tradeDate": "20250806",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.63
+    },
+    {
+      "tradeDate": "20250807",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.68
+    },
+    {
+      "tradeDate": "20250808",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.67
+    },
+    {
+      "tradeDate": "20250811",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.64
+    },
+    {
+      "tradeDate": "20250812",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.68
+    },
+    {
+      "tradeDate": "20250813",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20250814",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.64
+    },
+    {
+      "tradeDate": "20250815",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20250818",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.6
+    },
+    {
+      "tradeDate": "20250819",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.63
+    },
+    {
+      "tradeDate": "20250820",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.7
+    },
+    {
+      "tradeDate": "20250821",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.77
+    },
+    {
+      "tradeDate": "20250822",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.8
+    },
+    {
+      "tradeDate": "20250825",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.87
+    },
+    {
+      "tradeDate": "20250826",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.84
+    },
+    {
+      "tradeDate": "20250827",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.65
+    },
+    {
+      "tradeDate": "20250828",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.64
+    },
+    {
+      "tradeDate": "20250829",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.64
+    },
+    {
+      "tradeDate": "20250901",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.87
+    },
+    {
+      "tradeDate": "20250902",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.03
+    },
+    {
+      "tradeDate": "20250903",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20250904",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.03
+    },
+    {
+      "tradeDate": "20250905",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20250908",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.95
+    },
+    {
+      "tradeDate": "20250909",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.98
+    },
+    {
+      "tradeDate": "20250910",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.99
+    },
+    {
+      "tradeDate": "20250911",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.03
+    },
+    {
+      "tradeDate": "20250912",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20250915",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.9
+    },
+    {
+      "tradeDate": "20250916",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.82
+    },
+    {
+      "tradeDate": "20250917",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.82
+    },
+    {
+      "tradeDate": "20250918",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.63
+    },
+    {
+      "tradeDate": "20250919",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.6
+    },
+    {
+      "tradeDate": "20250922",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.5
+    },
+    {
+      "tradeDate": "20250923",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20250924",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.6
+    },
+    {
+      "tradeDate": "20250925",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20250926",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.56
+    },
+    {
+      "tradeDate": "20250929",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20250930",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20251001",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20251002",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20251003",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20251006",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20251007",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20251008",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.52
+    },
+    {
+      "tradeDate": "20251009",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.59
+    },
+    {
+      "tradeDate": "20251010",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.62
+    },
+    {
+      "tradeDate": "20251013",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.62
+    },
+    {
+      "tradeDate": "20251014",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.8
+    },
+    {
+      "tradeDate": "20251015",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.84
+    },
+    {
+      "tradeDate": "20251016",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.98
+    },
+    {
+      "tradeDate": "20251017",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.93
+    },
+    {
+      "tradeDate": "20251020",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.96
+    },
+    {
+      "tradeDate": "20251021",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.0
+    },
+    {
+      "tradeDate": "20251022",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.09
+    },
+    {
+      "tradeDate": "20251023",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.15
+    },
+    {
+      "tradeDate": "20251024",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.12
+    },
+    {
+      "tradeDate": "20251027",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.2
+    },
+    {
+      "tradeDate": "20251028",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.22
+    },
+    {
+      "tradeDate": "20251029",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.11
+    },
+    {
+      "tradeDate": "20251030",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.11
+    },
+    {
+      "tradeDate": "20251031",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.03
+    },
+    {
+      "tradeDate": "20251103",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.11
+    },
+    {
+      "tradeDate": "20251104",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.22
+    },
+    {
+      "tradeDate": "20251105",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.22
+    },
+    {
+      "tradeDate": "20251106",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.24
+    },
+    {
+      "tradeDate": "20251107",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.22
+    },
+    {
+      "tradeDate": "20251110",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.28
+    },
+    {
+      "tradeDate": "20251111",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.32
+    },
+    {
+      "tradeDate": "20251112",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.41
+    },
+    {
+      "tradeDate": "20251113",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.4
+    },
+    {
+      "tradeDate": "20251114",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.37
+    },
+    {
+      "tradeDate": "20251117",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.28
+    },
+    {
+      "tradeDate": "20251118",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.24
+    },
+    {
+      "tradeDate": "20251119",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.32
+    },
+    {
+      "tradeDate": "20251120",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.36
+    },
+    {
+      "tradeDate": "20251121",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.29
+    },
+    {
+      "tradeDate": "20251124",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.22
+    },
+    {
+      "tradeDate": "20251125",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.28
+    },
+    {
+      "tradeDate": "20251126",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.2
+    },
+    {
+      "tradeDate": "20251127",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.25
+    },
+    {
+      "tradeDate": "20251128",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.2
+    },
+    {
+      "tradeDate": "20251201",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.21
+    },
+    {
+      "tradeDate": "20251202",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.23
+    },
+    {
+      "tradeDate": "20251203",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.18
+    },
+    {
+      "tradeDate": "20251204",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.14
+    },
+    {
+      "tradeDate": "20251205",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.11
+    },
+    {
+      "tradeDate": "20251208",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.09
+    },
+    {
+      "tradeDate": "20251209",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.09
+    },
+    {
+      "tradeDate": "20251210",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.98
+    },
+    {
+      "tradeDate": "20251211",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.01
+    },
+    {
+      "tradeDate": "20251212",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.96
+    },
+    {
+      "tradeDate": "20251215",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20251216",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.85
+    },
+    {
+      "tradeDate": "20251217",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20251218",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20251219",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.88
+    },
+    {
+      "tradeDate": "20251222",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.88
+    },
+    {
+      "tradeDate": "20251223",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20251224",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.9
+    },
+    {
+      "tradeDate": "20251225",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20251226",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.86
+    },
+    {
+      "tradeDate": "20251229",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.92
+    },
+    {
+      "tradeDate": "20251230",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.92
+    },
+    {
+      "tradeDate": "20251231",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20260101",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20260102",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20260105",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20260106",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.99
+    },
+    {
+      "tradeDate": "20260107",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.91
+    },
+    {
+      "tradeDate": "20260108",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.84
+    },
+    {
+      "tradeDate": "20260109",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.85
+    },
+    {
+      "tradeDate": "20260112",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.86
+    },
+    {
+      "tradeDate": "20260113",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260114",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.76
+    },
+    {
+      "tradeDate": "20260115",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.71
+    },
+    {
+      "tradeDate": "20260116",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.6
+    },
+    {
+      "tradeDate": "20260119",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.58
+    },
+    {
+      "tradeDate": "20260120",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.65
+    },
+    {
+      "tradeDate": "20260121",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.51
+    },
+    {
+      "tradeDate": "20260122",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.47
+    },
+    {
+      "tradeDate": "20260123",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.38
+    },
+    {
+      "tradeDate": "20260126",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.5
+    },
+    {
+      "tradeDate": "20260127",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.49
+    },
+    {
+      "tradeDate": "20260128",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.48
+    },
+    {
+      "tradeDate": "20260129",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.65
+    },
+    {
+      "tradeDate": "20260130",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20260202",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.58
+    },
+    {
+      "tradeDate": "20260203",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.53
+    },
+    {
+      "tradeDate": "20260204",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.69
+    },
+    {
+      "tradeDate": "20260205",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.74
+    },
+    {
+      "tradeDate": "20260206",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.7
+    },
+    {
+      "tradeDate": "20260209",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.74
+    },
+    {
+      "tradeDate": "20260210",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.74
+    },
+    {
+      "tradeDate": "20260211",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.76
+    },
+    {
+      "tradeDate": "20260212",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.68
+    },
+    {
+      "tradeDate": "20260213",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260216",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260217",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260218",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260219",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260220",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260223",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260224",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20260225",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20260226",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260227",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.53
+    },
+    {
+      "tradeDate": "20260302",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.71
+    },
+    {
+      "tradeDate": "20260303",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.96
+    },
+    {
+      "tradeDate": "20260304",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.87
+    },
+    {
+      "tradeDate": "20260305",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.85
+    },
+    {
+      "tradeDate": "20260306",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.83
+    },
+    {
+      "tradeDate": "20260309",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260310",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.76
+    },
+    {
+      "tradeDate": "20260311",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.85
+    },
+    {
+      "tradeDate": "20260312",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.88
+    },
+    {
+      "tradeDate": "20260313",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.86
+    },
+    {
+      "tradeDate": "20260316",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.88
+    },
+    {
+      "tradeDate": "20260317",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.96
+    },
+    {
+      "tradeDate": "20260318",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.9
+    },
+    {
+      "tradeDate": "20260319",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.99
+    },
+    {
+      "tradeDate": "20260320",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.91
+    },
+    {
+      "tradeDate": "20260323",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.7
+    },
+    {
+      "tradeDate": "20260324",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.74
+    },
+    {
+      "tradeDate": "20260325",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.76
+    },
+    {
+      "tradeDate": "20260326",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.77
+    },
+    {
+      "tradeDate": "20260327",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.79
+    },
+    {
+      "tradeDate": "20260330",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.86
+    },
+    {
+      "tradeDate": "20260331",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.93
+    },
+    {
+      "tradeDate": "20260401",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.93
+    },
+    {
+      "tradeDate": "20260402",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.04
+    },
+    {
+      "tradeDate": "20260403",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20260406",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20260407",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260408",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.84
+    },
+    {
+      "tradeDate": "20260409",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.81
+    },
+    {
+      "tradeDate": "20260410",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.77
+    },
+    {
+      "tradeDate": "20260413",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.78
+    },
+    {
+      "tradeDate": "20260414",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.82
+    },
+    {
+      "tradeDate": "20260415",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260416",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.87
+    },
+    {
+      "tradeDate": "20260417",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.8
+    },
+    {
+      "tradeDate": "20260420",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.88
+    },
+    {
+      "tradeDate": "20260421",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.9
+    },
+    {
+      "tradeDate": "20260422",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.83
+    },
+    {
+      "tradeDate": "20260423",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260424",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.91
+    },
+    {
+      "tradeDate": "20260427",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.82
+    },
+    {
+      "tradeDate": "20260428",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.9
+    },
+    {
+      "tradeDate": "20260429",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.9
+    },
+    {
+      "tradeDate": "20260430",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.85
+    },
+    {
+      "tradeDate": "20260504",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.85
+    },
+    {
+      "tradeDate": "20260505",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.85
+    },
+    {
+      "tradeDate": "20260506",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.8
+    },
+    {
+      "tradeDate": "20260507",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.71
+    },
+    {
+      "tradeDate": "20260508",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.7
+    },
+    {
+      "tradeDate": "20260511",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.7
+    },
+    {
+      "tradeDate": "20260512",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.69
+    },
+    {
+      "tradeDate": "20260513",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20260514",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.63
+    },
+    {
+      "tradeDate": "20260515",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.61
+    },
+    {
+      "tradeDate": "20260518",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20260519",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.6
+    },
+    {
+      "tradeDate": "20260520",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.49
+    },
+    {
+      "tradeDate": "20260521",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.45
+    },
+    {
+      "tradeDate": "20260522",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.4
+    },
+    {
+      "tradeDate": "20260525",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.37
+    },
+    {
+      "tradeDate": "20260526",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.39
+    },
+    {
+      "tradeDate": "20260527",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.36
+    },
+    {
+      "tradeDate": "20260528",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.28
+    },
+    {
+      "tradeDate": "20260529",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.46
+    },
+    {
+      "tradeDate": "20260601",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.54
+    },
+    {
+      "tradeDate": "20260602",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.53
+    },
+    {
+      "tradeDate": "20260603",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.49
+    },
+    {
+      "tradeDate": "20260604",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.4
+    },
+    {
+      "tradeDate": "20260605",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.45
+    },
+    {
+      "tradeDate": "20260608",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20260609",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.49
+    },
+    {
+      "tradeDate": "20260610",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.56
+    },
+    {
+      "tradeDate": "20260611",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.56
+    },
+    {
+      "tradeDate": "20260612",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.65
+    },
+    {
+      "tradeDate": "20260615",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20260616",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.41
+    },
+    {
+      "tradeDate": "20260617",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.32
+    },
+    {
+      "tradeDate": "20260618",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.11
+    },
+    {
+      "tradeDate": "20260619",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.11
+    },
+    {
+      "tradeDate": "20260622",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.21
+    },
+    {
+      "tradeDate": "20260623",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.27
+    },
+    {
+      "tradeDate": "20260624",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.09
+    },
+    {
+      "tradeDate": "20260625",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.01
+    },
+    {
+      "tradeDate": "20260626",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 8.93
+    },
+    {
+      "tradeDate": "20260629",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.03
+    },
+    {
+      "tradeDate": "20260630",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 8.89
+    },
+    {
+      "tradeDate": "20260701",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 8.93
+    },
+    {
+      "tradeDate": "20260702",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 8.98
+    },
+    {
+      "tradeDate": "20260703",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 8.99
+    },
+    {
+      "tradeDate": "20260706",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.1
+    },
+    {
+      "tradeDate": "20260707",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.11
+    },
+    {
+      "tradeDate": "20260708",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.22
+    },
+    {
+      "tradeDate": "20260709",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.13
+    },
+    {
+      "tradeDate": "20260710",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.17
+    },
+    {
+      "tradeDate": "20260713",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.29
+    },
+    {
+      "tradeDate": "20260714",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.32
+    },
+    {
+      "tradeDate": "20260715",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.43
+    },
+    {
+      "tradeDate": "20260716",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.37
+    },
+    {
+      "tradeDate": "20260717",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.46
+    },
+    {
+      "tradeDate": "20260720",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.73
+    },
+    {
+      "tradeDate": "20260721",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20260722",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.64
+    },
+    {
+      "tradeDate": "20260723",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.66
+    },
+    {
+      "tradeDate": "20260724",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.67
+    },
+    {
+      "tradeDate": "20260727",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.63
+    },
+    {
+      "tradeDate": "20260728",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.81
+    },
+    {
+      "tradeDate": "20260729",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.82
+    },
+    {
+      "tradeDate": "20260730",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.05
+    },
+    {
+      "tradeDate": "20260731",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.92
+    },
+    {
+      "tradeDate": "20260803",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.93
+    },
+    {
+      "tradeDate": "20260804",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.68
+    },
+    {
+      "tradeDate": "20260805",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20260806",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20260807",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.51
+    },
+    {
+      "tradeDate": "20260810",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.6
+    },
+    {
+      "tradeDate": "20260811",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.63
+    },
+    {
+      "tradeDate": "20260812",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.56
+    },
+    {
+      "tradeDate": "20260813",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.62
+    },
+    {
+      "tradeDate": "20260814",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.55
+    },
+    {
+      "tradeDate": "20260817",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.49
+    },
+    {
+      "tradeDate": "20260818",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.56
+    },
+    {
+      "tradeDate": "20260819",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.68
+    },
+    {
+      "tradeDate": "20260820",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.65
+    },
+    {
+      "tradeDate": "20260821",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.57
+    },
+    {
+      "tradeDate": "20260824",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.7
+    },
+    {
+      "tradeDate": "20260825",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.72
+    },
+    {
+      "tradeDate": "20260826",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.77
+    },
+    {
+      "tradeDate": "20260827",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.66
+    },
+    {
+      "tradeDate": "20260828",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.67
+    },
+    {
+      "tradeDate": "20260831",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.82
+    },
+    {
+      "tradeDate": "20260901",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.06
+    },
+    {
+      "tradeDate": "20260902",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.09
+    },
+    {
+      "tradeDate": "20260903",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.03
+    },
+    {
+      "tradeDate": "20260904",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.09
+    },
+    {
+      "tradeDate": "20260907",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.95
+    },
+    {
+      "tradeDate": "20260908",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.93
+    },
+    {
+      "tradeDate": "20260909",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.94
+    },
+    {
+      "tradeDate": "20260910",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.99
+    },
+    {
+      "tradeDate": "20260911",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.99
+    },
+    {
+      "tradeDate": "20260914",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.05
+    },
+    {
+      "tradeDate": "20260915",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.98
+    },
+    {
+      "tradeDate": "20260916",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.93
+    },
+    {
+      "tradeDate": "20260917",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.93
+    },
+    {
+      "tradeDate": "20260918",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.88
+    },
+    {
+      "tradeDate": "20260921",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260922",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260923",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.86
+    },
+    {
+      "tradeDate": "20260924",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.87
+    },
+    {
+      "tradeDate": "20260925",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.87
+    },
+    {
+      "tradeDate": "20260928",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260929",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 9.89
+    },
+    {
+      "tradeDate": "20260930",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.0
+    },
+    {
+      "tradeDate": "20261001",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.0
+    },
+    {
+      "tradeDate": "20261002",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.0
+    },
+    {
+      "tradeDate": "20261005",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.0
+    },
+    {
+      "tradeDate": "20261006",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.0
+    },
+    {
+      "tradeDate": "20261007",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.0
+    },
+    {
+      "tradeDate": "20261008",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.1
+    },
+    {
+      "tradeDate": "20261009",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.08
+    },
+    {
+      "tradeDate": "20261012",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.27
+    },
+    {
+      "tradeDate": "20261013",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.28
+    },
+    {
+      "tradeDate": "20261014",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.33
+    },
+    {
+      "tradeDate": "20261015",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.37
+    },
+    {
+      "tradeDate": "20261016",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.36
+    },
+    {
+      "tradeDate": "20261019",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.47
+    },
+    {
+      "tradeDate": "20261020",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.45
+    },
+    {
+      "tradeDate": "20261021",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.35
+    },
+    {
+      "tradeDate": "20261022",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.38
+    },
+    {
+      "tradeDate": "20261023",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.27
+    },
+    {
+      "tradeDate": "20261026",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.44
+    },
+    {
+      "tradeDate": "20261027",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.47
+    },
+    {
+      "tradeDate": "20261028",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.4
+    },
+    {
+      "tradeDate": "20261029",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.6
+    },
+    {
+      "tradeDate": "20261030",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.66
+    },
+    {
+      "tradeDate": "20261102",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.68
+    },
+    {
+      "tradeDate": "20261103",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.73
+    },
+    {
+      "tradeDate": "20261104",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.57
+    },
+    {
+      "tradeDate": "20261105",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.51
+    },
+    {
+      "tradeDate": "20261106",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.62
+    },
+    {
+      "tradeDate": "20261109",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.68
+    },
+    {
+      "tradeDate": "20261110",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.63
+    },
+    {
+      "tradeDate": "20261111",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.52
+    },
+    {
+      "tradeDate": "20261112",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.58
+    },
+    {
+      "tradeDate": "20261113",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.74
+    },
+    {
+      "tradeDate": "20261116",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.95
+    },
+    {
+      "tradeDate": "20261117",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.98
+    },
+    {
+      "tradeDate": "20261118",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.98
+    },
+    {
+      "tradeDate": "20261119",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 11.02
+    },
+    {
+      "tradeDate": "20261120",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 11.21
+    },
+    {
+      "tradeDate": "20261123",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 11.01
+    },
+    {
+      "tradeDate": "20261124",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 11.08
+    },
+    {
+      "tradeDate": "20261125",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 11.12
+    },
+    {
+      "tradeDate": "20261126",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 11.12
+    },
+    {
+      "tradeDate": "20261127",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.98
+    },
+    {
+      "tradeDate": "20261130",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.87
+    },
+    {
+      "tradeDate": "20261201",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.92
+    },
+    {
+      "tradeDate": "20261202",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.91
+    },
+    {
+      "tradeDate": "20261203",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.88
+    },
+    {
+      "tradeDate": "20261204",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 11.0
+    },
+    {
+      "tradeDate": "20261207",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 11.04
+    },
+    {
+      "tradeDate": "20261208",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.91
+    },
+    {
+      "tradeDate": "20261209",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.89
+    },
+    {
+      "tradeDate": "20261210",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.92
+    },
+    {
+      "tradeDate": "20261211",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.92
+    },
+    {
+      "tradeDate": "20261214",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.45
+    },
+    {
+      "tradeDate": "20261215",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.4
+    },
+    {
+      "tradeDate": "20261216",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.37
+    },
+    {
+      "tradeDate": "20261217",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.31
+    }
+  ],
+  "success": true
+}
