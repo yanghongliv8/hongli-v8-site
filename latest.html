@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="红利V6策略复刻：九只红利/红利质量/红利低波指数最新自建模型得分与历史百分位，仅显示最新模型。">
+  <meta name="theme-color" content="#f3f5fa">
+  <title>红利V6 · 九只红利指数最新模型得分</title>
+  <style>
+    :root {
+      --page: #f3f5fa;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #6e788c;
+      --faint: #98a1b2;
+      --line: rgba(28, 42, 72, .10);
+      --line-soft: rgba(28, 42, 72, .06);
+      --purple: #6c43d8;
+      --purple-deep: #5630b3;
+      --red: #cf4d47;
+      --green: #248765;
+      --amber: #c4822b;
+      --blue: #3e60b8;
+      --shadow: 0 16px 45px rgba(35, 47, 77, .07);
+      --shadow-soft: 0 7px 20px rgba(35, 47, 77, .05);
+      --radius: 22px;
+      --num: "DIN Alternate", "Bahnschrift", "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(920px 420px at 86% -12%, rgba(108, 67, 216, .085), transparent 62%),
+        radial-gradient(720px 380px at 6% 1%, rgba(53, 147, 116, .075), transparent 64%),
+        var(--page);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 22px 0 38px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 2px 2px 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #3c4659;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(145deg, #7a55e6, #5433b7);
+      font-family: var(--num);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 5px 12px rgba(92, 58, 190, .2);
+    }
+
+    .replica-tag {
+      padding: 2px 7px;
+      border: 1px solid rgba(108, 67, 216, .22);
+      border-radius: 999px;
+      color: var(--purple);
+      background: rgba(108, 67, 216, .055);
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .topnav { display: flex; align-items: center; gap: 18px; }
+    .topnav a { color: #677186; text-decoration: none; }
+    .topnav a:hover { color: var(--purple); }
+
+    .list-hero { padding: 5px 2px 23px; }
+
+    .eyebrow {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .17em;
+    }
+
+    .list-hero h1 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin: 9px 0 12px;
+      font-size: clamp(25px, 3.35vw, 38px);
+      line-height: 1.22;
+      letter-spacing: -.035em;
+    }
+
+    .title-bar {
+      flex: 0 0 auto;
+      width: 5px;
+      height: 30px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #7750e2, #5734b7);
+    }
+
+    .section-no {
+      color: var(--purple);
+      font-family: var(--num);
+      font-size: .92em;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      color: #717b90;
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      color: #5e687c;
+      font-weight: 600;
+    }
+
+    .mode-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .09);
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      max-width: 690px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .latest-callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 14px;
+      padding: 12px 15px;
+      border: 1px solid rgba(108, 67, 216, .16);
+      border-radius: 15px;
+      color: #697489;
+      background: rgba(255, 255, 255, .66);
+      box-shadow: var(--shadow-soft);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .latest-callout b { color: #5d3bbe; }
+
+    .latest-callout a {
+      flex: 0 0 auto;
+      color: #6a43d5;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .latest-callout a:hover { text-decoration: underline; }
+
+    .mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 2px 0 12px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .62);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tab {
+      appearance: none;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 10px;
+      color: #6f788b;
+      background: transparent;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+    }
+
+    .tab span {
+      margin-left: 5px;
+      color: #9aa2b2;
+      font-family: var(--num);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .tab:hover { color: var(--purple); }
+    .tab.is-active {
+      color: var(--purple-deep);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(36, 47, 80, .08);
+    }
+    .tab.is-active span { color: #7f6bb6; }
+
+    .mode-note {
+      max-width: 600px;
+      margin: 0;
+      color: #8791a3;
+      font-size: 11px;
+      line-height: 1.65;
+      text-align: right;
+    }
+
+    .mode-note a { color: #6f5aaf; text-decoration: none; }
+    .mode-note a:hover { text-decoration: underline; }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 17px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .64);
+    }
+
+    .family-filters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .control-label {
+      margin-right: 3px;
+      color: #7d8799;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #6e788b;
+      background: transparent;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip small { color: #a0a8b7; font-family: var(--num); font-size: 10px; }
+    .chip:hover { color: var(--purple); }
+    .chip.is-active { border-color: rgba(108, 67, 216, .18); color: var(--purple-deep); background: rgba(108, 67, 216, .085); }
+    .chip.is-active small { color: #7e66bd; }
+
+    .sort-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .sort-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #7d8799;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sort-label select {
+      height: 34px;
+      padding: 0 30px 0 11px;
+      border: 1px solid #dfe3eb;
+      border-radius: 10px;
+      color: #3d475a;
+      background: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sort-dir {
+      appearance: none;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid rgba(108, 67, 216, .2);
+      border-radius: 10px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .055);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sort-dir:hover { background: rgba(108, 67, 216, .1); }
+
+    .board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+    }
+
+    .idx-card {
+      display: block;
+      padding: 20px 22px 19px;
+      border: 1px solid var(--line-soft);
+      border-radius: 20px;
+      color: inherit;
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+      text-decoration: none;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .idx-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(108, 67, 216, .23);
+      box-shadow: 0 13px 30px rgba(35, 47, 77, .1);
+    }
+
+    .idx-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(28, 42, 72, .1);
+    }
+
+    .idx-head h2 {
+      min-width: 0;
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+
+    .idx-code {
+      flex: 0 0 auto;
+      color: #7c8699;
+      font-family: var(--num);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    .idx-arrow {
+      margin-left: auto;
+      color: #b0b7c5;
+      font-family: var(--num);
+      font-size: 19px;
+      line-height: 1;
+      transition: color .16s ease, transform .16s ease;
+    }
+
+    .idx-card:hover .idx-arrow { color: var(--purple); transform: translateX(2px); }
+
+    .metric-list { display: grid; gap: 8px; padding-top: 13px; }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 134px minmax(66px, 1fr) 82px;
+      align-items: center;
+      gap: 10px;
+      min-height: 24px;
+    }
+
+    .metric-label {
+      color: #6e788b;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .metric-bar {
+      display: block;
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eef0f5;
+    }
+
+    .metric-bar > span {
+      display: block;
+      height: 100%;
+      min-width: 0;
+      border-radius: inherit;
+    }
+
+    .metric--score .metric-bar > span { background: linear-gradient(90deg, #7141d9 0%, #aa85ed 70%, #d9c9fb 100%); }
+    .metric--valuation .metric-bar > span { background: linear-gradient(90deg, #d54a4a 0%, #e68484 70%, #f3cfcf 100%); }
+    .metric--macro .metric-bar > span { background: linear-gradient(90deg, #25875f 0%, #80bba2 70%, #c9e4d9 100%); }
+    .metric--technical .metric-bar > span { background: linear-gradient(90deg, #c27e2d 0%, #ddb075 70%, #f2dfc5 100%); }
+    .metric--overall .metric-bar > span { background: linear-gradient(90deg, #3c5db6 0%, #849ddd 70%, #c9d5f3 100%); }
+
+    .metric-value {
+      color: #1e293b;
+      font-family: var(--num);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .metric--score .metric-value { font-size: 18px; }
+
+    .board-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 13px 3px 0;
+      color: #9199a8;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .board-foot a { color: #6f5aaf; text-decoration: none; }
+    .board-foot a:hover { text-decoration: underline; }
+
+    .merged-card {
+      margin-top: 25px;
+      padding: 22px 24px 20px;
+      border: 1px solid rgba(108, 67, 216, .16);
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(247, 244, 255, .92));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .merged-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .merged-head h2 {
+      margin: 5px 0 0;
+      font-size: clamp(19px, 2.1vw, 24px);
+      line-height: 1.3;
+      letter-spacing: -.03em;
+    }
+
+    .merged-head p {
+      max-width: 760px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .merged-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 13px;
+      border-radius: 11px;
+      color: #fff !important;
+      background: linear-gradient(135deg, #7650df, #5b36bb);
+      box-shadow: 0 7px 16px rgba(91, 54, 187, .2);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+
+    .merged-grid {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      margin-top: 17px;
+    }
+
+    .merged-kicker {
+      color: #8a94a6;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .06em;
+    }
+
+    .merged-score {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .merged-score .big {
+      color: var(--green);
+      font-family: var(--num);
+      font-size: 50px;
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .merged-score .max {
+      color: #8c95a6;
+      font-family: var(--num);
+      font-size: 15px;
+    }
+
+    .merged-meta {
+      margin-top: 5px;
+      color: #6f7a8d;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .merged-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .merged-metric {
+      padding: 10px 10px 9px;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .78);
+    }
+
+    .merged-metric span {
+      display: block;
+      margin-bottom: 4px;
+      color: #8590a2;
+      font-size: 10px;
+    }
+
+    .merged-metric b { font-family: var(--num); font-size: 18px; }
+    .merged-metric--valuation b { color: var(--red); }
+    .merged-metric--macro b { color: var(--green); }
+    .merged-metric--technical b { color: var(--amber); }
+    .merged-metric--overall b { color: var(--blue); }
+
+    .merged-anchors {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .merged-anchor {
+      padding: 10px 12px;
+      border: 1px solid rgba(108, 67, 216, .08);
+      border-radius: 12px;
+      color: #6b768a;
+      background: rgba(108, 67, 216, .045);
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .merged-anchor b { color: #4c586d; }
+
+    .merged-anchor-label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--purple-deep);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .06em;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 25px;
+    }
+
+    .note-card {
+      padding: 20px 22px;
+      border: 1px solid var(--line-soft);
+      border-radius: 19px;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .note-card h3 {
+      margin: 4px 0 8px;
+      font-size: 16px;
+      letter-spacing: -.02em;
+    }
+
+    .note-card p, .note-card li {
+      color: #6f798c;
+      font-size: 11.5px;
+      line-height: 1.78;
+    }
+
+    .note-card p { margin: 0; }
+    .note-card ul { margin: 0; padding-left: 17px; }
+    .note-card li + li { margin-top: 4px; }
+    .note-card b { color: #455064; font-weight: 650; }
+    .note-card a { color: #6c56ad; text-decoration: none; }
+    .note-card a:hover { text-decoration: underline; }
+
+    .ref-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .ref-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #58637a;
+      background: #fff;
+      font-size: 10.5px;
+      text-decoration: none;
+    }
+
+    .ref-links a:hover { border-color: rgba(108, 67, 216, .25); color: var(--purple-deep); }
+
+    .page-footer {
+      margin-top: 22px;
+      padding: 15px 2px 0;
+      border-top: 1px solid var(--line);
+      color: #8e97a8;
+      font-size: 10.5px;
+      line-height: 1.8;
+    }
+
+    .page-footer p { margin: 4px 0; }
+    .page-footer b { color: #5b6679; font-weight: 650; }
+    .page-footer a { color: #6c57aa; text-decoration: none; }
+
+    @media (min-width: 900px) {
+      .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    }
+
+    @media (max-width: 720px) {
+      .page { width: min(100% - 24px, 620px); padding-top: 15px; }
+      .topbar { flex-wrap: wrap; row-gap: 8px; padding-bottom: 17px; }
+      .brand { flex: 0 0 auto; white-space: nowrap; }
+      .topnav { flex-wrap: wrap; gap: 6px 12px; font-size: 11px; }
+      .topnav a { white-space: nowrap; }
+      .list-hero { padding-bottom: 17px; }
+      .title-bar { height: 26px; }
+      .mode-row { align-items: flex-start; flex-direction: column; gap: 9px; margin-bottom: 10px; }
+      .mode-note { max-width: none; text-align: left; }
+      .latest-callout { align-items: flex-start; flex-direction: column; gap: 6px; padding: 11px 13px; }
+      .latest-callout a { white-space: normal; }
+      .controls { align-items: flex-start; flex-direction: column; padding: 11px 12px; }
+      .sort-controls { width: 100%; justify-content: space-between; }
+      .sort-label { flex: 1 1 auto; }
+      .sort-label select { max-width: 175px; }
+      .idx-card { padding: 17px 16px 16px; border-radius: 18px; }
+      .idx-head h2 { font-size: 16px; }
+      .idx-code { font-size: 11px; }
+      .metric-row { grid-template-columns: 116px minmax(44px, 1fr) 70px; gap: 7px; }
+      .metric-label { font-size: 11px; }
+      .metric-value { font-size: 15px; }
+      .metric--score .metric-value { font-size: 16px; }
+      .merged-card { margin-top: 18px; padding: 18px 16px 16px; border-radius: 18px; }
+      .merged-head { flex-direction: column; gap: 11px; }
+      .merged-link { align-self: flex-start; }
+      .merged-grid { grid-template-columns: 1fr; gap: 12px; }
+      .merged-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .merged-anchors { grid-template-columns: 1fr; }
+      .notes { grid-template-columns: 1fr; gap: 11px; margin-top: 18px; }
+      .note-card { padding: 17px 17px 16px; border-radius: 17px; }
+    }
+
+    @media (max-width: 390px) {
+      .metric-row { grid-template-columns: 108px minmax(38px, 1fr) 64px; }
+      .metric-value { font-size: 14px; }
+      .idx-head { gap: 6px; }
+      .sort-controls { flex-wrap: wrap; }
+      .sort-dir { flex: 0 0 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .idx-card, .idx-arrow, .tab { transition: none; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .idx-card { break-inside: avoid; box-shadow: none; }
+      .controls, .topbar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="topbar" aria-label="站点导航">
+      <a class="brand" href="latest.html"><span class="brand-mark">V6</span> 红利V6 · 最新模型 <span class="replica-tag">自建模型</span></a>
+      <div class="topnav">
+        <a href="index.html">完整对照版（含作者原榜）</a>
+        <a href="#notes">口径与来源</a>
+      </div>
+    </nav>
+
+    <header class="list-hero">
+      <div class="eyebrow">DIVIDEND V6 · LATEST SELF-BUILT MODEL</div>
+      <h1><span class="title-bar" aria-hidden="true"></span>九只红利指数 · 最新模型得分</h1>
+      <div class="hero-meta">
+        <span class="pill"><b>9</b> 只正式指数</span>
+        <span>数据日期 <time id="scoreDate">2026-12-17</time></span>
+        <span class="mode-chip">自建模型 · 仅最新值</span>
+      </div>
+      <p class="hero-sub">这页只显示九只红利/红利质量/红利低波指数的最新自建模型估算，不含作者原榜。点卡片看单指数拆解；需要核对作者原值时再进完整对照版。</p>
+    </header>
+
+    <div class="latest-callout">
+      <div><b>口径：</b>931468 沿用上一版 2026-12-14 详细模型；其余 8 只是 2026-12-09 作者原榜 + 自建因子变化 × 0.5 阻尼。作者公式未公开，本页不是作者原值。</div>
+      <a href="index.html">看作者原榜与完整对照 →</a>
+    </div>
+
+    <section class="controls" aria-label="筛选与排序">
+      <div class="family-filters" role="group" aria-label="指数类别筛选">
+        <span class="control-label">类别</span>
+        <button type="button" class="chip is-active" data-family="all">全部 <small>9</small></button><button type="button" class="chip" data-family="quality">红利质量 <small>2</small></button><button type="button" class="chip" data-family="dividend">红利 <small>2</small></button><button type="button" class="chip" data-family="lowvol">红利低波 <small>5</small></button>
+      </div>
+      <div class="sort-controls">
+        <label class="sort-label">排序指标
+          <select id="sortMetric" aria-label="排序指标">
+            <option value="overall">综合评分历史百分位</option>
+            <option value="valuation">估值面历史百分位</option>
+            <option value="macro">宏观面历史百分位</option>
+            <option value="technical">技术面历史百分位</option>
+            <option value="score">综合评分</option>
+          </select>
+        </label>
+        <button type="button" class="sort-dir" id="sortDir" aria-label="切换排序方向">↓ 降序 · 由高到低</button>
+      </div>
+    </section>
+
+    <section class="board" data-board="latest" aria-label="最新模型">
+      <a class="idx-card" href="detail-932315.html" data-code="932315" data-family="quality" data-score="73.9775" data-valuation="1.000000" data-macro="0.866523" data-technical="0.535422" data-overall="0.989861"><div class="idx-head"><h2>中证全指红利质量指数</h2><span class="idx-code">932315.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:73.98%"></span></span><span class="metric-value">73.98</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:100.00%"></span></span><span class="metric-value">100.00%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:86.65%"></span></span><span class="metric-value">86.65%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:53.54%"></span></span><span class="metric-value">53.54%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:98.99%"></span></span><span class="metric-value">98.99%</span></div></div></a>
+<a class="idx-card" href="detail-931468.html" data-code="931468" data-family="quality" data-score="80.9430" data-valuation="0.569700" data-macro="0.761964" data-technical="0.703307" data-overall="0.744441"><div class="idx-head"><h2>中证红利质量指数</h2><span class="idx-code">931468.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:80.94%"></span></span><span class="metric-value">80.94</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:56.97%"></span></span><span class="metric-value">56.97%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:76.20%"></span></span><span class="metric-value">76.20%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:70.33%"></span></span><span class="metric-value">70.33%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:74.44%"></span></span><span class="metric-value">74.44%</span></div></div></a>
+<a class="idx-card" href="detail-932422.html" data-code="932422" data-family="lowvol" data-score="31.4292" data-valuation="0.448504" data-macro="0.570310" data-technical="0.316388" data-overall="0.465006"><div class="idx-head"><h2>中证A500红利低波动指数</h2><span class="idx-code">932422.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:31.43%"></span></span><span class="metric-value">31.43</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:44.85%"></span></span><span class="metric-value">44.85%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:57.03%"></span></span><span class="metric-value">57.03%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:31.64%"></span></span><span class="metric-value">31.64%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:46.50%"></span></span><span class="metric-value">46.50%</span></div></div></a>
+<a class="idx-card" href="detail-000922.html" data-code="000922" data-family="dividend" data-score="52.8236" data-valuation="0.080155" data-macro="0.309884" data-technical="0.680107" data-overall="0.316385"><div class="idx-head"><h2>中证红利指数</h2><span class="idx-code">000922.SH</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:52.82%"></span></span><span class="metric-value">52.82</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:8.02%"></span></span><span class="metric-value">8.02%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:30.99%"></span></span><span class="metric-value">30.99%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:68.01%"></span></span><span class="metric-value">68.01%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:31.64%"></span></span><span class="metric-value">31.64%</span></div></div></a>
+<a class="idx-card" href="detail-H30269.html" data-code="H30269" data-family="lowvol" data-score="41.2188" data-valuation="0.203891" data-macro="0.316084" data-technical="0.379354" data-overall="0.227652"><div class="idx-head"><h2>中证红利低波动指数</h2><span class="idx-code">H30269.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:41.22%"></span></span><span class="metric-value">41.22</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:20.39%"></span></span><span class="metric-value">20.39%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:31.61%"></span></span><span class="metric-value">31.61%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:37.94%"></span></span><span class="metric-value">37.94%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:22.77%"></span></span><span class="metric-value">22.77%</span></div></div></a>
+<a class="idx-card" href="detail-H50040.html" data-code="H50040" data-family="lowvol" data-score="42.9975" data-valuation="0.138491" data-macro="0.375584" data-technical="0.423179" data-overall="0.192962"><div class="idx-head"><h2>上证红利低波动指数</h2><span class="idx-code">H50040.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:43.00%"></span></span><span class="metric-value">43.00</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:13.85%"></span></span><span class="metric-value">13.85%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:37.56%"></span></span><span class="metric-value">37.56%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:42.32%"></span></span><span class="metric-value">42.32%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:19.30%"></span></span><span class="metric-value">19.30%</span></div></div></a>
+<a class="idx-card" href="detail-000015.html" data-code="000015" data-family="dividend" data-score="38.9760" data-valuation="0.130649" data-macro="0.298884" data-technical="0.277596" data-overall="0.168958"><div class="idx-head"><h2>上证红利指数</h2><span class="idx-code">000015.SH</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:38.98%"></span></span><span class="metric-value">38.98</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:13.06%"></span></span><span class="metric-value">13.06%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:29.89%"></span></span><span class="metric-value">29.89%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:27.76%"></span></span><span class="metric-value">27.76%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:16.90%"></span></span><span class="metric-value">16.90%</span></div></div></a>
+<a class="idx-card" href="detail-930955.html" data-code="930955" data-family="lowvol" data-score="39.9248" data-valuation="0.066180" data-macro="0.110884" data-technical="0.359952" data-overall="0.101962"><div class="idx-head"><h2>中证红利低波动100指数</h2><span class="idx-code">930955.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:39.92%"></span></span><span class="metric-value">39.92</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:6.62%"></span></span><span class="metric-value">6.62%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:11.09%"></span></span><span class="metric-value">11.09%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:36.00%"></span></span><span class="metric-value">36.00%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:10.20%"></span></span><span class="metric-value">10.20%</span></div></div></a>
+<a class="idx-card" href="detail-931446.html" data-code="931446" data-family="lowvol" data-score="32.5226" data-valuation="0.021492" data-macro="0.135984" data-technical="0.326575" data-overall="0.074730"><div class="idx-head"><h2>中证东方红红利低波动指数</h2><span class="idx-code">931446.CSI</span><span class="idx-arrow" aria-hidden="true">›</span></div><div class="metric-list"><div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:32.52%"></span></span><span class="metric-value">32.52</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:2.15%"></span></span><span class="metric-value">2.15%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:13.60%"></span></span><span class="metric-value">13.60%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:32.66%"></span></span><span class="metric-value">32.66%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:7.47%"></span></span><span class="metric-value">7.47%</span></div></div></a>
+    </section>
+
+    <div class="board-foot">
+      <span>仅显示最新模型估算 · 点任意卡片查看该指数的单指数详情与因子拆解。默认按「综合评分历史百分位」从高到低。</span>
+      <span>模型日期：<b>2026-12-17</b></span>
+    </div>
+
+    <section class="notes" id="notes" aria-label="口径与来源">
+      <article class="note-card">
+        <div class="eyebrow">HOW TO READ</div>
+        <h3>这页怎么读</h3>
+        <ul>
+          <li><b>9 只正式指数：</b>2 只红利质量、2 只红利、5 只红利低波；本页只保留自建模型的最新估算值，不再混合作者原榜。</li>
+          <li><b>综合评分</b>是模型给出的 0–100 分值；<b>四个历史百分位</b>分别对应估值面、宏观面、技术面与综合评分的自身历史位置。</li>
+          <li>默认按「综合评分历史百分位」降序排列；上面可以改按估值面、宏观面、技术面或综合评分排序，也可以按类别筛选。</li>
+          <li>这些数字来自公开数据代理因子，不是作者原程序输出；作者原榜、两张截图对照和上一版 931468 看板都保留在 <a href="index.html">完整对照版</a>。</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <div class="eyebrow">MODEL &amp; LIMITS</div>
+        <h3>模型口径与已知限制</h3>
+        <ul>
+          <li>作者未公开 V6 的子因子、权重和阈值。本程序用 11 个公开代理因子重建，最新日期为 <b>2026-12-17</b>。</li>
+          <li><b>931468：</b>直接沿用上一版 2026-12-14 带原始维度分的详细校准模型。</li>
+          <li><b>其余 8 只：</b>以 2026-12-09 作者原榜为锚 + 自建因子变化 × 0.5，不能保证复现作者后续原值。</li>
+          <li>932315、932422 的 PE 历史较短，回溯窗口只覆盖可用交易日；它们的历史分位参考性弱于长历史指数。</li>
+          <li>本页是个人研究复刻，与作者、公众号及中证指数有限公司无关联，不构成投资建议。</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <p>数据：<a href="https://www.csindex.com.cn/" target="_blank" rel="noreferrer">中证指数有限公司</a>（指数与 PE 历史）· <a href="https://quote.eastmoney.com/" target="_blank" rel="noreferrer">东方财富</a>（十年国债 ETF、USD/CNH）· 原始榜单：<a href="https://mp.weixin.qq.com/s/hTcA9uOl4vRoxjOmssNBTw" target="_blank" rel="noreferrer">公众号「纳指红利养老之路」《红利指数策略评分-20261209》</a>。</p>
+      <p>生成于 2026-12-17 19:41（Asia/Shanghai） · 数据源：22/22 实时读取 · <a href="#notes">口径与限制</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var board = document.querySelector('.board[data-board="latest"]');
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+      var select = document.getElementById('sortMetric');
+      var dirButton = document.getElementById('sortDir');
+      if (!board) return;
+      var state = {
+        metric: 'overall',
+        dir: 'desc',
+        family: 'all'
+      };
+
+      function applyFamily() {
+        board.querySelectorAll('.idx-card').forEach(function (card) {
+          card.hidden = state.family !== 'all' && card.getAttribute('data-family') !== state.family;
+        });
+        chips.forEach(function (chip) {
+          chip.classList.toggle('is-active', chip.getAttribute('data-family') === state.family);
+        });
+      }
+
+      function sortBoard() {
+        var cards = Array.prototype.slice.call(board.querySelectorAll('.idx-card'));
+        cards.sort(function (a, b) {
+          var av = parseFloat(a.getAttribute('data-' + state.metric));
+          var bv = parseFloat(b.getAttribute('data-' + state.metric));
+          if (av === bv) {
+            av = parseFloat(a.getAttribute('data-overall'));
+            bv = parseFloat(b.getAttribute('data-overall'));
+          }
+          return state.dir === 'desc' ? bv - av : av - bv;
+        });
+        cards.forEach(function (card) { board.appendChild(card); });
+      }
+
+      function apply() {
+        applyFamily();
+        sortBoard();
+        dirButton.textContent = state.dir === 'desc' ? '↓ 降序 · 由高到低' : '↑ 升序 · 由低到高';
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.family = chip.getAttribute('data-family');
+          apply();
+        });
+      });
+
+      select.addEventListener('change', function () {
+        state.metric = select.value;
+        apply();
+      });
+
+      dirButton.addEventListener('click', function () {
+        state.dir = state.dir === 'desc' ? 'asc' : 'desc';
+        apply();
+      });
+
+      apply();
+    })();
+  </script>
+</body>
+</html>
