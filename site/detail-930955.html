@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="中证红利低波动100指数（930955.CSI）的红利V6策略复刻单指数拆解。">
+  <meta name="theme-color" content="#f3f5fa">
+  <title>中证红利低波动100指数 930955.CSI · 单指数拆解 · 红利V6复刻</title>
+  <style>
+    :root {
+      --page: #f3f5fa;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #6e788c;
+      --faint: #98a1b2;
+      --line: rgba(28, 42, 72, .10);
+      --line-soft: rgba(28, 42, 72, .06);
+      --purple: #6c43d8;
+      --purple-deep: #5630b3;
+      --red: #cf4d47;
+      --green: #248765;
+      --amber: #c4822b;
+      --blue: #3e60b8;
+      --shadow-soft: 0 7px 20px rgba(35, 47, 77, .05);
+      --num: "DIN Alternate", "Bahnschrift", "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 400px at 87% -10%, rgba(108, 67, 216, .085), transparent 62%),
+        radial-gradient(720px 380px at 4% 0%, rgba(53, 147, 116, .07), transparent 64%),
+        var(--page);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 22px 0 38px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 2px 2px 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #3c4659;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(145deg, #7a55e6, #5433b7);
+      font-family: var(--num);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .back-link { color: #5d4b99; font-weight: 650; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .hero { padding: 3px 2px 22px; }
+    .eyebrow {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .17em;
+    }
+    .hero h1 {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 9px 0 8px;
+      font-size: clamp(25px, 3.1vw, 35px);
+      line-height: 1.22;
+      letter-spacing: -.035em;
+    }
+    .hero-code {
+      color: #7a8497;
+      font-family: var(--num);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .hero-sub { margin: 0; color: var(--muted); font-size: 13px; }
+    .family-chip {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .085);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .card {
+      border: 1px solid var(--line-soft);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      align-items: start;
+      gap: 16px;
+    }
+
+    .latest-card { padding: 21px 22px 20px; }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(28, 42, 72, .1);
+    }
+    .panel-head h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .panel-head span { color: #8f98a9; font-family: var(--num); font-size: 11px; }
+
+    .metric-list { display: grid; gap: 10px; padding-top: 15px; }
+    .metric-row {
+      display: grid;
+      grid-template-columns: 134px minmax(60px, 1fr) 84px;
+      align-items: center;
+      gap: 10px;
+      min-height: 25px;
+    }
+    .metric-label { color: #6e788b; font-size: 12px; white-space: nowrap; }
+    .metric-bar { display: block; height: 9px; overflow: hidden; border-radius: 999px; background: #eef0f5; }
+    .metric-bar > span { display: block; height: 100%; border-radius: inherit; }
+    .metric--score .metric-bar > span { background: linear-gradient(90deg, #7141d9 0%, #aa85ed 70%, #d9c9fb 100%); }
+    .metric--valuation .metric-bar > span { background: linear-gradient(90deg, #d54a4a 0%, #e68484 70%, #f3cfcf 100%); }
+    .metric--macro .metric-bar > span { background: linear-gradient(90deg, #25875f 0%, #80bba2 70%, #c9e4d9 100%); }
+    .metric--technical .metric-bar > span { background: linear-gradient(90deg, #c27e2d 0%, #ddb075 70%, #f2dfc5 100%); }
+    .metric--overall .metric-bar > span { background: linear-gradient(90deg, #3c5db6 0%, #849ddd 70%, #c9d5f3 100%); }
+    .metric-value {
+      color: #1e293b;
+      font-family: var(--num);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .metric--score .metric-value { font-size: 19px; }
+    .metric-note { margin: 13px 0 0; color: #9099a9; font-size: 10.5px; line-height: 1.7; }
+
+    .compare-card { padding: 21px 22px 18px; }
+    .compare-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 11.5px; }
+    .compare-table th {
+      padding: 7px 5px;
+      border-bottom: 1px solid var(--line);
+      color: #8b95a6;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .compare-table th:first-child { text-align: left; }
+    .compare-table td {
+      padding: 9px 5px;
+      border-bottom: 1px solid var(--line-soft);
+      color: #586376;
+      text-align: right;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .compare-table tr:last-child td { border-bottom: 0; }
+    .compare-table td:first-child { color: #354055; text-align: left; font-weight: 600; white-space: normal; }
+    .compare-table .num { color: #2a364c; font-family: var(--num); font-size: 12.5px; font-weight: 650; }
+    .compare-table .author-value { color: #7d879a; font-family: var(--num); font-weight: 600; }
+    .delta { font-family: var(--num); font-size: 11px; font-weight: 650; }
+    .delta-up { color: #1d805f; }
+    .delta-down { color: #b65048; }
+    .delta-flat { color: #98a1b2; }
+    .compare-note { margin: 12px 0 0; color: #9099a9; font-size: 10.5px; line-height: 1.7; }
+    .anchor-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #1c7c5e;
+      background: #eaf6f0;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .section-head { margin: 27px 2px 11px; }
+    .section-head h2 { margin: 5px 0 0; font-size: 22px; letter-spacing: -.03em; }
+    .section-head p { margin: 5px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+
+    .factor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 15px; }
+    .factor-card { --factor: var(--purple); padding: 19px 19px 17px; }
+    .factor-card--valuation { --factor: var(--red); }
+    .factor-card--macro { --factor: var(--green); }
+    .factor-card--technical { --factor: var(--amber); }
+    .factor-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .factor-card-head h3 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+    .factor-card-head span { color: #8e97a8; font-size: 10px; white-space: nowrap; }
+    .factor-list { display: grid; gap: 12px; margin-top: 14px; }
+    .factor-row { display: grid; grid-template-columns: minmax(84px, 1fr) minmax(42px, 68px) 41px; align-items: center; gap: 8px; }
+    .factor-name { color: #3d485c; font-size: 11.5px; line-height: 1.35; }
+    .factor-name small { display: block; margin-top: 2px; color: #9aa2b2; font-size: 9.5px; line-height: 1.35; }
+    .factor-bar { height: 6px; overflow: hidden; border-radius: 999px; background: #eef0f5; }
+    .factor-bar span { display: block; height: 100%; border-radius: inherit; background: var(--factor); opacity: .86; }
+    .factor-pct { color: #515d71; font-family: var(--num); font-size: 11.5px; font-weight: 650; text-align: right; white-space: nowrap; }
+
+    .method {
+      margin-top: 17px;
+      padding: 20px 22px 18px;
+    }
+    .method h2 { margin: 4px 0 9px; font-size: 19px; letter-spacing: -.02em; }
+    .method ul { margin: 0; padding-left: 18px; color: #6f798c; font-size: 11.5px; line-height: 1.8; }
+    .method li + li { margin-top: 4px; }
+    .method b { color: #455064; }
+    .method a { color: #6c56ad; text-decoration: none; }
+    .method a:hover { text-decoration: underline; }
+    .sample-line { margin: 11px 0 0; color: #929bab; font-size: 10.5px; line-height: 1.7; }
+
+    .footer {
+      margin-top: 20px;
+      padding: 15px 2px 0;
+      border-top: 1px solid var(--line);
+      color: #8e97a8;
+      font-size: 10.5px;
+      line-height: 1.8;
+    }
+    .footer p { margin: 4px 0; }
+    .footer b { color: #5b6679; }
+    .footer a { color: #6c57aa; text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .factor-grid { grid-template-columns: 1fr; }
+      .factor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+    }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 24px, 600px); padding-top: 15px; }
+      .topbar { padding-bottom: 17px; font-size: 11px; }
+      .hero { padding-bottom: 17px; }
+      .latest-card, .compare-card { padding: 17px 15px 16px; border-radius: 18px; }
+      .metric-row { grid-template-columns: 116px minmax(44px, 1fr) 70px; gap: 7px; }
+      .metric-label { font-size: 11px; }
+      .metric-value { font-size: 15px; }
+      .metric--score .metric-value { font-size: 16px; }
+      .compare-card { overflow-x: auto; }
+      .compare-table { min-width: 420px; }
+      .factor-list { grid-template-columns: 1fr; }
+      .method { padding: 17px 16px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+  
+<style>
+    .rating-legend {
+      margin: 0 0 16px;
+      padding: 15px 17px 13px;
+      border: 1px solid var(--line, rgba(28, 42, 72, .1));
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: var(--shadow-soft, none);
+    }
+    .rating-legend-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+    .rating-kicker {
+      color: var(--purple, #6c43d8);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .14em;
+    }
+    .rating-legend-head h2 {
+      margin: 4px 0 0;
+      color: var(--ink, #172033);
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+    .rating-legend-head p {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted, #6e788c);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: right;
+    }
+    .rating-bands {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rating-band {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-soft, rgba(28, 42, 72, .06));
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .66);
+    }
+    .rating-range {
+      color: #526075;
+      font-family: var(--num, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .rating-band b { font-size: 12px; }
+    .rating-action { color: #6a768a; font-size: 11px; }
+    .rating-band--strong,
+    .rating-band--watch-strong {
+      border-color: rgba(36, 135, 101, .18);
+      background: rgba(36, 135, 101, .055);
+    }
+    .rating-band--strong b,
+    .rating-band--watch-strong b { color: var(--green, #248765); }
+    .rating-band--watch { border-color: rgba(62, 96, 184, .16); background: rgba(62, 96, 184, .055); }
+    .rating-band--watch b { color: var(--blue, #3e60b8); }
+    .rating-band--neutral b { color: #5c697e; }
+    .rating-band--weak { border-color: rgba(196, 130, 43, .2); background: rgba(196, 130, 43, .06); }
+    .rating-band--weak b { color: var(--amber, #c4822b); }
+    .rating-band--avoid { border-color: rgba(207, 77, 71, .18); background: rgba(207, 77, 71, .055); }
+    .rating-band--avoid b { color: var(--red, #cf4d47); }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #5d697d;
+      background: rgba(110, 120, 140, .1);
+      font-size: 10px;
+      font-weight: 750;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .rating-badge--strong,
+    .rating-badge--watch-strong {
+      color: var(--green, #248765);
+      background: rgba(36, 135, 101, .1);
+    }
+    .rating-badge--watch { color: var(--blue, #3e60b8); background: rgba(62, 96, 184, .1); }
+    .rating-badge--neutral { color: #5d697d; background: rgba(110, 120, 140, .11); }
+    .rating-badge--weak { color: #98641f; background: rgba(196, 130, 43, .13); }
+    .rating-badge--avoid { color: var(--red, #cf4d47); background: rgba(207, 77, 71, .11); }
+    .idx-rating { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; }
+    .rating-action-inline { margin-left: 6px; font-size: 10px; font-weight: 650; opacity: .85; }
+    .rating-text--strong,
+    .rating-text--watch-strong { color: var(--green, #248765); }
+    .rating-text--watch { color: var(--blue, #3e60b8); }
+    .rating-text--neutral { color: #5d697d; }
+    .rating-text--weak { color: #98641f; }
+    .rating-text--avoid { color: var(--red, #cf4d47); }
+    .rating-cell-action,
+    .m-score-action {
+      display: block;
+      margin-top: 1px;
+      font-family: var(--sans, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 9px;
+      font-weight: 750;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    @media (max-width: 980px) {
+      .rating-bands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .rating-legend { padding: 13px 13px 11px; }
+      .rating-legend-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .rating-legend-head p { max-width: none; text-align: left; }
+      .rating-bands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    }
+</style>
+
+</head>
+<body>
+  <div class="page">
+    <nav class="topbar" aria-label="站点导航">
+      <a class="brand" href="index.html"><span class="brand-mark">V6</span> 红利V6策略 · 复刻</a>
+      <a class="back-link" href="index.html#notes">← 返回九只指数总榜</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">DIVIDEND V6 · INDEX DETAIL</div>
+      <h1>中证红利低波动100指数 <span class="hero-code">930955.CSI</span><span class="family-chip">红利低波</span></h1>
+      <p class="hero-sub">单指数模型拆解 · 作者榜单 2026-12-09 → 自建模型 2026-12-18</p>
+    </header>
+
+    <main>
+      <div class="top-grid">
+        <section class="card latest-card" aria-labelledby="latest-title">
+          <div class="panel-head">
+            <h2 id="latest-title">最新模型</h2>
+            <span>2026-12-18</span>
+          </div>
+          <div class="metric-list">
+            <div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:39.96%"></span></span><span class="metric-value">39.96</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:6.49%"></span></span><span class="metric-value">6.49%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:9.89%"></span></span><span class="metric-value">9.89%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:36.44%"></span></span><span class="metric-value">36.44%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:10.46%"></span></span><span class="metric-value">10.46%</span></div>
+          </div>
+          <p class="metric-note">当前值为自建代理模型输出，用于观察方向，不是作者原模型在同一日期的真实结果。</p>
+          <div class="idx-rating"><span class="rating-badge rating-badge--avoid">回避 · 不参与</span></div>
+        </section>
+
+        <section class="card compare-card" aria-labelledby="compare-title">
+          <div class="panel-head">
+            <h2 id="compare-title">与作者原榜对照</h2>
+            <span>2026-12-09 → 2026-12-18</span>
+          </div>
+          <table class="compare-table">
+            <thead>
+              <tr><th>指标</th><th>作者原榜</th><th>最新模型</th><th>变化</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>综合评分</td><td class="author-value">39.15</td><td class="num">39.96</td><td class="num delta-up">+0.81</td></tr><tr><td>估值面历史百分位</td><td class="author-value">2.54%</td><td class="num">6.49%</td><td class="num delta-up">+3.95pp</td></tr><tr><td>宏观面历史百分位</td><td class="author-value">9.67%</td><td class="num">9.89%</td><td class="num delta-up">+0.22pp</td></tr><tr><td>技术面历史百分位</td><td class="author-value">33.38%</td><td class="num">36.44%</td><td class="num delta-up">+3.06pp</td></tr><tr><td>综合评分历史百分位</td><td class="author-value">5.01%</td><td class="num">10.46%</td><td class="num delta-up">+5.45pp</td></tr>
+            </tbody>
+          </table>
+          <span class="anchor-badge">✓ 2026-12-09 锚点与作者截图一致</span>
+          <p class="compare-note">本指数没有单独公开的单指数原图；以 2026-12-09 九指数截图里的这一行作为锚点。</p>
+        </section>
+      </div>
+
+      
+    <section class="rating-legend" aria-label="分数对应的操作策略">
+      <div class="rating-legend-head">
+        <div>
+          <div class="rating-kicker">SCORE → ACTION</div>
+          <h2>分数对应的操作策略（复刻分档）</h2>
+        </div>
+        <p>按综合评分 0–100 分分档；分档与操作提示是复刻设定，作者未公开原始规则。仅作研究提示，不构成投资建议。</p>
+      </div>
+      <div class="rating-bands">
+        <div class="rating-band rating-band--strong"><span class="rating-range">≥ 90</span><b>强势信号</b><span class="rating-action">积极跟踪</span></div><div class="rating-band rating-band--watch-strong"><span class="rating-range">80–89.99</span><b>偏强观察</b><span class="rating-action">重点跟踪</span></div><div class="rating-band rating-band--watch"><span class="rating-range">70–79.99</span><b>观察</b><span class="rating-action">等待确认</span></div><div class="rating-band rating-band--neutral"><span class="rating-range">55–69.99</span><b>中性</b><span class="rating-action">暂不主动</span></div><div class="rating-band rating-band--weak"><span class="rating-range">40–54.99</span><b>偏弱观察</b><span class="rating-action">谨慎对待</span></div><div class="rating-band rating-band--avoid"><span class="rating-range">0–39.99</span><b>回避</b><span class="rating-action">不参与</span></div>
+      </div>
+    </section>
+    
+
+      <div class="section-head">
+        <div class="eyebrow">SELF-BUILT FACTOR BREAKDOWN</div>
+        <h2>子因子拆解</h2>
+        <p>分位越高表示该子因子对值博率越有利；权重是程序设定，作者原权重未公开。</p>
+      </div>
+      <section class="factor-grid" aria-label="子因子拆解">
+        
+        <article class="factor-card factor-card--valuation">
+          <header class="factor-card-head">
+            <h3>估值面</h3>
+            <span>合计 34 分</span>
+          </header>
+          <div class="factor-list">
+            
+                <div class="factor-row">
+                  <div class="factor-name">PE 分位<small>低=便宜 · 权重 20</small></div>
+                  <div class="factor-bar"><span style="width:14.45%"></span></div>
+                  <div class="factor-pct">14.5%</div>
+                </div>
+                
+                <div class="factor-row">
+                  <div class="factor-name">PE 一年变化<small>下行=便宜 · 权重 14</small></div>
+                  <div class="factor-bar"><span style="width:87.68%"></span></div>
+                  <div class="factor-pct">87.7%</div>
+                </div>
+                
+          </div>
+        </article>
+            
+
+        <article class="factor-card factor-card--macro">
+          <header class="factor-card-head">
+            <h3>宏观面</h3>
+            <span>合计 26 分</span>
+          </header>
+          <div class="factor-list">
+            
+                <div class="factor-row">
+                  <div class="factor-name">沪深300 PE<small>低=环境偏宽 · 权重 10</small></div>
+                  <div class="factor-bar"><span style="width:29.34%"></span></div>
+                  <div class="factor-pct">29.3%</div>
+                </div>
+                
+                <div class="factor-row">
+                  <div class="factor-name">十年国债 ETF 动量<small>价格涨=利率降 · 权重 9</small></div>
+                  <div class="factor-bar"><span style="width:74.56%"></span></div>
+                  <div class="factor-pct">74.6%</div>
+                </div>
+                
+                <div class="factor-row">
+                  <div class="factor-name">USD/CNH 60日<small>人民币偏强 · 权重 7</small></div>
+                  <div class="factor-bar"><span style="width:43.17%"></span></div>
+                  <div class="factor-pct">43.2%</div>
+                </div>
+                
+          </div>
+        </article>
+            
+
+        <article class="factor-card factor-card--technical">
+          <header class="factor-card-head">
+            <h3>技术面</h3>
+            <span>合计 40 分</span>
+          </header>
+          <div class="factor-list">
+            
+                <div class="factor-row">
+                  <div class="factor-name">相对200日均线<small>站上=趋势强 · 权重 8</small></div>
+                  <div class="factor-bar"><span style="width:63.56%"></span></div>
+                  <div class="factor-pct">63.6%</div>
+                </div>
+                
+                <div class="factor-row">
+                  <div class="factor-name">50/200日均线<small>多头=趋势强 · 权重 6</small></div>
+                  <div class="factor-bar"><span style="width:47.96%"></span></div>
+                  <div class="factor-pct">48.0%</div>
+                </div>
+                
+                <div class="factor-row">
+                  <div class="factor-name">60日动量<small>涨得稳=强 · 权重 8</small></div>
+                  <div class="factor-bar"><span style="width:87.68%"></span></div>
+                  <div class="factor-pct">87.7%</div>
+                </div>
+                
+                <div class="factor-row">
+                  <div class="factor-name">20日动量<small>短期趋势 · 权重 4</small></div>
+                  <div class="factor-bar"><span style="width:55.05%"></span></div>
+                  <div class="factor-pct">55.1%</div>
+                </div>
+                
+                <div class="factor-row">
+                  <div class="factor-name">相对沪深300 60日<small>跑赢=强 · 权重 8</small></div>
+                  <div class="factor-bar"><span style="width:98.67%"></span></div>
+                  <div class="factor-pct">98.7%</div>
+                </div>
+                
+                <div class="factor-row">
+                  <div class="factor-name">RSI14 低位<small>越低=越超卖 · 权重 6</small></div>
+                  <div class="factor-bar"><span style="width:35.02%"></span></div>
+                  <div class="factor-pct">35.0%</div>
+                </div>
+                
+          </div>
+        </article>
+            
+      </section>
+
+      <section class="card method">
+        <div class="eyebrow">METHOD</div>
+        <h2>这页怎么算</h2>
+        <ul>
+          <li>9 只指数共用同一套 11 个子因子：估值（PE、PE 一年变化）、宏观（沪深300 PE、十年国债 ETF 动量、USD/CNH）、技术（趋势、动量、相对沪深300强弱、RSI）。</li>
+          <li>作者原榜只有综合评分和四个历史百分位，没有公布各维度原始分与权重，因此除了 931468 以外的 8 只无法反推出作者原公式；这里是在 2026-12-09 锚点上的自建更新。</li>
+          <li>最新值 = 作者锚点值 + 0.5 ×（自建因子变化）。阻尼是为了避免把短历史指数的小样本波动放大。</li>
+          <li>数据来源：中证指数有限公司（指数行情与 PE 历史）、东方财富（十年国债 ETF、USD/CNH）。</li>
+        </ul>
+        <p class="sample-line">样本窗口：2022-04-27 → 2026-12-18 · 1128 条完整观测 · 生成于 2026-12-18 22:22（Asia/Shanghai） · 数据源：22/22 实时读取</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><b>个人研究复刻，不构成投资建议。</b>与作者、公众号「纳指红利养老之路」及中证指数有限公司无关联。</p>
+      <p>作者原榜来源：<a href="https://mp.weixin.qq.com/s/hTcA9uOl4vRoxjOmssNBTw" target="_blank" rel="noreferrer">《红利指数策略评分-20261209》</a> · <a href="index.html">返回九只指数总榜</a></p>
+    </footer>
+  </div>
+</body>
+</html>

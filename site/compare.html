@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="红利V6自建模型：九只红利指数 14:30 盘中估算与 17:00 官方收盘数据对比。">
+  <meta name="theme-color" content="#f3f5fa">
+  <title>14:30 盘中 / 17:00 收盘对比 · 红利V6九指数最新模型</title>
+  <style>
+    :root {
+      --page: #f3f5fa;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #6e788c;
+      --faint: #98a1b2;
+      --line: rgba(28, 42, 72, .10);
+      --line-soft: rgba(28, 42, 72, .06);
+      --purple: #6c43d8;
+      --purple-deep: #5630b3;
+      --red: #cf4d47;
+      --green: #248765;
+      --amber: #c4822b;
+      --blue: #3e60b8;
+      --shadow: 0 16px 45px rgba(35, 47, 77, .07);
+      --shadow-soft: 0 7px 20px rgba(35, 47, 77, .05);
+      --num: "DIN Alternate", "Bahnschrift", "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(920px 420px at 86% -12%, rgba(108, 67, 216, .085), transparent 62%),
+        radial-gradient(720px 380px at 6% 1%, rgba(53, 147, 116, .075), transparent 64%),
+        var(--page);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: inherit; }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #3c4659;
+      font-weight: 750;
+      letter-spacing: .02em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(145deg, #7d58e5, #5a35bd);
+      font-family: var(--num);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      box-shadow: 0 4px 11px rgba(91, 54, 187, .22);
+    }
+
+    .replica-tag {
+      padding: 2px 7px;
+      border: 1px solid rgba(86, 48, 179, .14);
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .06);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      color: #727d90;
+      font-size: 12px;
+    }
+
+    .topnav a {
+      color: #727d90;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .topnav a:hover { color: var(--purple-deep); }
+
+    .compare-hero {
+      padding: 4px 2px 20px;
+    }
+
+    .eyebrow {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .17em;
+    }
+
+    .compare-hero h1 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin: 9px 0 12px;
+      font-size: clamp(25px, 3.35vw, 38px);
+      line-height: 1.22;
+      letter-spacing: -.035em;
+    }
+
+    .title-bar {
+      flex: 0 0 auto;
+      width: 5px;
+      height: 30px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #7750e2, #5734b7);
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      color: #717b90;
+      font-size: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      color: #5e687c;
+      font-weight: 600;
+    }
+
+    .mode-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .09);
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      max-width: 780px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .notice {
+      margin: 0 0 12px;
+      padding: 11px 14px;
+      border: 1px solid rgba(108, 67, 216, .17);
+      border-radius: 14px;
+      color: #657186;
+      background: rgba(255, 255, 255, .68);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .notice strong { color: var(--purple-deep); }
+    .notice--warn {
+      border-color: rgba(196, 130, 43, .22);
+      background: rgba(255, 250, 240, .78);
+    }
+    .notice--warn strong { color: #9a621f; }
+
+    .slot-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 18px;
+    }
+
+    .slot-card {
+      padding: 15px 18px 14px;
+      border: 1px solid var(--line);
+      border-top: 3px solid rgba(108, 67, 216, .55);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .slot-card--1700 { border-top-color: rgba(36, 135, 101, .7); }
+    .slot-card.is-pending { border-top-color: rgba(142, 151, 168, .45); }
+    .slot-card.is-empty { border-top-color: rgba(142, 151, 168, .3); }
+
+    .slot-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slot-time {
+      font-family: var(--num);
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .slot-card--1700 .slot-time { color: var(--green); }
+    .slot-card--1430 .slot-time { color: var(--purple-deep); }
+    .slot-card.is-pending .slot-time { color: #8b95a8; }
+
+    .slot-status {
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--green);
+      background: rgba(36, 135, 101, .09);
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .slot-card--1430.is-ready .slot-status {
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .09);
+    }
+
+    .slot-card.is-pending .slot-status,
+    .slot-card.is-empty .slot-status {
+      color: #7f8a9d;
+      background: rgba(142, 151, 168, .11);
+    }
+
+    .slot-card-meta {
+      margin-top: 10px;
+      color: #6e798d;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .slot-card-meta b { color: #3f4b62; }
+
+    .slot-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      color: #8a94a6;
+      font-size: 11px;
+    }
+
+    .init-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #925f1d;
+      background: rgba(196, 130, 43, .12);
+      font-weight: 700;
+    }
+
+    .slot-kind-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .10);
+      font-weight: 700;
+    }
+    .slot-kind-tag--intraday {
+      color: #925f1d;
+      background: rgba(196, 130, 43, .12);
+    }
+    .slot-kind-tag--close {
+      color: var(--green);
+      background: rgba(36, 135, 101, .10);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 23px 2px 11px;
+    }
+
+    .section-head h2 {
+      margin: 4px 0 0;
+      font-size: clamp(22px, 2.4vw, 28px);
+      letter-spacing: -.03em;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: #8690a2;
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    .kicker {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .16em;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: var(--shadow-soft);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .compare-table thead th {
+      color: #687489;
+      background: #f7f8fc;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .compare-table thead tr:first-child th {
+      padding-top: 12px;
+      padding-bottom: 6px;
+      border-bottom: 0;
+    }
+
+    .compare-table thead tr:nth-child(2) th {
+      padding-top: 3px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table .col-index,
+    .compare-table .index-cell {
+      width: 218px;
+      padding-left: 16px;
+      text-align: left;
+    }
+
+    .compare-table .slot-head {
+      padding-right: 14px;
+      padding-left: 14px;
+      border-left: 1px solid var(--line-soft);
+      text-align: center;
+    }
+
+    .compare-table .slot-head--1430 { color: var(--purple-deep); }
+    .compare-table .slot-head--1700 { color: var(--green); }
+
+    .compare-table .slot-head span {
+      display: block;
+      margin-top: 2px;
+      color: #8b95a6;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .compare-table .delta-head {
+      padding-right: 14px;
+      padding-left: 14px;
+      border-left: 1px solid var(--line-soft);
+      text-align: center;
+    }
+
+    .compare-table .delta-head span {
+      display: block;
+      margin-top: 2px;
+      color: #8b95a6;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .compare-table tbody tr:nth-child(even) td { background: rgba(247, 249, 253, .6); }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+
+    .compare-table .index-cell b {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .compare-table .index-cell span {
+      display: block;
+      margin-top: 2px;
+      color: #8a94a6;
+      font-size: 10px;
+    }
+
+    .compare-table .num { font-family: var(--num); }
+    .compare-table .score { color: #29364d; font-size: 14px; font-weight: 750; }
+    .compare-table .score-cell .score-value {
+      display: block;
+      color: #29364d;
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .compare-table .delta-up { color: var(--green); font-weight: 750; }
+    .compare-table .delta-down { color: var(--red); font-weight: 750; }
+    .compare-table .delta-zero { color: #8e98a9; font-weight: 600; }
+
+    .table-foot {
+      margin: 10px 3px 0;
+      color: #8a94a6;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .mobile-compare { display: none; }
+
+    .m-cmp-card {
+      padding: 14px 14px 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .m-cmp-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 8px;
+    }
+
+    .m-cmp-head b {
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .m-cmp-head span {
+      color: #8b95a6;
+      font-size: 10px;
+    }
+
+    .m-cmp-grid {
+      display: grid;
+      align-items: center;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .m-cmp-grid--2 { grid-template-columns: minmax(72px, 1.1fr) 1fr; }
+    .m-cmp-grid--4 { grid-template-columns: minmax(64px, 1.15fr) 1fr 1fr .95fr; }
+
+    .m-cmp-grid .m-cell {
+      padding: 5px 3px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .m-cmp-grid .m-label { color: #7c8799; text-align: left; }
+
+    .m-cmp-grid .m-val {
+      color: #3c4860;
+      font-family: var(--num);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .m-cmp-grid .m-score {
+      color: #28344a;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .m-cmp-grid .m-head {
+      color: #8a94a6;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .m-cmp-grid .m-head:first-child { text-align: left; }
+    .m-cmp-grid .m-h1430 { color: var(--purple-deep); }
+    .m-cmp-grid .m-h1700 { color: var(--green); }
+    .m-cmp-grid .m-delta-head { text-align: right; }
+    .m-cmp-grid .delta-up { color: var(--green); font-weight: 750; }
+    .m-cmp-grid .delta-down { color: var(--red); font-weight: 750; }
+    .m-cmp-grid .delta-zero { color: #8e98a9; font-weight: 600; }
+
+    .empty-compare {
+      padding: 28px 20px;
+      border: 1px dashed rgba(108, 67, 216, .22);
+      border-radius: 16px;
+      color: #758095;
+      background: rgba(255, 255, 255, .55);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .note-card {
+      padding: 19px 20px 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .68);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .note-card h3 {
+      margin: 4px 0 8px;
+      font-size: 16px;
+    }
+
+    .note-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #566175;
+      font-size: 12px;
+      line-height: 1.85;
+    }
+
+    .note-card li + li { margin-top: 4px; }
+    .note-card a { color: #6750d6; }
+
+    .page-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: #929bab;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .page-footer p { margin: 3px 0; }
+    .page-footer a { color: #6f5aaf; text-decoration: none; }
+    .page-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 620px); padding-top: 15px; }
+      .topbar { row-gap: 9px; padding-bottom: 15px; margin-bottom: 18px; }
+      .topnav { flex-wrap: wrap; gap: 6px 12px; font-size: 11px; }
+      .compare-hero { padding-bottom: 16px; }
+      .title-bar { height: 26px; }
+      .slot-summary { grid-template-columns: 1fr; gap: 10px; }
+      .slot-card { padding: 13px 15px; border-radius: 16px; }
+      .desktop-compare { display: none; }
+      .mobile-compare { display: grid; gap: 11px; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 19px; }
+      .section-head p { max-width: none; text-align: left; }
+      .notes { grid-template-columns: 1fr; gap: 11px; margin-top: 16px; }
+      .note-card { padding: 17px 17px 15px; border-radius: 16px; }
+    }
+
+    @media (max-width: 390px) {
+      .slot-time { font-size: 26px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; padding: 0; }
+      .topbar { display: none; }
+      .table-wrap { overflow: visible; border: 0; box-shadow: none; }
+    }
+  </style>
+  
+<style>
+    .rating-legend {
+      margin: 0 0 16px;
+      padding: 15px 17px 13px;
+      border: 1px solid var(--line, rgba(28, 42, 72, .1));
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: var(--shadow-soft, none);
+    }
+    .rating-legend-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+    .rating-kicker {
+      color: var(--purple, #6c43d8);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .14em;
+    }
+    .rating-legend-head h2 {
+      margin: 4px 0 0;
+      color: var(--ink, #172033);
+      font-size: 19px;
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+    .rating-legend-head p {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted, #6e788c);
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: right;
+    }
+    .rating-bands {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rating-band {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-soft, rgba(28, 42, 72, .06));
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .66);
+    }
+    .rating-range {
+      color: #526075;
+      font-family: var(--num, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .rating-band b { font-size: 12px; }
+    .rating-action { color: #6a768a; font-size: 11px; }
+    .rating-band--strong,
+    .rating-band--watch-strong {
+      border-color: rgba(36, 135, 101, .18);
+      background: rgba(36, 135, 101, .055);
+    }
+    .rating-band--strong b,
+    .rating-band--watch-strong b { color: var(--green, #248765); }
+    .rating-band--watch { border-color: rgba(62, 96, 184, .16); background: rgba(62, 96, 184, .055); }
+    .rating-band--watch b { color: var(--blue, #3e60b8); }
+    .rating-band--neutral b { color: #5c697e; }
+    .rating-band--weak { border-color: rgba(196, 130, 43, .2); background: rgba(196, 130, 43, .06); }
+    .rating-band--weak b { color: var(--amber, #c4822b); }
+    .rating-band--avoid { border-color: rgba(207, 77, 71, .18); background: rgba(207, 77, 71, .055); }
+    .rating-band--avoid b { color: var(--red, #cf4d47); }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #5d697d;
+      background: rgba(110, 120, 140, .1);
+      font-size: 10px;
+      font-weight: 750;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .rating-badge--strong,
+    .rating-badge--watch-strong {
+      color: var(--green, #248765);
+      background: rgba(36, 135, 101, .1);
+    }
+    .rating-badge--watch { color: var(--blue, #3e60b8); background: rgba(62, 96, 184, .1); }
+    .rating-badge--neutral { color: #5d697d; background: rgba(110, 120, 140, .11); }
+    .rating-badge--weak { color: #98641f; background: rgba(196, 130, 43, .13); }
+    .rating-badge--avoid { color: var(--red, #cf4d47); background: rgba(207, 77, 71, .11); }
+    .idx-rating { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; }
+    .rating-action-inline { margin-left: 6px; font-size: 10px; font-weight: 650; opacity: .85; }
+    .rating-text--strong,
+    .rating-text--watch-strong { color: var(--green, #248765); }
+    .rating-text--watch { color: var(--blue, #3e60b8); }
+    .rating-text--neutral { color: #5d697d; }
+    .rating-text--weak { color: #98641f; }
+    .rating-text--avoid { color: var(--red, #cf4d47); }
+    .rating-cell-action,
+    .m-score-action {
+      display: block;
+      margin-top: 1px;
+      font-family: var(--sans, "Segoe UI", "Microsoft YaHei", sans-serif);
+      font-size: 9px;
+      font-weight: 750;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    @media (max-width: 980px) {
+      .rating-bands { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .rating-legend { padding: 13px 13px 11px; }
+      .rating-legend-head { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .rating-legend-head p { max-width: none; text-align: left; }
+      .rating-bands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    }
+</style>
+
+</head>
+<body>
+  <div class="page">
+    <nav class="topbar" aria-label="站点导航">
+      <a class="brand" href="latest.html"><span class="brand-mark">V6</span> 红利V6 · 时段对比 <span class="replica-tag">自建模型</span></a>
+      <div class="topnav">
+        <a href="latest.html">只看最新模型</a>
+        <a href="index.html">完整对照版（含作者原榜）</a>
+      </div>
+    </nav>
+
+    <header class="compare-hero">
+      <div class="eyebrow">DIVIDEND V6 · DAILY TIME-SLOT COMPARISON</div>
+      <h1><span class="title-bar" aria-hidden="true"></span>14:30 盘中 / 17:00 收盘对比</h1>
+      <div class="hero-meta">
+        <span class="pill"><b>9</b> 只正式指数</span>
+        <span>更新日 <time>2026-12-18</time></span>
+        <span class="mode-chip">自建模型 · 同一页看两次更新</span>
+      </div>
+      <p class="hero-sub">每天 14:30 取盘中快照，17:00 取当天官方收盘数据。14:30 的行情来自当日分钟数据，PE 由上一交易日官方 PE 按盘中涨跌估算；17:00 官方数据若还没发布，会在晚间自动重试。实际更新时间与数据日期以各时段标注为准。</p>
+    </header>
+
+    
+
+    <section class="slot-summary" aria-label="更新时间状态">
+      
+      <div class="slot-card slot-card--1430 is-ready">
+        <div class="slot-card-head">
+          <span class="slot-time">14:30</span>
+          <span class="slot-status">已更新</span>
+        </div>
+        <div class="slot-card-meta">更新于 <b>2026-12-18 22:22</b><br>数据日期 <b>2026-12-18</b><br>盘中时点 <b>14:30</b></div>
+        <div class="slot-card-foot"><span class="slot-kind-tag slot-kind-tag--intraday">盘中估算 · PE为估算</span></div>
+      </div>
+      <div class="slot-card slot-card--1700 is-ready">
+        <div class="slot-card-head">
+          <span class="slot-time">17:00</span>
+          <span class="slot-status">已更新</span>
+        </div>
+        <div class="slot-card-meta">更新于 <b>2026-12-18 21:58</b><br>数据日期 <b>2026-12-18</b></div>
+        <div class="slot-card-foot"><span class="slot-kind-tag slot-kind-tag--close">收盘数据</span></div>
+      </div>
+    </section>
+
+    
+    <section class="rating-legend" aria-label="分数对应的操作策略">
+      <div class="rating-legend-head">
+        <div>
+          <div class="rating-kicker">SCORE → ACTION</div>
+          <h2>分数对应的操作策略（复刻分档）</h2>
+        </div>
+        <p>按综合评分 0–100 分分档；分档与操作提示是复刻设定，作者未公开原始规则。仅作研究提示，不构成投资建议。</p>
+      </div>
+      <div class="rating-bands">
+        <div class="rating-band rating-band--strong"><span class="rating-range">≥ 90</span><b>强势信号</b><span class="rating-action">积极跟踪</span></div><div class="rating-band rating-band--watch-strong"><span class="rating-range">80–89.99</span><b>偏强观察</b><span class="rating-action">重点跟踪</span></div><div class="rating-band rating-band--watch"><span class="rating-range">70–79.99</span><b>观察</b><span class="rating-action">等待确认</span></div><div class="rating-band rating-band--neutral"><span class="rating-range">55–69.99</span><b>中性</b><span class="rating-action">暂不主动</span></div><div class="rating-band rating-band--weak"><span class="rating-range">40–54.99</span><b>偏弱观察</b><span class="rating-action">谨慎对待</span></div><div class="rating-band rating-band--avoid"><span class="rating-range">0–39.99</span><b>回避</b><span class="rating-action">不参与</span></div>
+      </div>
+    </section>
+    
+
+    <section class="compare-section" aria-labelledby="compare-title">
+      <div class="section-head">
+        <div>
+          <span class="kicker">SIDE-BY-SIDE</span>
+          <h2 id="compare-title">九只指数两时段对比</h2>
+        </div>
+        <p>综合分为 0–100 分；其余为历史百分位。默认按最近可用时段的综合评分历史百分位排序；综合分变化 = 17:00 − 14:30。</p>
+      </div>
+      <div class="desktop-compare"><div class="table-wrap"><table class="compare-table" aria-label="14:30 与 17:00 九只指数对比"><thead><tr><th rowspan="2" class="col-index">指数</th><th colspan="5" class="slot-head slot-head--1430">14:30 更新<span>盘中估算 · 更新 2026-12-18 22:22 · 数据 2026-12-18</span></th><th colspan="5" class="slot-head slot-head--1700">17:00 更新<span>收盘数据 · 更新 2026-12-18 21:58 · 数据 2026-12-18</span></th><th colspan="2" rowspan="2" class="delta-head">17:00 − 14:30<span>综合分 / 综合分位</span></th></tr><tr><th>综合分</th><th>综合分位</th><th>估值分位</th><th>宏观分位</th><th>技术分位</th><th>综合分</th><th>综合分位</th><th>估值分位</th><th>宏观分位</th><th>技术分位</th></tr></thead><tbody><tr><td class="index-cell"><b>中证全指红利质量指数</b><span>932315.CSI · 红利质量</span></td><td class="num score-cell"><span class="score-value">74.11</span><span class="rating-cell-action rating-text--watch">等待确认</span></td><td class="num">100.00%</td><td class="num">100.00%</td><td class="num">86.97%</td><td class="num">54.85%</td><td class="num score-cell"><span class="score-value">74.02</span><span class="rating-cell-action rating-text--watch">等待确认</span></td><td class="num">99.45%</td><td class="num">100.00%</td><td class="num">85.11%</td><td class="num">54.28%</td><td class="num delta-down">-0.08</td><td class="num delta-down">-0.55 pp</td></tr><tr><td class="index-cell"><b>中证红利质量指数</b><span>931468.CSI · 红利质量</span></td><td class="num score-cell"><span class="score-value">81.79</span><span class="rating-cell-action rating-text--watch-strong">重点跟踪</span></td><td class="num">78.66%</td><td class="num">57.13%</td><td class="num">74.72%</td><td class="num">77.80%</td><td class="num score-cell"><span class="score-value">81.52</span><span class="rating-cell-action rating-text--watch-strong">重点跟踪</span></td><td class="num">77.13%</td><td class="num">56.02%</td><td class="num">72.23%</td><td class="num">77.35%</td><td class="num delta-down">-0.28</td><td class="num delta-down">-1.53 pp</td></tr><tr><td class="index-cell"><b>中证A500红利低波动指数</b><span>932422.CSI · 红利低波</span></td><td class="num score-cell"><span class="score-value">31.34</span><span class="rating-cell-action rating-text--avoid">不参与</span></td><td class="num">46.20%</td><td class="num">43.55%</td><td class="num">58.29%</td><td class="num">31.07%</td><td class="num score-cell"><span class="score-value">31.07</span><span class="rating-cell-action rating-text--avoid">不参与</span></td><td class="num">45.30%</td><td class="num">42.35%</td><td class="num">53.80%</td><td class="num">31.07%</td><td class="num delta-down">-0.26</td><td class="num delta-down">-0.90 pp</td></tr><tr><td class="index-cell"><b>中证红利指数</b><span>000922.SH · 红利</span></td><td class="num score-cell"><span class="score-value">52.94</span><span class="rating-cell-action rating-text--weak">谨慎对待</span></td><td class="num">32.48%</td><td class="num">7.35%</td><td class="num">29.79%</td><td class="num">70.74%</td><td class="num score-cell"><span class="score-value">52.84</span><span class="rating-cell-action rating-text--weak">谨慎对待</span></td><td class="num">31.82%</td><td class="num">6.02%</td><td class="num">27.84%</td><td class="num">71.22%</td><td class="num delta-down">-0.10</td><td class="num delta-down">-0.66 pp</td></tr><tr><td class="index-cell"><b>中证红利低波动指数</b><span>H30269.CSI · 红利低波</span></td><td class="num score-cell"><span class="score-value">41.21</span><span class="rating-cell-action rating-text--weak">谨慎对待</span></td><td class="num">22.77%</td><td class="num">20.08%</td><td class="num">30.41%</td><td class="num">38.16%</td><td class="num score-cell"><span class="score-value">41.14</span><span class="rating-cell-action rating-text--weak">谨慎对待</span></td><td class="num">22.28%</td><td class="num">19.33%</td><td class="num">28.46%</td><td class="num">38.29%</td><td class="num delta-down">-0.08</td><td class="num delta-down">-0.49 pp</td></tr><tr><td class="index-cell"><b>上证红利低波动指数</b><span>H50040.CSI · 红利低波</span></td><td class="num score-cell"><span class="score-value">42.94</span><span class="rating-cell-action rating-text--weak">谨慎对待</span></td><td class="num">18.76%</td><td class="num">12.39%</td><td class="num">36.36%</td><td class="num">42.83%</td><td class="num score-cell"><span class="score-value">42.82</span><span class="rating-cell-action rating-text--weak">谨慎对待</span></td><td class="num">17.35%</td><td class="num">11.61%</td><td class="num">34.41%</td><td class="num">42.92%</td><td class="num delta-down">-0.11</td><td class="num delta-down">-1.42 pp</td></tr><tr><td class="index-cell"><b>上证红利指数</b><span>000015.SH · 红利</span></td><td class="num score-cell"><span class="score-value">38.93</span><span class="rating-cell-action rating-text--avoid">不参与</span></td><td class="num">16.54%</td><td class="num">11.51%</td><td class="num">28.69%</td><td class="num">28.11%</td><td class="num score-cell"><span class="score-value">38.80</span><span class="rating-cell-action rating-text--avoid">不参与</span></td><td class="num">15.57%</td><td class="num">9.34%</td><td class="num">26.74%</td><td class="num">28.20%</td><td class="num delta-down">-0.13</td><td class="num delta-down">-0.98 pp</td></tr><tr><td class="index-cell"><b>中证红利低波动100指数</b><span>930955.CSI · 红利低波</span></td><td class="num score-cell"><span class="score-value">39.96</span><span class="rating-cell-action rating-text--avoid">不参与</span></td><td class="num">10.46%</td><td class="num">6.49%</td><td class="num">9.89%</td><td class="num">36.44%</td><td class="num score-cell"><span class="score-value">39.90</span><span class="rating-cell-action rating-text--avoid">不参与</span></td><td class="num">10.15%</td><td class="num">6.22%</td><td class="num">7.94%</td><td class="num">36.70%</td><td class="num delta-down">-0.05</td><td class="num delta-down">-0.31 pp</td></tr><tr><td class="index-cell"><b>中证东方红红利低波动指数</b><span>931446.CSI · 红利低波</span></td><td class="num score-cell"><span class="score-value">32.42</span><span class="rating-cell-action rating-text--avoid">不参与</span></td><td class="num">6.68%</td><td class="num">1.57%</td><td class="num">12.40%</td><td class="num">32.35%</td><td class="num score-cell"><span class="score-value">32.34</span><span class="rating-cell-action rating-text--avoid">不参与</span></td><td class="num">5.92%</td><td class="num">1.22%</td><td class="num">10.45%</td><td class="num">32.44%</td><td class="num delta-down">-0.08</td><td class="num delta-down">-0.75 pp</td></tr></tbody></table></div><div class="table-foot">综合分变化 = 17:00 − 14:30；综合分位变化单位为百分点（pp）。只有同一天两个时段都有快照时才显示两列和变化。</div></div><div class="mobile-compare"><article class="m-cmp-card"><div class="m-cmp-head"><b>中证全指红利质量指数</b><span>932315.CSI · 红利质量</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">74.11<span class="m-score-action rating-text--watch">等待确认</span></div><div class="m-cell m-val m-score">74.02<span class="m-score-action rating-text--watch">等待确认</span></div><div class="m-cell m-val delta-down">-0.08</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">100.00%</div><div class="m-cell m-val">99.45%</div><div class="m-cell m-val delta-down">-0.55 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">100.00%</div><div class="m-cell m-val">100.00%</div><div class="m-cell m-val delta-zero">0.00 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">86.97%</div><div class="m-cell m-val">85.11%</div><div class="m-cell m-val delta-down">-1.86 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">54.85%</div><div class="m-cell m-val">54.28%</div><div class="m-cell m-val delta-down">-0.57 pp</div></div></article><article class="m-cmp-card"><div class="m-cmp-head"><b>中证红利质量指数</b><span>931468.CSI · 红利质量</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">81.79<span class="m-score-action rating-text--watch-strong">重点跟踪</span></div><div class="m-cell m-val m-score">81.52<span class="m-score-action rating-text--watch-strong">重点跟踪</span></div><div class="m-cell m-val delta-down">-0.28</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">78.66%</div><div class="m-cell m-val">77.13%</div><div class="m-cell m-val delta-down">-1.53 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">57.13%</div><div class="m-cell m-val">56.02%</div><div class="m-cell m-val delta-down">-1.11 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">74.72%</div><div class="m-cell m-val">72.23%</div><div class="m-cell m-val delta-down">-2.49 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">77.80%</div><div class="m-cell m-val">77.35%</div><div class="m-cell m-val delta-down">-0.45 pp</div></div></article><article class="m-cmp-card"><div class="m-cmp-head"><b>中证A500红利低波动指数</b><span>932422.CSI · 红利低波</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">31.34<span class="m-score-action rating-text--avoid">不参与</span></div><div class="m-cell m-val m-score">31.07<span class="m-score-action rating-text--avoid">不参与</span></div><div class="m-cell m-val delta-down">-0.26</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">46.20%</div><div class="m-cell m-val">45.30%</div><div class="m-cell m-val delta-down">-0.90 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">43.55%</div><div class="m-cell m-val">42.35%</div><div class="m-cell m-val delta-down">-1.20 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">58.29%</div><div class="m-cell m-val">53.80%</div><div class="m-cell m-val delta-down">-4.49 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">31.07%</div><div class="m-cell m-val">31.07%</div><div class="m-cell m-val delta-zero">0.00 pp</div></div></article><article class="m-cmp-card"><div class="m-cmp-head"><b>中证红利指数</b><span>000922.SH · 红利</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">52.94<span class="m-score-action rating-text--weak">谨慎对待</span></div><div class="m-cell m-val m-score">52.84<span class="m-score-action rating-text--weak">谨慎对待</span></div><div class="m-cell m-val delta-down">-0.10</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">32.48%</div><div class="m-cell m-val">31.82%</div><div class="m-cell m-val delta-down">-0.66 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">7.35%</div><div class="m-cell m-val">6.02%</div><div class="m-cell m-val delta-down">-1.33 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">29.79%</div><div class="m-cell m-val">27.84%</div><div class="m-cell m-val delta-down">-1.95 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">70.74%</div><div class="m-cell m-val">71.22%</div><div class="m-cell m-val delta-up">+0.49 pp</div></div></article><article class="m-cmp-card"><div class="m-cmp-head"><b>中证红利低波动指数</b><span>H30269.CSI · 红利低波</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">41.21<span class="m-score-action rating-text--weak">谨慎对待</span></div><div class="m-cell m-val m-score">41.14<span class="m-score-action rating-text--weak">谨慎对待</span></div><div class="m-cell m-val delta-down">-0.08</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">22.77%</div><div class="m-cell m-val">22.28%</div><div class="m-cell m-val delta-down">-0.49 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">20.08%</div><div class="m-cell m-val">19.33%</div><div class="m-cell m-val delta-down">-0.75 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">30.41%</div><div class="m-cell m-val">28.46%</div><div class="m-cell m-val delta-down">-1.95 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">38.16%</div><div class="m-cell m-val">38.29%</div><div class="m-cell m-val delta-up">+0.13 pp</div></div></article><article class="m-cmp-card"><div class="m-cmp-head"><b>上证红利低波动指数</b><span>H50040.CSI · 红利低波</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">42.94<span class="m-score-action rating-text--weak">谨慎对待</span></div><div class="m-cell m-val m-score">42.82<span class="m-score-action rating-text--weak">谨慎对待</span></div><div class="m-cell m-val delta-down">-0.11</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">18.76%</div><div class="m-cell m-val">17.35%</div><div class="m-cell m-val delta-down">-1.42 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">12.39%</div><div class="m-cell m-val">11.61%</div><div class="m-cell m-val delta-down">-0.78 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">36.36%</div><div class="m-cell m-val">34.41%</div><div class="m-cell m-val delta-down">-1.95 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">42.83%</div><div class="m-cell m-val">42.92%</div><div class="m-cell m-val delta-up">+0.09 pp</div></div></article><article class="m-cmp-card"><div class="m-cmp-head"><b>上证红利指数</b><span>000015.SH · 红利</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">38.93<span class="m-score-action rating-text--avoid">不参与</span></div><div class="m-cell m-val m-score">38.80<span class="m-score-action rating-text--avoid">不参与</span></div><div class="m-cell m-val delta-down">-0.13</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">16.54%</div><div class="m-cell m-val">15.57%</div><div class="m-cell m-val delta-down">-0.98 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">11.51%</div><div class="m-cell m-val">9.34%</div><div class="m-cell m-val delta-down">-2.17 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">28.69%</div><div class="m-cell m-val">26.74%</div><div class="m-cell m-val delta-down">-1.95 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">28.11%</div><div class="m-cell m-val">28.20%</div><div class="m-cell m-val delta-up">+0.09 pp</div></div></article><article class="m-cmp-card"><div class="m-cmp-head"><b>中证红利低波动100指数</b><span>930955.CSI · 红利低波</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">39.96<span class="m-score-action rating-text--avoid">不参与</span></div><div class="m-cell m-val m-score">39.90<span class="m-score-action rating-text--avoid">不参与</span></div><div class="m-cell m-val delta-down">-0.05</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">10.46%</div><div class="m-cell m-val">10.15%</div><div class="m-cell m-val delta-down">-0.31 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">6.49%</div><div class="m-cell m-val">6.22%</div><div class="m-cell m-val delta-down">-0.27 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">9.89%</div><div class="m-cell m-val">7.94%</div><div class="m-cell m-val delta-down">-1.95 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">36.44%</div><div class="m-cell m-val">36.70%</div><div class="m-cell m-val delta-up">+0.27 pp</div></div></article><article class="m-cmp-card"><div class="m-cmp-head"><b>中证东方红红利低波动指数</b><span>931446.CSI · 红利低波</span></div><div class="m-cmp-grid m-cmp-grid--4"><div class="m-cell m-head">指标</div><div class="m-cell m-head m-h1430">14:30</div><div class="m-cell m-head m-h1700">17:00</div><div class="m-cell m-head m-delta-head">变化</div><div class="m-cell m-label">综合分</div><div class="m-cell m-val m-score">32.42<span class="m-score-action rating-text--avoid">不参与</span></div><div class="m-cell m-val m-score">32.34<span class="m-score-action rating-text--avoid">不参与</span></div><div class="m-cell m-val delta-down">-0.08</div><div class="m-cell m-label">综合分位</div><div class="m-cell m-val">6.68%</div><div class="m-cell m-val">5.92%</div><div class="m-cell m-val delta-down">-0.75 pp</div><div class="m-cell m-label">估值分位</div><div class="m-cell m-val">1.57%</div><div class="m-cell m-val">1.22%</div><div class="m-cell m-val delta-down">-0.35 pp</div><div class="m-cell m-label">宏观分位</div><div class="m-cell m-val">12.40%</div><div class="m-cell m-val">10.45%</div><div class="m-cell m-val delta-down">-1.95 pp</div><div class="m-cell m-label">技术分位</div><div class="m-cell m-val">32.35%</div><div class="m-cell m-val">32.44%</div><div class="m-cell m-val delta-up">+0.09 pp</div></div></article></div>
+    </section>
+
+    <section class="notes">
+      <article class="note-card">
+        <div class="eyebrow">HOW TO READ</div>
+        <h3>怎么读这页</h3>
+        <ul>
+          <li><b>14:30 盘中</b>和<b>17:00 收盘</b>各保留该时段最近一次结果；只有同一天的两个时段都更新后，才会并排显示并计算变化。</li>
+          <li><b>14:30 是盘中估算</b>：行情取当天 14:30 的分钟数据，PE 用上一交易日官方 PE 按当日涨跌估算，不是官方盘中 PE。<b>17:00 是官方收盘数据</b>；当天数据未发布时不会写入，等晚间发布后重试。</li>
+          <li>两列上方分别标注<b>更新时间</b>、<b>数据日期</b>和<b>数据类型</b>。GitHub Actions 可能晚启动，但 14:30 快照仍取当天 14:30 的分钟数据，不会错取成更晚的价格。</li>
+          <li>本页是自建模型估算，不是作者原值；作者原榜与双锚点说明在 <a href="index.html">完整对照版</a>，最新单页在 <a href="latest.html">只看最新模型</a>。</li>
+        </ul>
+      </article>
+      <article class="note-card">
+        <div class="eyebrow">MODEL &amp; SCHEDULE</div>
+        <h3>模型与自动更新</h3>
+        <ul>
+          <li>每天 14:30（Asia/Shanghai）取盘中快照；17:00 尝试取官方收盘数据，若尚未发布，会在 18:30、20:00、21:00、22:00 前后自动重试，发布后更新。GitHub Actions 免费定时器可能延后启动。</li>
+          <li>931468 沿用上一版 12-14 详细模型；其余 8 只以 12-09 作者原榜为锚做阻尼更新，不能保证复现作者后续原值。</li>
+          <li>932315、932422 的 PE 历史较短，历史分位参考性弱于长历史指数。</li>
+          <li>本页是个人研究复刻，与作者、公众号及中证指数有限公司无关联，不构成投资建议。</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <p>生成于 2026-12-18 22:22（Asia/Shanghai） · 数据源：22/22 实时读取 · <a href="latest.html">只看最新模型</a> · <a href="index.html">完整对照版</a></p>
+    </footer>
+  </div>
+</body>
+</html>
