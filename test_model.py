@@ -95,12 +95,12 @@ class AnchorTests(unittest.TestCase):
     def test_intraday_minute_close_uses_the_requested_time(self):
         lines = [
             "2026-12-18 14:29,30000,30101.5,30110,29990,0,0,0,0,0,0",
-            "2026-12-18 14:30,30101.5,30190.22,30200,30101.5,0,0,0,0,0,0",
+            "2026-12-18 14:50,30101.5,30190.22,30200,30101.5,0,0,0,0,0,0",
             "2026-12-18 14:31,30190.22,30999.99,31000,30190.22,0,0,0,0,0,0",
             "2026-12-18 15:00,30190.22,30209.15,30209.15,30190.22,0,0,0,0,0,0",
         ]
-        close, stamp = model._minute_close_at(lines, "2026-12-18", "14:30")
-        self.assertEqual(stamp, "14:30")
+        close, stamp = model._minute_close_at(lines, "2026-12-18", "14:50")
+        self.assertEqual(stamp, "14:50")
         self.assertAlmostEqual(close, 30190.22)
 
     def test_cache_merge_keeps_old_kline_history(self):
@@ -246,29 +246,29 @@ class AnchorTests(unittest.TestCase):
         self.assertIn("偏强观察 · 重点跟踪", page)
 
     def test_compare_page_shows_intraday_and_close_slots_side_by_side(self):
-        snap1430 = build._slot_snapshot_payload(self.bundle, "1430")
-        snap1430.update(
+        snap1450 = build._slot_snapshot_payload(self.bundle, "1450")
+        snap1450.update(
             snapshot_kind="intraday",
-            capture_time="14:30",
+            capture_time="14:50",
             pe_estimated=True,
         )
         snap1700 = build._slot_snapshot_payload(self.bundle, "1700")
         snap1700["snapshot_kind"] = "close"
-        snap1430["generated_at"] = "2026-12-18 14:30"
+        snap1450["generated_at"] = "2026-12-18 14:50"
         snap1700["generated_at"] = "2026-12-18 17:00"
         page = build.render_compare_html(
             self.bundle,
             self.config,
-            snapshots={"1430": snap1430, "1700": snap1700},
+            snapshots={"1450": snap1450, "1700": snap1700},
         )
-        self.assertIn("14:30 盘中 / 17:00 收盘对比", page)
+        self.assertIn("14:50 盘中 / 17:00 收盘对比", page)
         self.assertIn("盘中估算 · PE为估算", page)
         self.assertIn("收盘数据", page)
-        self.assertIn("14:30 更新", page)
+        self.assertIn("14:50 更新", page)
         self.assertIn("17:00 更新", page)
-        self.assertIn("更新 2026-12-18 14:30", page)
+        self.assertIn("更新 2026-12-18 14:50", page)
         self.assertIn("更新 2026-12-18 17:00", page)
-        self.assertIn("17:00 − 14:30", page)
+        self.assertIn("17:00 − 14:50", page)
         self.assertIn("综合分变化", page)
         self.assertEqual(page.count('<td class="index-cell">'), 9)
         self.assertEqual(page.count('<article class="m-cmp-card">'), 9)
@@ -276,26 +276,26 @@ class AnchorTests(unittest.TestCase):
         self.assertIn("931468.CSI", page)
         self.assertIn('href="latest.html"', page)
         self.assertIn('href="index.html"', page)
-        self.assertIn("每天 14:30 取盘中快照", page)
+        self.assertIn("每天 14:50 取盘中快照", page)
         self.assertIn("分数对应的操作策略（复刻分档）", page)
         self.assertIn("rating-cell-action", page)
         self.assertIn("m-score-action", page)
 
     def test_compare_page_marks_a_pending_slot(self):
-        snap1430 = build._slot_snapshot_payload(self.bundle, "1430")
-        snap1430.update(
+        snap1450 = build._slot_snapshot_payload(self.bundle, "1450")
+        snap1450.update(
             snapshot_kind="intraday",
-            capture_time="14:30",
+            capture_time="14:50",
             pe_estimated=True,
         )
         snap1700 = build._slot_snapshot_payload(self.bundle, "1700")
         snap1700["snapshot_kind"] = "close"
-        snap1430["generated_at"] = "2026-12-18 14:30"
+        snap1450["generated_at"] = "2026-12-18 14:50"
         snap1700["generated_at"] = "2026-12-17 17:00"
         page = build.render_compare_html(
             self.bundle,
             self.config,
-            snapshots={"1430": snap1430, "1700": snap1700},
+            snapshots={"1450": snap1450, "1700": snap1700},
         )
         self.assertIn("17:00 收盘数据待更新", page)
         self.assertIn("数据发布后晚间会自动重试", page)
@@ -307,13 +307,13 @@ class AnchorTests(unittest.TestCase):
         bundle["capture_kind"] = "intraday"
         bundle["intraday"] = {
             "available": True,
-            "time": "14:30",
+            "time": "14:50",
             "date": "2026-12-18",
             "pe_estimated": True,
         }
-        payload = build._slot_snapshot_payload(bundle, "1430")
+        payload = build._slot_snapshot_payload(bundle, "1450")
         self.assertEqual(payload["snapshot_kind"], "intraday")
-        self.assertEqual(payload["capture_time"], "14:30")
+        self.assertEqual(payload["capture_time"], "14:50")
         self.assertTrue(payload["pe_estimated"])
 
 

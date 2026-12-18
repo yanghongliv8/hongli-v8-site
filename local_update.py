@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fast local update for the 14:30 and 17:00 snapshots.
+"""Fast local update for the 14:50 and 17:00 snapshots.
 
 This script is meant to run on the laptop:
 1. Build the selected snapshot locally (same model as build.py).
@@ -33,12 +33,25 @@ LOG_DIR = ROOT / "logs"
 LOG_FILE = LOG_DIR / "local-update.log"
 DEPLOY_WORKFLOW_PATH = ".github/workflows/deploy-pages.yml"
 CN_TZ = timezone(timedelta(hours=8))
-SLOT_TIMES = {"1430": "14:30", "1700": "17:00"}
-SLOT_KINDS = {"1430": "intraday", "1700": "close"}
+SLOT_TIMES = {"1450": "14:50", "1700": "17:00"}
+SLOT_KINDS = {"1450": "intraday", "1700": "close"}
 
 
 def now_cn() -> datetime:
     return datetime.now(CN_TZ)
+
+
+def wait_for_intraday_bar(slot: str) -> None:
+    """At the 14:50 run, wait for the 14:50 one-minute bar to finish."""
+    if slot != "1450":
+        return
+    now = now_cn()
+    if now.hour == 14 and now.minute == 50:
+        target = now.replace(minute=51, second=5, microsecond=0)
+        wait_seconds = (target - now).total_seconds()
+        if wait_seconds > 0:
+            log(f"等待 14:50 分钟行情完成（约 {wait_seconds:.0f} 秒）")
+            time.sleep(wait_seconds)
 
 
 def log(message: str) -> None:
@@ -73,7 +86,7 @@ def run_local_build(slot: str) -> tuple[float, dict[str, Any] | None, bool]:
         if slot == "1700":
             log("官方收盘数据尚未发布或 17:00 快照已存在，本次不写入")
             return elapsed, None, True
-        raise RuntimeError("本地构建未写入 14:30 快照（非交易日或分钟行情不可用）")
+        raise RuntimeError("本地构建未写入 14:50 快照（非交易日或分钟行情不可用）")
     if not slot_file.is_file():
         raise RuntimeError(f"没有生成 {slot} 快照文件")
     payload = json.loads(slot_file.read_text(encoding="utf-8"))
@@ -97,7 +110,7 @@ def sync_remote_slots(token: str) -> None:
     """Make the local compare page use the latest remote 17:00 close slot."""
     client = gh.GitHubClient(token)
     repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
-    for slot in ("1430", "1700"):
+    for slot in ("1450", "1700"):
         try:
             content = client.request(
                 "GET",
@@ -292,8 +305,8 @@ def main() -> int:
     parser.add_argument(
         "--slot",
         choices=tuple(SLOT_TIMES),
-        default="1430",
-        help="要计算发布的快照时段（默认 1430）",
+        default="1450",
+        help="要计算发布的快照时段（默认 1450）",
     )
     parser.add_argument(
         "--skip-weekend",
@@ -307,6 +320,7 @@ def main() -> int:
         log(f"周末休市，跳过本地 {slot} 更新")
         return 0
     try:
+        wait_for_intraday_bar(slot)
         token = gh.load_token()
         sync_remote_slots(token)
         slot_file = ROOT / "data" / "slots" / f"{slot}.json"
@@ -325,7 +339,7 @@ def main() -> int:
             if slot == "1700":
                 log("17:00 官方收盘数据尚未发布，等待后续重试")
                 return 0
-            raise RuntimeError("14:30 分钟快照未写入")
+            raise RuntimeError("14:50 分钟快照未写入")
         if payload is None:
             raise RuntimeError(f"{slot} 构建没有返回快照数据")
         generated_at = str(payload.get("generated_at", ""))

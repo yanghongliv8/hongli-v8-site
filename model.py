@@ -465,7 +465,7 @@ def _intraday_unavailable(reason: str, target_time: str) -> dict[str, Any]:
 def apply_intraday_snapshot(
     raw: dict[str, dict[str, Any]],
     config: dict[str, Any],
-    target_time: str = "14:30",
+    target_time: str = "14:50",
 ) -> dict[str, Any]:
     """Append a synthetic intraday day to daily raw data.
 
