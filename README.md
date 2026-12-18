@@ -14,7 +14,7 @@
 
 如果只想看**九个红利的自建最新模型最新得分**，打开 [latest.html](latest.html)：这个页面只保留最新模型一种模式，不混入作者原榜和双锚点对照。
 
-每日 **14:30** 取盘中估算快照，**17:00** 尝试取当天官方收盘数据（官方数据未发布时在晚间自动重试）；两次结果放在同一页对比：[compare.html](compare.html)（推荐只记这一个链接）。14:30 更新后先出现 14:30 一列，17:00 成功后同时显示两列及变化；两列各自标注更新时间、数据日期和数据类型。云端自动更新由 GitHub Actions 执行，不需要本机开机。
+每日 **14:30** 取盘中估算快照，**17:00** 尝试取当天官方收盘数据（官方数据未发布时在晚间自动重试）；两次结果放在同一页对比：[compare.html](compare.html)（推荐只记这一个链接）。14:30 更新后先出现 14:30 一列，17:00 成功后同时显示两列及变化；两列各自标注更新时间、数据日期和数据类型。**14:30 由本机定时任务计算并快速上传（需笔记本开机联网）；17:00 由 GitHub Actions 云端更新。**
 
 14:30 的快照是**盘中估算**：指数、国债 ETF、USD/CNH 用当天 14:30 的分钟行情，PE 用上一交易日官方 PE 按当日涨跌估算；17:00 的快照用当天官方收盘数据。14:30 不是官方盘中 PE，17:00 官方数据若还没发布会在晚间重试补齐。
 
@@ -188,21 +188,40 @@
 
 默认打开哪个模式由 `config.json` 的 `list_default_mode` 控制，当前是 `"author"`；想默认打开最新模型可改为 `"latest"`。
 
-### 自动更新：GitHub Actions 云端（无需本机开机）
+### 自动更新：14:30 本地快速发布 + 17:00 云端收盘
 
-每日 **14:30** 取盘中估算快照，**17:00** 取当天官方收盘数据；由 GitHub Actions 在 GitHub 托管的 `ubuntu-latest` 上运行 `.github/workflows/update-dashboard.yml`：
+每日两个时点的分工：
 
-- 定时表达式为 UTC：`30 6 * * *`（14:30 盘中估算）、`0 9 * * *`（17:00 收盘）；另有 `30 10 * * *`（18:30）、`0 12 * * *`（20:00）、`0 13 * * *`（21:00）、`0 14 * * *`（22:00）收盘数据重试。GitHub 的免费定时任务可能延后几十分钟甚至一小时启动。
-- 工作流依次：检出仓库 → 安装 `requirements.txt` → 按时间点运行 `python build.py --slot 1430` 或 `--slot 1700` → 把 `data/` 中的缓存、快照与 `data/slots/` 提交回 `main` → 上传 `site/` 为 Pages artifact → 用 `actions/deploy-pages` 发布。
-- 源码、模板、22 个数据源缓存（约 20MB）和快照都在 `yanghongliv8/hongli-v8-site` 仓库中；GitHub Pages 的 Source 已切换为 **GitHub Actions**，公开链接保持不变。
-- **14:30 盘中估算**：`build.py --slot 1430` 用东方财富 1 分钟行情取当天 14:30（或之前最近一分钟）的 9 只指数、沪深 300、511260 和 USD/CNH 价格；PE 用上一交易日官方 PE × 该指数 14:30 相对上一交易日收盘的涨跌幅估算。即使 GitHub 延后到 15 点后才跑，也取 14:30 的分钟数据，不会变成 15 点的价格；快照写入 `data/slots/1430.json`，标记 `snapshot_kind=intraday`、`capture_time=14:30`、`pe_estimated=true`。非交易日或分钟行情不可用时跳过 14:30 快照，不造假。
-- **17:00 收盘数据**：`build.py --slot 1700` 使用官方日频收盘数据，写入 `data/slots/1700.json`，标记 `snapshot_kind=close`。只有当天数据日期已是今天才写入；17:00 数据尚未发布时先跳过，由 18:30、20:00、21:00、22:00 的云端定时重试，等发布后更新；当天快照已写入后，后续重试不会重复覆盖更新时间。
+- **14:30（Asia/Shanghai）**：本机 `local_update.py` 在笔记本上计算盘中估算快照，上传生成结果并触发仅发布的 GitHub Actions 工作流；需要笔记本开机、已登录、联网。
+- **17:00（Asia/Shanghai）**：GitHub Actions `.github/workflows/update-dashboard.yml` 在云端抓取当天官方收盘数据；数据未发布时晚间自动重试。
+
+#### 14:30 本地快速发布
+
+- Windows 计划任务（本机 Task Scheduler，不需要 DSH 运行）：
+  - `HongliV6-Local-1430`：从 2026-12-22 起每天 14:30 运行 `local_update.py --skip-weekend`（周末直接跳过）。
+  - `HongliV6-Local-Test-1445`：2026-12-21（周一）14:45 的一次性测试。
+  - 任务以当前登录用户 Interactive 方式运行；需要笔记本开着并已登录（锁屏一般不影响）、联网；睡眠或关机不会执行。本机 GitHub 授权文件 `%USERPROFILE%\.dsh\secrets\hongli_v8_github_token.json` 必须存在（不进入仓库）。
+- `local_update.py` 流程：
+  1. 先读取远端 14:30/17:00 快照，确保本地对比页使用最新的 17:00 收盘数据；
+  2. 运行 `build.py --slot 1430`：并发抓取 22 个日频源（约 10 秒）和分钟行情；行情取当天 14:30（或之前最近一分钟），PE 用上一交易日官方 PE × 14:30 相对上一交易日收盘的涨跌估算；
+  3. 上传 `site/`（网页）、`data/slots/1430.json`、`data/snapshot.json` 到仓库；
+  4. 触发 `.github/workflows/deploy-pages.yml`（`workflow_dispatch`）发布，并等待公开页出现本次更新时间。
+- 实测（2026-12-18 22:21 预演）：总 **102.5 秒** = 构建 9.6 + 上传 50.4 + 部署 31.0 + 页面可见 2.2；流程目标控制在 10 分钟以内。实际耗时受网络和 GitHub 状态影响。
+- 14:30 快照标记 `snapshot_kind=intraday`、`capture_time=14:30`、`pe_estimated=true`，页面显示“盘中估算 · PE为估算”。周一 14:45 的测试任务是抓取并写入 **14:30** 分钟快照，不是 14:45 数据。
+- 云端工作流已移除 14:30 定时（不再有 `30 6 * * *`）；如果笔记本当时未开机，自动 14:30 不会补跑，需要时可在本地手动运行 `local_update.py`，或在云端 Actions 手动运行一次 `1430` 作为兜底。
+
+#### 17:00 云端收盘数据
+
+- GitHub Actions 定时表达式为 UTC：`0 9 * * *`（17:00 收盘首次尝试），以及 `30 10 * * *`（18:30）、`0 12 * * *`（20:00）、`0 13 * * *`（21:00）、`0 14 * * *`（22:00）重试。GitHub 的免费定时任务可能延后几十分钟甚至一小时启动。
+- 工作流依次：检出仓库 → 安装 `requirements.txt` → 运行 `python build.py --slot 1700` → 把 `data/` 中的缓存、快照与 `data/slots/` 提交回 `main` → 上传 `site/` 为 Pages artifact → 用 `actions/deploy-pages` 发布。
+- 源码、模板、22 个数据源缓存（约 20MB）和快照都在 `yanghongliv8/hongli-v8-site` 仓库中；GitHub Pages 的 Source 保持 **GitHub Actions**，公开链接不变。
+- **17:00 收盘数据**：`build.py --slot 1700` 使用官方日频收盘数据，写入 `data/slots/1700.json`，标记 `snapshot_kind=close`。只有当天数据日期已是今天才写入；17:00 数据尚未发布时先跳过，由晚间重试，等发布后更新；当天快照已写入后，后续重试不会重复覆盖更新时间。
 - `compare.html` 只把同一天两个时段并排显示；14:30 是盘中估算，17:00 是收盘数据。两列类型分别标为“盘中估算 · PE为估算”和“收盘数据”。14:30 或 17:00 缺失时页面会显示对应“待更新/无记录”，不补造；17:00 缺失时提示晚间会自动重试。
-- 如果某次云端运行失败，Pages 会保留上一次成功版本。可在仓库 **Actions → 云端更新红利V6看板 → Run workflow** 手动补跑并选择 `1430` 或 `1700`。
+- 如果某次云端运行失败，Pages 会保留上一次成功版本。可在仓库 **Actions → 云端更新红利V6看板 → Run workflow** 手动补跑并选择 `1430` 或 `1700`（`1430` 仅作手动兜底，日常 14:30 由本地任务负责）。
 - 手动运行还有 `initialize` 选项，用于首次搭建或测试时重新生成 14:30 与 17:00 两个初始化快照；日常运行不需要勾选。
-- 本机原有的两个 DSH 定时任务已暂停；笔记本可以关机，已发布页面仍可打开。`publish_github.py` 是早期的本机推送脚本，仅保留作历史参考；GitHub Pages 现在只由 Actions 工作流部署，云端不需要本机保存的 GitHub token。
+- 本机原有 DSH 定时任务仍保持暂停；新的 14:30 任务由 Windows Task Scheduler 直接运行 Python 脚本，不依赖 DSH。`publish_github.py` 是早期的本机推送脚本；现在本地快速发布走 `local_update.py` + `deploy-pages.yml`，云端发布走 `update-dashboard.yml`。
 - 云端测试运行（2026-12-17 22:51）确认 22/22 个数据源实时读取成功，并成功提交数据、部署 Pages。以后若个别数据源失败，程序会回退到仓库缓存并把来源写入页脚，不会编造数据。
-- 2026-12-18 晚间手工回填实测（21:55 / 21:58）：14:30 写入 `snapshot_kind=intraday`、`capture_time=14:30`、`pe_estimated=true`、数据日期 2026-12-18；17:00 写入 `snapshot_kind=close`、数据日期 2026-12-18。公开对比页两列都已显示 2026-12-18 数据，931468 的 14:30 盘中估算为 81.79，17:00 官方收盘为 81.52。
+- 2026-12-18 晚间手工回填与预演：云端 21:55 写入 14:30 盘中估算、21:58 写入 17:00 收盘数据；随后本地预演在 22:22 重新生成 14:30 快照、约 1 分 43 秒后公开页可见，两列数据日期均为 2026-12-18。931468 的 14:30 盘中估算为 81.79，17:00 官方收盘为 81.52。
 
 ### 体积预警与邮件提醒
 
@@ -251,7 +270,9 @@ GitHub Pages 只负责展示上传的静态文件；当前已改用 GitHub Actio
 | 文件 | 作用 |
 |---|---|
 | `build.py` | 生成九指数总榜、最新模型单页、两时段对比页、9 个单指数页面和每日文字结果 |
-| `.github/workflows/update-dashboard.yml` | GitHub Actions 云端定时构建、提交数据快照并把 `site/` 部署到 GitHub Pages |
+| `local_update.py` | 本机 14:30 快速更新：本地计算盘中估算、上传 `site/` 与快照、触发并等待 Pages 发布 |
+| `.github/workflows/deploy-pages.yml` | 仅发布工作流：把仓库里的 `site/` 上传为 Pages artifact 并部署 |
+| `.github/workflows/update-dashboard.yml` | GitHub Actions 云端 17:00 收盘更新：构建、提交数据快照并部署 `site/`（也支持手动 1430） |
 | `.github/workflows/storage-warning.yml` | 每日检查仓库体积，到 300MB / 700MB 时创建 Issue、指派给仓库主人并通过 GitHub 发送邮件/失败通知 |
 | `publish_github.py` | 早期本机 GitHub API 发布脚本（已停用；Pages 现由 Actions 工作流部署） |
 | `model.py` | 拉数、11 因子计算、两套锚点校准、九指数模型 |
