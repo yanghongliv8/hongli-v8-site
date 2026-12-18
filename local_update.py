@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fast local update for the 14:30 intraday snapshot.
+"""Fast local update for the 14:30 and 17:00 snapshots.
 
-This script is meant to run on the laptop at 14:30:
-1. Build the 14:30 intraday snapshot locally (same model as build.py).
+This script is meant to run on the laptop:
+1. Build the selected snapshot locally (same model as build.py).
 2. Upload the generated site/ directory, slot snapshot and model snapshot.
 3. Dispatch the deploy-only GitHub Actions workflow that publishes site/.
 4. Wait for the deployment and verify the new timestamp is visible.
@@ -28,13 +28,13 @@ import publish_github as gh
 ROOT = Path(__file__).resolve().parent
 BUILD_SCRIPT = ROOT / "build.py"
 SITE_DIR = ROOT / "site"
-SLOT = "1430"
-SLOT_FILE = ROOT / "data" / "slots" / f"{SLOT}.json"
 SNAPSHOT_FILE = ROOT / "data" / "snapshot.json"
 LOG_DIR = ROOT / "logs"
 LOG_FILE = LOG_DIR / "local-update.log"
 DEPLOY_WORKFLOW_PATH = ".github/workflows/deploy-pages.yml"
 CN_TZ = timezone(timedelta(hours=8))
+SLOT_TIMES = {"1430": "14:30", "1700": "17:00"}
+SLOT_KINDS = {"1430": "intraday", "1700": "close"}
 
 
 def now_cn() -> datetime:
@@ -50,11 +50,12 @@ def log(message: str) -> None:
         handle.write(line + "\n")
 
 
-def run_local_build() -> float:
+def run_local_build(slot: str) -> tuple[float, dict[str, Any] | None, bool]:
+    slot_file = ROOT / "data" / "slots" / f"{slot}.json"
     started = time.monotonic()
-    log("开始本地构建 --slot 1430")
+    log(f"开始本地构建 --slot {slot}")
     proc = subprocess.run(
-        [sys.executable, str(BUILD_SCRIPT), "--slot", SLOT],
+        [sys.executable, str(BUILD_SCRIPT), "--slot", slot],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -69,21 +70,27 @@ def run_local_build() -> float:
     if proc.returncode != 0:
         raise RuntimeError(f"build.py 失败（exit {proc.returncode}）")
     if "[SKIP]" in output and "未写入" in output:
+        if slot == "1700":
+            log("官方收盘数据尚未发布或 17:00 快照已存在，本次不写入")
+            return elapsed, None, True
         raise RuntimeError("本地构建未写入 14:30 快照（非交易日或分钟行情不可用）")
-    if not SLOT_FILE.is_file():
-        raise RuntimeError("没有生成 14:30 快照文件")
-    payload = json.loads(SLOT_FILE.read_text(encoding="utf-8"))
-    if payload.get("snapshot_kind") != "intraday":
-        raise RuntimeError(f"14:30 快照类型异常：{payload.get('snapshot_kind')!r}")
+    if not slot_file.is_file():
+        raise RuntimeError(f"没有生成 {slot} 快照文件")
+    payload = json.loads(slot_file.read_text(encoding="utf-8"))
+    expected_kind = SLOT_KINDS[slot]
+    if payload.get("snapshot_kind") != expected_kind:
+        raise RuntimeError(
+            f"{slot} 快照类型异常：{payload.get('snapshot_kind')!r}，应为 {expected_kind}"
+        )
     if payload.get("data_date") != now_cn().date().isoformat():
         raise RuntimeError(
-            f"14:30 数据日期不是今天：{payload.get('data_date')!r}"
+            f"{slot} 数据日期不是今天：{payload.get('data_date')!r}"
         )
     log(
-        f"本地构建完成：{elapsed:.1f} 秒；14:30 快照 generated_at="
+        f"本地构建完成：{elapsed:.1f} 秒；{slot} 快照 generated_at="
         f"{payload.get('generated_at')}，capture_time={payload.get('capture_time')}"
     )
-    return elapsed
+    return elapsed, payload, False
 
 
 def sync_remote_slots(token: str) -> None:
@@ -106,15 +113,16 @@ def sync_remote_slots(token: str) -> None:
         log(f"已同步远端 {slot} 快照到本地")
 
 
-def collect_files() -> list[tuple[str, bytes]]:
+def collect_files(slot: str) -> list[tuple[str, bytes]]:
     if not (SITE_DIR / "index.html").is_file():
         raise RuntimeError("site/index.html 不存在，无法发布")
+    slot_file = ROOT / "data" / "slots" / f"{slot}.json"
     files: list[tuple[str, bytes]] = []
     for path in sorted(p for p in SITE_DIR.rglob("*") if p.is_file()):
         rel = path.relative_to(SITE_DIR).as_posix()
         files.append((f"site/{rel}", path.read_bytes()))
     for path, remote in (
-        (SLOT_FILE, f"data/slots/{SLOT}.json"),
+        (slot_file, f"data/slots/{slot}.json"),
         (SNAPSHOT_FILE, "data/snapshot.json"),
     ):
         if not path.is_file():
@@ -123,7 +131,9 @@ def collect_files() -> list[tuple[str, bytes]]:
     return files
 
 
-def upload_files(token: str, files: list[tuple[str, bytes]]) -> tuple[str, list[str], int]:
+def upload_files(
+    token: str, files: list[tuple[str, bytes]], slot: str
+) -> tuple[str, list[str], int]:
     client = gh.GitHubClient(token)
     repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
     last_error: Exception | None = None
@@ -166,7 +176,7 @@ def upload_files(token: str, files: list[tuple[str, bytes]]) -> tuple[str, list[
         if not entries:
             log("GitHub 仓库已是最新，没有需要上传的文件")
             return head_sha, changed, 0
-        message = f"本地快速更新 {SLOT} {now_cn().strftime('%Y-%m-%d %H:%M')}"
+        message = f"本地快速更新 {slot} {now_cn().strftime('%Y-%m-%d %H:%M')}"
         tree = client.request(
             "POST",
             f"{repo_path}/git/trees",
@@ -278,28 +288,52 @@ def wait_until_visible(marker: str, timeout_seconds: float = 120.0) -> float:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="本地快速更新 14:30 看板")
+    parser = argparse.ArgumentParser(description="本地快速更新红利V6看板快照")
+    parser.add_argument(
+        "--slot",
+        choices=tuple(SLOT_TIMES),
+        default="1430",
+        help="要计算发布的快照时段（默认 1430）",
+    )
     parser.add_argument(
         "--skip-weekend",
         action="store_true",
         help="周末直接跳过（计划任务使用）",
     )
     args = parser.parse_args()
+    slot = args.slot
     started = time.monotonic()
     if args.skip_weekend and now_cn().weekday() >= 5:
-        log("周末休市，跳过本地 14:30 更新")
+        log(f"周末休市，跳过本地 {slot} 更新")
         return 0
     try:
         token = gh.load_token()
         sync_remote_slots(token)
-        build_seconds = run_local_build()
-        payload = json.loads(SLOT_FILE.read_text(encoding="utf-8"))
+        slot_file = ROOT / "data" / "slots" / f"{slot}.json"
+        today = now_cn().date().isoformat()
+        if slot == "1700" and slot_file.is_file():
+            current = json.loads(slot_file.read_text(encoding="utf-8"))
+            if (
+                current.get("snapshot_kind") == "close"
+                and current.get("data_date") == today
+                and not current.get("initialized")
+            ):
+                log("远端 17:00 收盘快照已是今天的官方数据，本次无需重跑")
+                return 0
+        build_seconds, payload, skipped = run_local_build(slot)
+        if skipped:
+            if slot == "1700":
+                log("17:00 官方收盘数据尚未发布，等待后续重试")
+                return 0
+            raise RuntimeError("14:30 分钟快照未写入")
+        if payload is None:
+            raise RuntimeError(f"{slot} 构建没有返回快照数据")
         generated_at = str(payload.get("generated_at", ""))
         marker = generated_at
 
         upload_started = time.monotonic()
-        files = collect_files()
-        commit, changed, retries = upload_files(token, files)
+        files = collect_files(slot)
+        commit, changed, retries = upload_files(token, files, slot)
         upload_seconds = time.monotonic() - upload_started
         log(
             f"上传完成：{upload_seconds:.1f} 秒，{len(changed)} 个文件有变化，"
@@ -312,7 +346,7 @@ def main() -> int:
 
         total = time.monotonic() - started
         log(
-            f"[OK] 本地快速更新完成：总 {total:.1f} 秒 = 构建 {build_seconds:.1f} + "
+            f"[OK] 本地快速更新 {slot} 完成：总 {total:.1f} 秒 = 构建 {build_seconds:.1f} + "
             f"上传 {upload_seconds:.1f} + 部署 {deploy_seconds:.1f} + "
             f"页面可见 {visible_seconds:.1f}；run_id={deploy_run_id}；"
             f"公开页面：{gh.PAGES_URL}compare.html"
