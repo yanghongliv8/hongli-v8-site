@@ -503,15 +503,20 @@ def apply_intraday_snapshot(
 
     def fetch_one(item: tuple[str, str]) -> tuple[str, tuple[float, str] | None, str | None]:
         key, secid = item
-        try:
-            lines = _fetch_minute_bars(secid, day_compact)
-            return key, _minute_close_at(lines, day_iso, target_time), None
-        except Exception as exc:  # noqa: BLE001 - surfaced in the build log
-            return key, None, str(exc)[:180]
+        last_error: Exception | None = None
+        for attempt in range(3):
+            try:
+                lines = _fetch_minute_bars(secid, day_compact)
+                return key, _minute_close_at(lines, day_iso, target_time), None
+            except Exception as exc:  # noqa: BLE001 - surfaced in the build log
+                last_error = exc
+                if attempt < 2:
+                    time.sleep(0.6 * (attempt + 1))
+        return key, None, str(last_error)[:180]
 
     closes: dict[str, tuple[float, str]] = {}
     errors: list[str] = []
-    with ThreadPoolExecutor(max_workers=8) as executor:
+    with ThreadPoolExecutor(max_workers=4) as executor:
         for key, result, error in executor.map(fetch_one, jobs.items()):
             if error is not None:
                 errors.append(f"{key}: {error}")
