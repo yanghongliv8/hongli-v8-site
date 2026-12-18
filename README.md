@@ -14,13 +14,15 @@
 
 如果只想看**九个红利的自建最新模型最新得分**，打开 [latest.html](latest.html)：这个页面只保留最新模型一种模式，不混入作者原榜和双锚点对照。
 
-每日 **14:30** 和 **16:00** 各更新一次；两次结果放在同一页对比：[compare.html](compare.html)（推荐只记这一个链接）。14:30 更新后先出现 14:30 一列，16:00 自动更新后同时显示两列及变化；两列各自标注更新时间、数据日期。云端自动更新由 GitHub Actions 执行，不需要本机开机。
+每日 **14:30** 取盘中估算快照，**17:00** 尝试取当天官方收盘数据（官方数据未发布时在晚间自动重试）；两次结果放在同一页对比：[compare.html](compare.html)（推荐只记这一个链接）。14:30 更新后先出现 14:30 一列，17:00 成功后同时显示两列及变化；两列各自标注更新时间、数据日期和数据类型。云端自动更新由 GitHub Actions 执行，不需要本机开机。
+
+14:30 的快照是**盘中估算**：指数、国债 ETF、USD/CNH 用当天 14:30 的分钟行情，PE 用上一交易日官方 PE 按当日涨跌估算；17:00 的快照用当天官方收盘数据。14:30 不是官方盘中 PE，17:00 官方数据若还没发布会在晚间重试补齐。
 
 当前已通过 GitHub Actions 发布到 GitHub Pages（仓库的 Pages Source 已设为 GitHub Actions）：
 
 - 完整对照版：<https://yanghongliv8.github.io/hongli-v8-site/>
 - 只看最新模型：<https://yanghongliv8.github.io/hongli-v8-site/latest.html>
-- 14:30 / 16:00 对比：<https://yanghongliv8.github.io/hongli-v8-site/compare.html>
+- 14:30 盘中 / 17:00 收盘对比：<https://yanghongliv8.github.io/hongli-v8-site/compare.html>
 
 两版现在是合并的：九指数「最新模型」里的 **931468 直接使用上一版 2026-12-14 详细模型**；主页面增加了「上一版 931468 合并区」，详情页 [detail-931468.html](detail-931468.html) 同时展示 12-09 榜单行（第二张作者截图）和 12-14 详情截图；12-09 作者原榜里的 931468 仍保留作者原值。
 
@@ -119,7 +121,7 @@
 
 - 主页面默认打开作者原榜（2026-12-09）；点「最新模型」可看 2026-12-17 的自建模型结果。
 - 只看 2026-12-17 最新自建模型：打开 [latest.html](latest.html)（9 只、单模式、不含作者原榜）。
-- 14:30 / 16:00 两时段对比：打开 [compare.html](compare.html)。
+- 14:30 盘中 / 17:00 收盘对比：打开 [compare.html](compare.html)。
 - 931468 的单指数最新结果：综合值博率评分、三个维度分位与综合分位见 [detail-931468.html](detail-931468.html) 或 [daily_report.md](daily_report.md)。
 - 截至 2026-12-17 的最新模型排序与分值：见 [index.html](index.html) 的「最新模型」页签。
 - 当前 9 只指数最新模型的综合评分历史分位从高到低为：932315 → 931468 → 932422 → 000922 → H30269 → H50040 → 000015 → 930955 → 931446（该排序会随每日数据更新）。
@@ -160,24 +162,26 @@
 & "C:\Users\sugarsweet\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" "C:\Users\sugarsweet\Documents\deepseek-harness\default-workspace\hongli_v6\build.py" --offline
 ```
 
-保存定时时间点快照（定时任务使用；首次搭建可用 `--init-slots` 生成两个初始化快照）：
+保存定时时间点快照（首次搭建可用 `--init-slots` 生成两个初始化快照）：
 
 ```powershell
-...\python.exe "...\hongli_v6\build.py" --slot 1430
-...\python.exe "...\hongli_v6\build.py" --slot 1600
+...\python.exe "...\hongli_v6\build.py" --slot 1430   # 14:30 盘中：联网抓分钟行情并估算 PE
+...\python.exe "...\hongli_v6\build.py" --slot 1700   # 17:00 收盘：官方日频数据
 ```
+
+`--slot 1430` 需要联网读取分钟行情，`--offline` 模式下不会写入 14:30 快照。
 
 运行后更新：
 
 - `index.html`：九只指数总榜（默认作者原榜，可切换最新模型、筛选、排序）；
 - `latest.html`：只显示最新模型的九指数得分（单模式，无作者原榜对照）；
-- `compare.html`：把当天最近一次 14:30 与 16:00 快照并排对比（从 `data/slots/` 读取；没有同时段同日数据时标注“待更新”或“无记录”）；
+- `compare.html`：把当天最近一次 14:30 盘中估算与 17:00 收盘快照并排对比（从 `data/slots/` 读取；没有同时段同日数据时标注“待更新”或“无记录”）；
 - `detail-931468.html`：931468 完整单指数详情（12-14 锚点）；
 - `detail-{code}.html`：另外 8 只指数的单指数拆解页；
 - `site/`：可直接上传到静态托管平台的发布目录（云端工作流会把它部署到 GitHub Pages）；
 - `daily_report.md`：931468 详情 + 九指数总榜的文字结果；
 - `data/snapshot.json`：包含详情、九指数列表与校准参数；
-- `data/slots/1430.json`、`data/slots/1600.json`：两个定时时间点的最近一次快照数据；
+- `data/slots/1430.json`（盘中估算）、`data/slots/1700.json`（收盘数据）：两个定时时间点的最近一次快照数据；
 - `data/*.json`：22 个原始数据源缓存。
 
 默认会先联网更新数据；某个数据源失败时回退到缓存，并在页面页脚说明哪些源走了缓存。东方财富接口对 Python urllib 可能主动断开，因此代码带有系统 `curl` 回退。抓取到的新数据会和已有缓存合并，避免接口只返回近期窗口时丢失历史。要安装依赖到其它机器，`pip install -r requirements.txt`。
@@ -186,15 +190,17 @@
 
 ### 自动更新：GitHub Actions 云端（无需本机开机）
 
-每日 **14:30** 和 **16:00**（Asia/Shanghai）由 GitHub Actions 在 GitHub 托管的 `ubuntu-latest` 上运行 `.github/workflows/update-dashboard.yml`：
+每日 **14:30** 取盘中估算快照，**17:00** 取当天官方收盘数据；由 GitHub Actions 在 GitHub 托管的 `ubuntu-latest` 上运行 `.github/workflows/update-dashboard.yml`：
 
-- 定时表达式为 UTC：`30 6 * * *`（14:30）和 `0 8 * * *`（16:00）；GitHub 的定时任务可能延迟几分钟开始。
-- 工作流依次：检出仓库 → 安装 `requirements.txt` → 按时间点运行 `python build.py --slot 1430` 或 `--slot 1600` → 把 `data/` 中的缓存、快照与 `data/slots/` 提交回 `main` → 上传 `site/` 为 Pages artifact → 用 `actions/deploy-pages` 发布。
+- 定时表达式为 UTC：`30 6 * * *`（14:30 盘中估算）、`0 9 * * *`（17:00 收盘）；另有 `30 10 * * *`（18:30）、`0 12 * * *`（20:00）、`0 13 * * *`（21:00）、`0 14 * * *`（22:00）收盘数据重试。GitHub 的免费定时任务可能延后几十分钟甚至一小时启动。
+- 工作流依次：检出仓库 → 安装 `requirements.txt` → 按时间点运行 `python build.py --slot 1430` 或 `--slot 1700` → 把 `data/` 中的缓存、快照与 `data/slots/` 提交回 `main` → 上传 `site/` 为 Pages artifact → 用 `actions/deploy-pages` 发布。
 - 源码、模板、22 个数据源缓存（约 20MB）和快照都在 `yanghongliv8/hongli-v8-site` 仓库中；GitHub Pages 的 Source 已切换为 **GitHub Actions**，公开链接保持不变。
-- 14:30 的快照写进 `data/slots/1430.json`，16:00 写进 `data/slots/1600.json`；`compare.html` 只把同一天两个时段并排显示。14:30 当天 16:00 尚未更新时会显示“16:00 待更新”；16:00 成功后两列齐备。若某天 14:30 没跑成功，16:00 页面会标“14:30 无记录”，不会补造。
-- 如果某次云端运行失败，Pages 会保留上一次成功版本；GitHub 不会自动补造缺失快照。可在仓库 **Actions → 云端更新红利V6看板 → Run workflow** 手动补跑并选择时间点。
-- 手动运行还有 `initialize` 选项，用于首次搭建或测试时重新生成 14:30 与 16:00 两个初始化快照；日常运行不需要勾选。
-- 本机原有的 14:30 / 16:00 两个 DSH 定时任务已暂停；笔记本可以关机，已发布页面仍可打开。`publish_github.py` 是早期的本机推送脚本，仅保留作历史参考；GitHub Pages 现在只由 Actions 工作流部署，云端不需要本机保存的 GitHub token。
+- **14:30 盘中估算**：`build.py --slot 1430` 用东方财富 1 分钟行情取当天 14:30（或之前最近一分钟）的 9 只指数、沪深 300、511260 和 USD/CNH 价格；PE 用上一交易日官方 PE × 该指数 14:30 相对上一交易日收盘的涨跌幅估算。即使 GitHub 延后到 15 点后才跑，也取 14:30 的分钟数据，不会变成 15 点的价格；快照写入 `data/slots/1430.json`，标记 `snapshot_kind=intraday`、`capture_time=14:30`、`pe_estimated=true`。非交易日或分钟行情不可用时跳过 14:30 快照，不造假。
+- **17:00 收盘数据**：`build.py --slot 1700` 使用官方日频收盘数据，写入 `data/slots/1700.json`，标记 `snapshot_kind=close`。只有当天数据日期已是今天才写入；17:00 数据尚未发布时先跳过，由 18:30、20:00、21:00、22:00 的云端定时重试，等发布后更新；当天快照已写入后，后续重试不会重复覆盖更新时间。
+- `compare.html` 只把同一天两个时段并排显示；14:30 是盘中估算，17:00 是收盘数据。两列类型分别标为“盘中估算 · PE为估算”和“收盘数据”。14:30 或 17:00 缺失时页面会显示对应“待更新/无记录”，不补造；17:00 缺失时提示晚间会自动重试。
+- 如果某次云端运行失败，Pages 会保留上一次成功版本。可在仓库 **Actions → 云端更新红利V6看板 → Run workflow** 手动补跑并选择 `1430` 或 `1700`。
+- 手动运行还有 `initialize` 选项，用于首次搭建或测试时重新生成 14:30 与 17:00 两个初始化快照；日常运行不需要勾选。
+- 本机原有的两个 DSH 定时任务已暂停；笔记本可以关机，已发布页面仍可打开。`publish_github.py` 是早期的本机推送脚本，仅保留作历史参考；GitHub Pages 现在只由 Actions 工作流部署，云端不需要本机保存的 GitHub token。
 - 云端测试运行（2026-12-17 22:51）确认 22/22 个数据源实时读取成功，并成功提交数据、部署 Pages。以后若个别数据源失败，程序会回退到仓库缓存并把来源写入页脚，不会编造数据。
 
 ### 体积预警与邮件提醒
@@ -213,7 +219,7 @@
 - 每次运行 `build.py` 会同步生成 `site/` 目录，里面只有：
   - `index.html`（完整对照版）
   - `latest.html`（只看最新模型）
-  - `compare.html`（14:30 / 16:00 两时段对比）
+  - `compare.html`（14:30 盘中估算 / 17:00 收盘数据对比）
   - 9 个 `detail-*.html`
   - `reference/` 里的 4 张作者截图；
 - **上传时选 `site/` 目录里的内容**（或整个 `site/` 目录），不要上传整个 `hongli_v6/`，后者包含源码、缓存、模板和原始文章素材。
@@ -237,7 +243,7 @@ GitHub Pages 只负责展示上传的静态文件；当前已改用 GitHub Actio
 & "C:\Users\sugarsweet\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" "C:\Users\sugarsweet\Documents\deepseek-harness\default-workspace\hongli_v6\test_model.py"
 ```
 
-测试覆盖：三维度权重和、1128 样本、2026-12-14 锚点原始分/历史分位、9 只指数作者原榜顺序、榜单作者数值与配置一致、双模式 HTML、单模式最新页（9 张卡、无作者原榜模式/页签）、时段对比页（两时段并排、初始化/待更新标注、桌面表格与手机卡片）、分数段图例与操作策略标签、8 个单指数拆解页、931468 在榜单里使用详情校准、两版合并区与 12-09 第二张截图说明、类别统计、22 个数据源与合并缓存函数（共 17 项，当前全部通过）。
+测试覆盖：三维度权重和、1128 样本、2026-12-14 锚点原始分/历史分位、9 只指数作者原榜顺序、榜单作者数值与配置一致、双模式 HTML、单模式最新页（9 张卡、无作者原榜模式/页签）、14:30 盘中估算 / 17:00 收盘对比页（两时段并排、初始化/待更新标注、桌面表格与手机卡片）、14:30 分钟行情取时点逻辑、盘中快照元数据、分数段图例与操作策略标签、8 个单指数拆解页、931468 在榜单里使用详情校准、两版合并区与 12-09 第二张截图说明、类别统计、22 个数据源与合并缓存函数（共 19 项，当前全部通过）。
 
 ## 文件
 
@@ -250,23 +256,23 @@ GitHub Pages 只负责展示上传的静态文件；当前已改用 GitHub Actio
 | `model.py` | 拉数、11 因子计算、两套锚点校准、九指数模型 |
 | `list_template.html` | 九指数总榜模板（筛选/排序/模式切换，CSS/JS 内联） |
 | `latest_template.html` | 只看最新模型的单模式页面模板（无作者原榜页签） |
-| `compare_template.html` | 14:30 / 16:00 两时段对比页模板（桌面表格 + 手机卡片，CSS 内联） |
+| `compare_template.html` | 14:30 盘中估算 / 17:00 收盘对比页模板（桌面表格 + 手机卡片，CSS 内联） |
 | `template.html` | 931468 完整详情模板 |
 | `detail_proxy_template.html` | 其余 8 只指数的单指数拆解模板 |
 | `config.json` | 指数、锚点、2026-12-09 原榜九行数值、阻尼系数等 |
-| `data/` | 22 个数据源缓存、`snapshot.json`、`slots/1430.json` 与 `slots/1600.json` 时间点快照 |
+| `data/` | 22 个数据源缓存、`snapshot.json`、`slots/1430.json`（盘中估算）与 `slots/1700.json`（收盘数据）时间点快照 |
 | `reference/author_2026-12-14.jpg` | 931468 单指数原截图 |
 | `reference/author_list_2026-12-09_*.jpg` | 九指数原榜截图（表头、前 4 只、后 5 只） |
 | `index.html` | 生成的九指数总榜 |
 | `latest.html` | 生成的「九个红利指数 · 最新模型得分」单模式页 |
-| `compare.html` | 生成的 14:30 / 16:00 两时段对比页（单一入口） |
+| `compare.html` | 生成的 14:30 盘中估算 / 17:00 收盘对比页（单一入口） |
 | `detail-931468.html` | 生成的 931468 完整详情 |
 | `detail-932315.html` 等 | 生成的另外 8 只指数详情 |
 | `site/` | 静态发布目录：仅含页面与 4 张引用图，可直接整体上传；每次构建自动同步 |
 | `preview.png` / `preview-latest.png` / `preview-merged.png` | 九指数总榜桌面截图：作者原榜 / 最新模型 / 含两版合并区的最新模型 |
 | `preview-mobile.png` | 九指数总榜 390px 移动端截图 |
 | `preview-latest-only.png` / `preview-latest-only-mobile.png` | 单模式最新模型页桌面 / 390px 移动端截图 |
-| `preview-compare.png` / `preview-compare-mobile.png` | 14:30 / 16:00 两时段对比页桌面 / 390px 移动端截图 |
+| `preview-compare.png` / `preview-compare-mobile.png` | 14:30 盘中估算 / 17:00 收盘对比页桌面 / 390px 移动端截图 |
 | `preview-detail-931468.png` / `preview-detail-932315.png` | 单指数详情示例截图 |
 | `daily_report.md` | 生成的每日结果 |
 | `test_model.py` | 离线测试 |

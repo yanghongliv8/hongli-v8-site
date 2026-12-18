@@ -36,8 +36,9 @@ SITE_REFERENCE_FILES = (
 )
 SLOT_TIMES = {
     "1430": "14:30",
-    "1600": "16:00",
+    "1700": "17:00",
 }
+SLOT_ORDER = ("1430", "1700")
 
 DIM_ORDER = ("valuation", "macro", "technical")
 FAMILY_ORDER = (
@@ -956,6 +957,19 @@ def build_report(bundle: dict[str, Any], config: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _slot_kind_label(snapshot: dict[str, Any], *, short: bool = False) -> str:
+    kind = str(snapshot.get("snapshot_kind") or "")
+    if kind == "init" or snapshot.get("initialized"):
+        return "初始化快照"
+    if kind == "intraday":
+        if short:
+            return "盘中估算"
+        return "盘中估算 · PE为估算"
+    if kind == "close":
+        return "收盘数据"
+    return ""
+
+
 def _slot_snapshot_payload(
     bundle: dict[str, Any],
     slot: str,
@@ -981,12 +995,22 @@ def _slot_snapshot_payload(
                 "overall_pct": float(latest["overall_pct"]),
             }
         )
+    kind = "init" if init else str(bundle.get("capture_kind") or "close")
+    intraday = bundle.get("intraday") or {}
+    capture_time = (
+        str(intraday.get("time"))
+        if kind == "intraday" and intraday.get("available")
+        else None
+    )
     return {
         "slot": slot,
         "slot_time": SLOT_TIMES[slot],
         "generated_at": str(bundle["generated_at"]),
         "data_date": str(bundle["list"]["latest_date"]),
         "initialized": bool(init),
+        "snapshot_kind": kind,
+        "capture_time": capture_time,
+        "pe_estimated": bool(kind == "intraday" and intraday.get("pe_estimated")),
         "entries": entries,
     }
 
@@ -1042,7 +1066,8 @@ def _slot_summary_html(
     active: dict[str, dict[str, Any]],
 ) -> str:
     cards = []
-    for slot, slot_time in SLOT_TIMES.items():
+    for slot in SLOT_ORDER:
+        slot_time = SLOT_TIMES[slot]
         snap = snapshots.get(slot)
         if snap is None:
             state = "is-empty"
@@ -1056,11 +1081,23 @@ def _slot_summary_html(
                 f"更新于 <b>{html.escape(str(snap.get('generated_at', '')))}</b>"
                 f"<br>数据日期 <b>{html.escape(str(snap.get('data_date', '')))}</b>"
             )
-            foot = (
-                '<span class="init-tag">初始化快照</span>'
-                if snap.get("initialized")
-                else ""
-            )
+            if snap.get("capture_time"):
+                meta += (
+                    f"<br>盘中时点 <b>"
+                    f"{html.escape(str(snap.get('capture_time')))}"
+                    f"</b>"
+                )
+            kind = str(snap.get("snapshot_kind") or "")
+            if snap.get("initialized") or kind == "init":
+                foot = '<span class="init-tag">初始化快照</span>'
+            else:
+                label = _slot_kind_label(snap, short=False)
+                foot = (
+                    f'<span class="slot-kind-tag slot-kind-tag--{html.escape(kind)}">'
+                    f"{html.escape(label)}</span>"
+                    if label
+                    else ""
+                )
         else:
             state = "is-pending"
             status = "今日待更新"
@@ -1091,35 +1128,36 @@ def _compare_notices_html(
     if not active:
         notices.append(
             '<div class="notice notice--warn"><strong>暂无数据：</strong>'
-            "还没有可用的时间点快照；任务会在每天 14:30 和 16:00 生成。</div>"
+            "还没有可用的时间点快照；任务会在每天 14:30 和 17:00 生成。</div>"
         )
         return "\n".join(notices)
     if any(item.get("initialized") for item in active.values()):
         notices.append(
             '<div class="notice"><strong>初始化快照：</strong>'
-            "当前包含首次正式定时更新前的预览数据；之后每天 14:30 / 16:00 会自动替换。</div>"
+            "当前包含首次正式定时更新前的预览数据；之后每天 14:30 / 17:00 会自动替换。</div>"
         )
     missing_1430 = "1430" not in active
-    missing_1600 = "1600" not in active
-    if missing_1430 and missing_1600:
+    missing_1700 = "1700" not in active
+    if missing_1430 and missing_1700:
         pass
-    elif missing_1600:
+    elif missing_1700:
         notices.append(
-            '<div class="notice notice--warn"><strong>16:00 待更新：</strong>'
-            "今日 16:00 尚未生成；16:00 自动更新后，本页会同时显示两个时段的对比。</div>"
+            '<div class="notice notice--warn"><strong>17:00 收盘数据待更新：</strong>'
+            "今日 17:00 官方收盘数据尚未发布或快照还没生成；数据发布后晚间会自动重试，"
+            "补齐后本页会同时显示两个时段的对比。</div>"
         )
     elif missing_1430:
         notices.append(
             '<div class="notice notice--warn"><strong>14:30 无记录：</strong>'
-            "今日 14:30 没有可用快照；当前只显示 16:00 结果。</div>"
+            "今日 14:30 没有可用快照（可能非交易日或分钟行情不可用）；当前只显示 17:00 结果。</div>"
         )
-    if not missing_1430 and not missing_1600:
+    if not missing_1430 and not missing_1700:
         date_1430 = str(active["1430"].get("data_date", ""))
-        date_1600 = str(active["1600"].get("data_date", ""))
-        if date_1430 != date_1600:
+        date_1700 = str(active["1700"].get("data_date", ""))
+        if date_1430 != date_1700:
             notices.append(
                 '<div class="notice"><strong>数据日期不同：</strong>'
-                f"14:30 为 {html.escape(date_1430)}，16:00 为 {html.escape(date_1600)}；"
+                f"14:30 为 {html.escape(date_1430)}，17:00 为 {html.escape(date_1700)}；"
                 "请以各自标注为准。</div>"
             )
     return "\n".join(notices)
@@ -1139,7 +1177,7 @@ def _delta_cell(value: float, suffix: str = "") -> str:
 
 
 def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
-    slots = [slot for slot in ("1430", "1600") if slot in active]
+    slots = [slot for slot in SLOT_ORDER if slot in active]
     if not slots:
         return '<div class="empty-compare">还没有可对比的数据。</div>'
     primary = active[slots[-1]]
@@ -1159,14 +1197,16 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
     groups = []
     for slot in slots:
         snap = active[slot]
+        kind_label = _slot_kind_label(snap, short=True)
+        kind_prefix = f"{html.escape(kind_label)} · " if kind_label else ""
         groups.append(
             f'<th colspan="5" class="slot-head slot-head--{slot}">'
             f"{html.escape(str(snap.get('slot_time', SLOT_TIMES[slot])))} 更新"
-            f"<span>更新 {html.escape(str(snap.get('generated_at', '')))}"
+            f"<span>{kind_prefix}更新 {html.escape(str(snap.get('generated_at', '')))}"
             f" · 数据 {html.escape(str(snap.get('data_date', '')))}</span></th>"
         )
     delta_head = (
-        '<th colspan="2" rowspan="2" class="delta-head">16:00 − 14:30'
+        f'<th colspan="2" rowspan="2" class="delta-head">{SLOT_TIMES["1700"]} − {SLOT_TIMES["1430"]}'
         "<span>综合分 / 综合分位</span></th>"
         if both
         else ""
@@ -1200,7 +1240,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
             )
         if both:
             old = by_slot["1430"].get(code)
-            new = by_slot["1600"].get(code)
+            new = by_slot["1700"].get(code)
             if old and new:
                 cells.append(
                     _delta_cell(
@@ -1263,7 +1303,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
                     cells.append(f'<div class="m-cell m-val">{text}</div>')
             if both:
                 if len(values) == 2:
-                    delta = values["1600"] - values["1430"]
+                    delta = values["1700"] - values["1430"]
                     suffix = ""
                     if is_pct:
                         delta *= 100.0
@@ -1291,7 +1331,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
     return (
         '<div class="desktop-compare">'
         '<div class="table-wrap">'
-        '<table class="compare-table" aria-label="14:30 与 16:00 九只指数对比">'
+        f'<table class="compare-table" aria-label="{SLOT_TIMES["1430"]} 与 {SLOT_TIMES["1700"]} 九只指数对比">'
         "<thead>"
         '<tr><th rowspan="2" class="col-index">指数</th>'
         f"{''.join(groups)}{delta_head}</tr>"
@@ -1299,7 +1339,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
         "</thead>"
         f"<tbody>{''.join(body_rows)}</tbody>"
         "</table></div>"
-        '<div class="table-foot">综合分变化 = 16:00 − 14:30；综合分位变化单位为百分点（pp）。'
+        f'<div class="table-foot">综合分变化 = {SLOT_TIMES["1700"]} − {SLOT_TIMES["1430"]}；综合分位变化单位为百分点（pp）。'
         "只有同一天两个时段都有快照时才显示两列和变化。</div>"
         "</div>"
         f'<div class="mobile-compare">{"".join(mobile_cards)}</div>'
@@ -1316,7 +1356,7 @@ def render_compare_html(
     compare_date, active = _compare_context(snapshots)
     template = COMPARE_TEMPLATE_PATH.read_text(encoding="utf-8")
     replacements = {
-        "%%PAGE_TITLE%%": "14:30 / 16:00 时段对比 · 红利V6九指数最新模型",
+        "%%PAGE_TITLE%%": "14:30 盘中 / 17:00 收盘对比 · 红利V6九指数最新模型",
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%COMPARE_DATE%%": html.escape(compare_date or "—"),
         "%%COMPARE_NOTICES%%": _compare_notices_html(active),
@@ -1358,7 +1398,7 @@ def main() -> int:
     parser.add_argument(
         "--slot",
         choices=tuple(SLOT_TIMES),
-        help="把本次构建保存为该定时时间点的快照（14:30 或 16:00）。",
+        help="把本次构建保存为该定时时间点的快照（14:30 盘中估算或 17:00 收盘数据）。",
     )
     parser.add_argument(
         "--init-slots",
@@ -1367,9 +1407,16 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    slot_written = False
+    slot_skip_reason = ""
     try:
         config = model.load_config()
-        bundle = model.prepare_model(config, offline=args.offline)
+        intraday_requested = args.slot == "1430" and not args.init_slots
+        bundle = model.prepare_model(
+            config,
+            offline=args.offline,
+            intraday_at="14:30" if intraday_requested else None,
+        )
         detail_page, all_match = render_detail_html(bundle, config)
         list_page = render_list_html(bundle, config)
         latest_page = render_latest_html(bundle, config)
@@ -1379,10 +1426,40 @@ def main() -> int:
             if not entry["use_detail"]
         }
         if args.init_slots:
-            for slot in SLOT_TIMES:
+            for slot in SLOT_ORDER:
                 _write_slot_snapshot(bundle, slot, init=True)
         elif args.slot:
-            _write_slot_snapshot(bundle, args.slot, init=False)
+            today = model.now_cn().date().isoformat()
+            if args.slot == "1430":
+                intraday = bundle.get("intraday") or {}
+                if intraday.get("available"):
+                    _write_slot_snapshot(bundle, "1430", init=False)
+                    slot_written = True
+                else:
+                    slot_skip_reason = (
+                        "今日 14:30 分钟行情不可用："
+                        f"{intraday.get('reason', '未知原因')}"
+                    )
+            elif args.slot == "1700":
+                latest_date = str(bundle["list"]["latest_date"])
+                existing = _load_slot_snapshots().get("1700")
+                if latest_date != today:
+                    slot_skip_reason = (
+                        "今日官方收盘数据尚未齐："
+                        f"当前数据日期 {latest_date}"
+                    )
+                elif (
+                    existing is not None
+                    and not existing.get("initialized")
+                    and str(existing.get("data_date", "")) == today
+                ):
+                    slot_skip_reason = (
+                        "今日 17:00 收盘快照已存在："
+                        f"更新于 {existing.get('generated_at', '')}"
+                    )
+                else:
+                    _write_slot_snapshot(bundle, "1700", init=False)
+                    slot_written = True
         compare_page = render_compare_html(bundle, config)
     except Exception as exc:
         print(f"[ERROR] {exc}")
@@ -1416,6 +1493,8 @@ def main() -> int:
             "anchor_sample_start": bundle["calibration"]["anchor_sample_start"],
         },
         "fetch": bundle["fetch"],
+        "capture_kind": bundle.get("capture_kind"),
+        "intraday": bundle.get("intraday"),
         "author_display": config["author_display"],
         "generated_at": bundle["generated_at"],
     }
@@ -1456,9 +1535,12 @@ def main() -> int:
     if args.offline:
         print("[MODE] offline")
     if args.init_slots:
-        print("[OK] 时间点快照：已初始化 14:30 与 16:00")
+        print("[OK] 时间点快照：已初始化 14:30 与 17:00")
     elif args.slot:
-        print(f"[OK] 时间点快照：已更新 {args.slot}（{SLOT_TIMES[args.slot]}）")
+        if slot_written:
+            print(f"[OK] 时间点快照：已更新 {args.slot}（{SLOT_TIMES[args.slot]}）")
+        else:
+            print(f"[SKIP] {slot_skip_reason}；未写入 {args.slot} 快照")
     return 0
 
 

@@ -23,6 +23,7 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -42,6 +43,26 @@ UA = (
     "AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/131.0.0.0 Safari/537.36"
 )
+
+# Eastmoney secids used for minute-level intraday snapshots.  The CSI
+# official PE feed is daily (published after the close), so intraday PE is
+# estimated from the previous official PE scaled by the intraday index move.
+INTRADAY_SECIDS = {
+    "000015": "1.000015",
+    "000922": "1.000922",
+    "000300": "1.000300",
+    "930955": "2.930955",
+    "931446": "2.931446",
+    "931468": "2.931468",
+    "932315": "2.932315",
+    "932422": "2.932422",
+    "H30269": "2.H30269",
+    "H50040": "2.H50040",
+}
+INTRADAY_KLINE_SECIDS = {
+    "kline_511260": "1.511260",
+    "kline_usdcnh": "133.USDCNH",
+}
 
 
 @dataclass(frozen=True)
@@ -344,6 +365,246 @@ def load_sources(
         "fetched_at": now_cn().strftime("%Y-%m-%d %H:%M"),
     }
     return results, fetch_info
+
+
+def _intraday_minute_url(secid: str, day_compact: str) -> str:
+    return (
+        "https://push2his.eastmoney.com/api/qt/stock/kline/get"
+        f"?secid={secid}&fields1=f1,f2,f3,f4,f5,f6"
+        "&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61"
+        f"&klt=1&fqt=1&beg={day_compact}&end={day_compact}&lmt=1000"
+    )
+
+
+def _fetch_minute_bars(secid: str, day_compact: str, timeout: float = 20.0) -> list[str]:
+    data = _fetch(
+        _intraday_minute_url(secid, day_compact),
+        "https://quote.eastmoney.com/",
+        timeout,
+    )
+    payload = data.get("data")
+    lines = payload.get("klines") if isinstance(payload, dict) else None
+    if not isinstance(lines, list) or not lines:
+        raise ValueError("分钟行情为空")
+    return [str(line) for line in lines]
+
+
+def _minute_close_at(
+    lines: list[str], day_iso: str, target_time: str
+) -> tuple[float, str]:
+    best_time: str | None = None
+    best_close: float | None = None
+    for line in lines:
+        parts = line.split(",")
+        if len(parts) < 3 or " " not in parts[0]:
+            continue
+        day_part, time_part = parts[0].split(" ", 1)
+        if day_part != day_iso or time_part > target_time:
+            continue
+        try:
+            close = float(parts[2])
+        except ValueError:
+            continue
+        if not math.isfinite(close) or close <= 0:
+            continue
+        if best_time is None or time_part >= best_time:
+            best_time = time_part
+            best_close = close
+    if best_time is None or best_close is None:
+        raise ValueError(f"缺少 {day_iso} {target_time} 之前的分钟行情")
+    return best_close, best_time
+
+
+def _rows_before_day(rows: list[dict[str, Any]], day_compact: str) -> list[dict[str, Any]]:
+    return [
+        item
+        for item in rows
+        if isinstance(item, dict) and str(item.get("tradeDate", "")) < day_compact
+    ]
+
+
+def _last_float_row(
+    rows: list[dict[str, Any]], field: str, label: str
+) -> tuple[float, str]:
+    for item in reversed(rows):
+        value = item.get(field)
+        if value in (None, ""):
+            continue
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(number) or number <= 0:
+            continue
+        return number, str(item.get("tradeDate", ""))
+    raise ValueError(f"没有可用的{label}历史值")
+
+
+def _intraday_unavailable(reason: str, target_time: str) -> dict[str, Any]:
+    return {
+        "available": False,
+        "reason": reason,
+        "time": target_time,
+        "pe_estimated": False,
+    }
+
+
+def apply_intraday_snapshot(
+    raw: dict[str, dict[str, Any]],
+    config: dict[str, Any],
+    target_time: str = "14:30",
+) -> dict[str, Any]:
+    """Append a synthetic intraday day to daily raw data.
+
+    Index, ETF and FX prices come from Eastmoney 1-minute bars at or before
+    ``target_time``.  CSI does not publish official PE intraday, so PE is
+    estimated from the previous official daily PE scaled by the index move.
+    The daily cache files are never modified by this function.
+    """
+    now = now_cn()
+    day_iso = now.date().isoformat()
+    day_compact = now.strftime("%Y%m%d")
+    if now.strftime("%H:%M") < target_time:
+        return _intraday_unavailable(
+            f"当前北京时间 {now.strftime('%H:%M')} 还没到 {target_time}", target_time
+        )
+
+    codes: list[str] = []
+    for meta in config.get("list_indices", []):
+        code = str(meta.get("code", ""))
+        if code and code not in codes:
+            codes.append(code)
+    benchmark = str((config.get("benchmark") or {}).get("code") or "000300")
+    if benchmark not in codes:
+        codes.append(benchmark)
+    missing_mapping = [code for code in codes if code not in INTRADAY_SECIDS]
+    if missing_mapping:
+        return _intraday_unavailable(
+            f"没有盘中行情代码映射：{', '.join(missing_mapping)}", target_time
+        )
+
+    jobs: dict[str, str] = {
+        f"index_{code}": INTRADAY_SECIDS[code] for code in codes
+    }
+    jobs.update(INTRADAY_KLINE_SECIDS)
+
+    def fetch_one(item: tuple[str, str]) -> tuple[str, tuple[float, str] | None, str | None]:
+        key, secid = item
+        try:
+            lines = _fetch_minute_bars(secid, day_compact)
+            return key, _minute_close_at(lines, day_iso, target_time), None
+        except Exception as exc:  # noqa: BLE001 - surfaced in the build log
+            return key, None, str(exc)[:180]
+
+    closes: dict[str, tuple[float, str]] = {}
+    errors: list[str] = []
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        for key, result, error in executor.map(fetch_one, jobs.items()):
+            if error is not None:
+                errors.append(f"{key}: {error}")
+            elif result is not None:
+                closes[key] = result
+    if errors:
+        return _intraday_unavailable(
+            "当日分钟行情不完整：" + "；".join(errors[:3]), target_time
+        )
+
+    index_plans: list[dict[str, Any]] = []
+    for code in codes:
+        index_key = f"index_{code}"
+        pe_key = f"pe_{code}"
+        try:
+            index_payload = raw[index_key].get("data")
+            pe_payload = raw[pe_key].get("data")
+            if not isinstance(index_payload, list) or not isinstance(pe_payload, list):
+                raise ValueError("日频行情结构异常")
+            index_before = _rows_before_day(index_payload, day_compact)
+            pe_before = _rows_before_day(pe_payload, day_compact)
+            prev_close, _ = _last_float_row(index_before, "close", f"{code} 指数")
+            prev_pe, _ = _last_float_row(pe_before, "peg", f"{code} PE")
+            price, minute_time = closes[index_key]
+            estimated_pe = prev_pe * price / prev_close
+            if not math.isfinite(estimated_pe) or estimated_pe <= 0:
+                raise ValueError("估算 PE 非正")
+        except Exception as exc:  # noqa: BLE001 - surfaced in the build log
+            return _intraday_unavailable(
+                f"{code} 的盘中估值无法构建：{str(exc)[:160]}", target_time
+            )
+        index_plans.append(
+            {
+                "code": code,
+                "index_key": index_key,
+                "pe_key": pe_key,
+                "index_before": index_before,
+                "pe_before": pe_before,
+                "price": price,
+                "estimated_pe": estimated_pe,
+                "minute_time": minute_time,
+                "prev_close": prev_close,
+                "prev_pe": prev_pe,
+            }
+        )
+
+    kline_plans: list[tuple[str, list[str]]] = []
+    for key in INTRADAY_KLINE_SECIDS:
+        try:
+            payload = raw[key].get("data")
+            lines = payload.get("klines") if isinstance(payload, dict) else None
+            if not isinstance(lines, list) or not lines:
+                raise ValueError("日频 K 线为空")
+            price, minute_time = closes[key]
+            kept = [
+                str(line)
+                for line in lines
+                if str(line).split(",", 1)[0] < day_iso
+            ]
+            synthetic = (
+                f"{day_iso},{price},{price},{price},{price},"
+                "0,0.000,0.00,0.00,0.000,0.00"
+            )
+            kline_plans.append((key, kept + [synthetic]))
+            closes[key] = (price, minute_time)
+        except Exception as exc:  # noqa: BLE001 - surfaced in the build log
+            return _intraday_unavailable(
+                f"{key} 的盘中行情无法构建：{str(exc)[:160]}", target_time
+            )
+
+    for plan in index_plans:
+        code = plan["code"]
+        raw[plan["index_key"]]["data"] = plan["index_before"] + [
+            {
+                "tradeDate": day_compact,
+                "close": plan["price"],
+                "open": plan["price"],
+                "high": plan["price"],
+                "low": plan["price"],
+                "intraday": True,
+            }
+        ]
+        raw[plan["pe_key"]]["data"] = plan["pe_before"] + [
+            {
+                "tradeDate": day_compact,
+                "peg": plan["estimated_pe"],
+                "intraday": True,
+            }
+        ]
+    for key, lines in kline_plans:
+        raw[key]["data"]["klines"] = lines
+
+    return {
+        "available": True,
+        "date": day_iso,
+        "time": target_time,
+        "pe_estimated": True,
+        "price_source": "东方财富1分钟行情",
+        "valuation_source": "中证日频PE（上一交易日）按盘中涨跌估算",
+        "minute_times": {
+            plan["code"]: plan["minute_time"] for plan in index_plans
+        },
+        "estimated_pe": {
+            plan["code"]: round(plan["estimated_pe"], 4) for plan in index_plans
+        },
+    }
 
 
 def _kline_series(source: dict[str, Any]) -> pd.Series:
@@ -896,10 +1157,26 @@ def build_list(
 
 
 def prepare_model(
-    config: dict[str, Any] | None = None, offline: bool = False
+    config: dict[str, Any] | None = None,
+    offline: bool = False,
+    intraday_at: str | None = None,
 ) -> dict[str, Any]:
     config = config or load_config()
     raw, fetch_info = load_sources(offline=offline, config=config)
+    intraday_info: dict[str, Any] | None = None
+    if intraday_at:
+        if offline:
+            intraday_info = _intraday_unavailable(
+                "离线模式不抓取分钟行情", intraday_at
+            )
+        else:
+            intraday_info = apply_intraday_snapshot(raw, config, intraday_at)
+        fetch_info["intraday"] = {
+            "available": bool(intraday_info.get("available")),
+            "time": intraday_at,
+            "date": intraday_info.get("date"),
+            "pe_estimated": bool(intraday_info.get("pe_estimated")),
+        }
     panel = build_panel(raw, config.get("index_code", "931468"), str((config.get("benchmark") or {}).get("code") or "000300"))
     calibration = calibrate(panel, config)
     latest_date = panel.dropna(subset=FEATURE_COLUMNS).index[-1]
@@ -916,6 +1193,12 @@ def prepare_model(
         "panel_start": panel.index[0].date().isoformat(),
         "panel_end": latest_date.date().isoformat(),
         "generated_at": now_cn().strftime("%Y-%m-%d %H:%M"),
+        "capture_kind": (
+            "intraday"
+            if intraday_info and intraday_info.get("available")
+            else "close"
+        ),
+        "intraday": intraday_info,
     }
 
 

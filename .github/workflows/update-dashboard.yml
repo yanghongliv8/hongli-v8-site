@@ -3,8 +3,12 @@ name: 云端更新红利V6看板
 on:
   schedule:
     # GitHub Actions 使用 UTC；北京时间 = UTC+8
-    - cron: '30 6 * * *'   # 每天 14:30（Asia/Shanghai）
-    - cron: '0 8 * * *'    # 每天 16:00（Asia/Shanghai）
+    - cron: '30 6 * * *'   # 每天 14:30 盘中快照（Asia/Shanghai）
+    - cron: '0 9 * * *'    # 每天 17:00 收盘数据首次尝试
+    - cron: '30 10 * * *'  # 18:30 收盘数据未齐时重试
+    - cron: '0 12 * * *'   # 20:00 重试
+    - cron: '0 13 * * *'   # 21:00 重试
+    - cron: '0 14 * * *'   # 22:00 重试
   workflow_dispatch:
     inputs:
       slot:
@@ -14,7 +18,7 @@ on:
         type: choice
         options:
           - '1430'
-          - '1600'
+          - '1700'
       initialize:
         description: 初始化两个时段快照（仅搭建/测试时使用）
         required: false
@@ -33,7 +37,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,7 +64,7 @@ jobs:
           elif [ "$SCHEDULE_CRON" = "30 6 * * *" ]; then
             slot="1430"
           else
-            slot="1600"
+            slot="1700"
           fi
           echo "slot=$slot" >> "$GITHUB_OUTPUT"
           echo "本次时间点：$slot"
