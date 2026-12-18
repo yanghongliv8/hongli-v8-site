@@ -52309,6 +52309,24 @@
       "tradingValue": 464.61,
       "consNumber": 50.0,
       "peg": 17.65
+    },
+    {
+      "tradeDate": "20261218",
+      "indexCode": "931468",
+      "indexNameCnAll": "中证红利质量指数",
+      "indexNameCn": "红利质量",
+      "indexNameEnAll": "CSI Dividend Quality Index",
+      "indexNameEn": "Dividend Quality",
+      "open": 30386.68,
+      "high": 30394.59,
+      "low": 30125.47,
+      "close": 30209.15,
+      "change": -10.9,
+      "changePct": -0.04,
+      "tradingVol": 704148476.0,
+      "tradingValue": 431.14,
+      "consNumber": 50.0,
+      "peg": 17.71
     }
   ],
   "success": true

@@ -52309,6 +52309,24 @@
       "tradingValue": 357.95,
       "consNumber": 50.0,
       "peg": 10.31
+    },
+    {
+      "tradeDate": "20261218",
+      "indexCode": "932422",
+      "indexNameCnAll": "中证A500红利低波动指数",
+      "indexNameCn": "A500红利低波",
+      "indexNameEnAll": "CSI A500 Dividend Low Volatility Index",
+      "indexNameEn": "A500 Dividend LV",
+      "open": 3204.72,
+      "high": 3227.74,
+      "low": 3198.81,
+      "close": 3225.26,
+      "change": 13.35,
+      "changePct": 0.42,
+      "tradingVol": 2801498982.0,
+      "tradingValue": 352.68,
+      "consNumber": 50.0,
+      "peg": 10.37
     }
   ],
   "success": true

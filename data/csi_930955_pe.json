@@ -14875,6 +14875,12 @@
       "indexName": "红利低波100",
       "indexNameEn": "Dividend Low Volatility100",
       "peg": 8.89
+    },
+    {
+      "tradeDate": "20261218",
+      "indexName": "红利低波100",
+      "indexNameEn": "Dividend Low Volatility100",
+      "peg": 8.94
     }
   ],
   "success": true

@@ -52327,6 +52327,24 @@
       "tradingValue": 457.03,
       "consNumber": 100.0,
       "peg": 8.88
+    },
+    {
+      "tradeDate": "20261218",
+      "indexCode": "000922",
+      "indexNameCnAll": "中证红利指数",
+      "indexNameCn": "中证红利",
+      "indexNameEnAll": "CSI Dividend Index",
+      "indexNameEn": "CSI Dividend",
+      "open": 5526.95,
+      "high": 5579.44,
+      "low": 5513.84,
+      "close": 5565.11,
+      "change": 31.14,
+      "changePct": 0.56,
+      "tradingVol": 4572523330.0,
+      "tradingValue": 461.06,
+      "consNumber": 100.0,
+      "peg": 8.97
     }
   ],
   "success": true
