@@ -3,7 +3,6 @@ name: 云端更新红利V6看板
 on:
   schedule:
     # GitHub Actions 使用 UTC；北京时间 = UTC+8
-    - cron: '30 6 * * *'   # 每天 14:30 盘中快照（Asia/Shanghai）
     - cron: '0 9 * * *'    # 每天 17:00 收盘数据首次尝试
     - cron: '30 10 * * *'  # 18:30 收盘数据未齐时重试
     - cron: '0 12 * * *'   # 20:00 重试
@@ -61,8 +60,6 @@ jobs:
         run: |
           if [ -n "$DISPATCH_SLOT" ]; then
             slot="$DISPATCH_SLOT"
-          elif [ "$SCHEDULE_CRON" = "30 6 * * *" ]; then
-            slot="1430"
           else
             slot="1700"
           fi

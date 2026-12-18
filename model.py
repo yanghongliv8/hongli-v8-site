@@ -321,6 +321,7 @@ def load_sources(
     sources = sources_for(config)
     results: dict[str, dict[str, Any]] = {}
     used_cache: list[str] = []
+    caches: list[dict[str, Any] | None] = []
     for source in sources:
         cache_path = DATA_DIR / source.file
         cached: dict[str, Any] | None = None
@@ -331,21 +332,33 @@ def load_sources(
                     cached = maybe
             except (OSError, json.JSONDecodeError):
                 cached = None
+        caches.append(cached)
 
+    def fetch_source(source: Source) -> tuple[dict[str, Any] | None, Exception | None]:
         latest: dict[str, Any] | None = None
         last_error: Exception | None = None
-        if not offline:
-            for attempt in range(2):
-                try:
-                    latest = _fetch(source.url, source.referer)
-                    if not _validate(source.kind, latest):
-                        raise ValueError("响应结构异常")
-                    break
-                except (OSError, ValueError, urllib.error.URLError, TimeoutError) as exc:
-                    last_error = exc
-                    if attempt == 0:
-                        time.sleep(0.8)
+        for attempt in range(2):
+            try:
+                latest = _fetch(source.url, source.referer)
+                if not _validate(source.kind, latest):
+                    raise ValueError("响应结构异常")
+                break
+            except (OSError, ValueError, urllib.error.URLError, TimeoutError) as exc:
+                last_error = exc
+                if attempt == 0:
+                    time.sleep(0.8)
+        return latest, last_error
 
+    if offline:
+        fetched: list[tuple[dict[str, Any] | None, Exception | None]] = [
+            (None, None) for _ in sources
+        ]
+    else:
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            fetched = list(executor.map(fetch_source, sources))
+
+    for source, cached, (latest, last_error) in zip(sources, caches, fetched):
+        cache_path = DATA_DIR / source.file
         if latest is not None:
             if cached is not None:
                 latest = _merge_source(source.kind, cached, latest)
