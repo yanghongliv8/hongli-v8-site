@@ -2409,12 +2409,9 @@
   "fetch": {
     "offline": false,
     "total": 22,
-    "used_cache": [
-      "kline_511260",
-      "kline_usdcnh"
-    ],
-    "live": 20,
-    "fetched_at": "2026-12-20 17:27"
+    "used_cache": [],
+    "live": 22,
+    "fetched_at": "2026-12-20 18:56"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -2435,5 +2432,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-20 17:27"
+  "generated_at": "2026-12-20 18:56"
 }
