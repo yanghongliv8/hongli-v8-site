@@ -361,7 +361,15 @@ def main() -> int:
         )
 
         deploy_seconds = 0.0
-        deploy_run_id, deploy_seconds = dispatch_and_wait_deploy(token)
+        try:
+            deploy_run_id, deploy_seconds = dispatch_and_wait_deploy(token)
+        except RuntimeError as exc:
+            if "发布工作流失败" not in str(exc):
+                raise
+            log("发布工作流失败，10 秒后重试一次")
+            time.sleep(10)
+            deploy_run_id, deploy_seconds = dispatch_and_wait_deploy(token)
+            deploy_seconds += 10
         visible_seconds = wait_until_visible(marker)
 
         total = time.monotonic() - started
