@@ -4,6 +4,10 @@
 from __future__ import annotations
 
 import json
+import copy
+import re
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 import sys
@@ -190,6 +194,85 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("分数对应的操作策略（复刻分档）", page)
             self.assertIn("rating-badge", page)
 
+    def test_detail_pages_include_daily_five_score_chart(self):
+        for entry in self.bundle["list"]["entries"]:
+            if entry["use_detail"]:
+                page, _ = build.render_detail_html(self.bundle, self.config)
+            else:
+                page = build.render_proxy_detail_html(entry, self.bundle, self.config)
+            self.assertIn('id="daily-chart-data"', page)
+            self.assertIn('id="daily-chart-canvas"', page)
+            self.assertIn("每日 5 个分数", page)
+            match = re.search(
+                r'<script type="application/json" id="daily-chart-data">(.*?)</script>',
+                page,
+                re.S,
+            )
+            self.assertIsNotNone(match, entry["code"])
+            payload = json.loads(match.group(1))
+            self.assertEqual(
+                [item["label"] for item in payload["series"]],
+                ["综合评分", "估值面分位", "宏观面分位", "技术面分位", "综合分位"],
+            )
+            self.assertTrue(payload["dates"])
+            for item in payload["series"]:
+                self.assertEqual(len(item["values"]), len(payload["dates"]))
+            history = json.loads(
+                (HERE / "data" / "history" / "daily" / f"{entry['code']}.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(payload["dates"], [p["date"] for p in history["points"]])
+            self.assertEqual(payload["series"][0]["values"][-1], history["points"][-1]["score"])
+
+    def test_daily_history_has_five_close_metrics_and_1218_target(self):
+        configured = {item["code"]: item for item in self.config["list_indices"]}
+        for entry in self.bundle["list"]["entries"]:
+            history = json.loads(
+                (HERE / "data" / "history" / "daily" / f"{entry['code']}.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            points = history["points"]
+            dates = [point["date"] for point in points]
+            self.assertEqual(dates, sorted(set(dates)))
+            self.assertEqual(points[-1]["date"], self.bundle["list"]["latest_date"])
+            field_pairs = (
+                ("score", "score", 1.0),
+                ("valuation_pct", "valuation_pct", 100.0),
+                ("macro_pct", "macro_pct", 100.0),
+                ("technical_pct", "technical_pct", 100.0),
+                ("overall_pct", "overall_pct", 100.0),
+            )
+            for point_field, latest_field, factor in field_pairs:
+                self.assertAlmostEqual(
+                    points[-1][point_field],
+                    round(float(entry["latest"][latest_field]) * factor, 2),
+                    places=2,
+                )
+            target = configured[entry["code"]]["latest_calibration"]["target"]
+            point_1218 = next(point for point in points if point["date"] == "2026-12-18")
+            self.assertAlmostEqual(point_1218["score"], target["score"], places=2)
+            for field in ("valuation_pct", "macro_pct", "technical_pct", "overall_pct"):
+                self.assertAlmostEqual(point_1218[field], target[field] * 100.0, places=2)
+
+    def test_daily_history_upsert_adds_one_point_per_date(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            for source in (HERE / "data" / "history" / "daily").glob("*.json"):
+                shutil.copy2(source, tmp_path / source.name)
+            test_bundle = copy.deepcopy(self.bundle)
+            test_bundle["list"]["latest_date"] = "2099-01-02"
+            changed = build._upsert_daily_history(test_bundle, tmp_path)
+            self.assertEqual(len(changed), 9)
+            for source in tmp_path.glob("*.json"):
+                payload = json.loads(source.read_text(encoding="utf-8"))
+                dates = [point["date"] for point in payload["points"]]
+                self.assertEqual(dates, sorted(set(dates)))
+                self.assertEqual(dates[-1], "2099-01-02")
+            changed_again = build._upsert_daily_history(test_bundle, tmp_path)
+            self.assertEqual(changed_again, [])
+
     def test_latest_board_uses_fixed_offset_calibration(self):
         listing = self.bundle["list"]
         self.assertEqual(listing["latest_calibration_date"], "2026-12-18")
@@ -306,7 +389,7 @@ class AnchorTests(unittest.TestCase):
         self.assertIn("上一版 12-14 详细模型（历史保留）", list_page)
         self.assertIn("打开 12-14 历史详细看板", list_page)
         self.assertIn("固定偏移校准", list_page)
-        self.assertIn("931468 详细拆解（历史 12-14）", list_page)
+        self.assertIn("931468 每日曲线与详情", list_page)
 
         detail_page, _ = build.render_detail_html(self.bundle, self.config)
         self.assertIn("第二张作者截图", detail_page)

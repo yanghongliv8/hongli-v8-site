@@ -1,0 +1,1124 @@
+{
+  "code": "932422",
+  "name": "中证A500红利低波动指数",
+  "symbol": "932422.CSI",
+  "method": "fixed-offset",
+  "calibration_date": "2026-12-18",
+  "unit_note": "score: 0-100 points; valuation_pct/macro_pct/technical_pct/overall_pct: 0-100 percent",
+  "points": [
+    {
+      "date": "2026-06-01",
+      "score": 34.99,
+      "valuation_pct": 100.0,
+      "macro_pct": 89.75,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-02",
+      "score": 34.81,
+      "valuation_pct": 100.0,
+      "macro_pct": 80.32,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-03",
+      "score": 35.11,
+      "valuation_pct": 100.0,
+      "macro_pct": 77.72,
+      "technical_pct": 15.6,
+      "overall_pct": 33.58
+    },
+    {
+      "date": "2026-06-04",
+      "score": 35.36,
+      "valuation_pct": 100.0,
+      "macro_pct": 87.4,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-05",
+      "score": 36.0,
+      "valuation_pct": 100.0,
+      "macro_pct": 89.16,
+      "technical_pct": 15.6,
+      "overall_pct": 37.77
+    },
+    {
+      "date": "2026-06-08",
+      "score": 36.26,
+      "valuation_pct": 95.05,
+      "macro_pct": 86.54,
+      "technical_pct": 15.6,
+      "overall_pct": 40.39
+    },
+    {
+      "date": "2026-06-09",
+      "score": 35.16,
+      "valuation_pct": 96.94,
+      "macro_pct": 85.45,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-10",
+      "score": 35.68,
+      "valuation_pct": 91.96,
+      "macro_pct": 85.77,
+      "technical_pct": 15.6,
+      "overall_pct": 33.06
+    },
+    {
+      "date": "2026-06-11",
+      "score": 35.83,
+      "valuation_pct": 91.2,
+      "macro_pct": 88.7,
+      "technical_pct": 15.6,
+      "overall_pct": 34.28
+    },
+    {
+      "date": "2026-06-12",
+      "score": 35.52,
+      "valuation_pct": 84.06,
+      "macro_pct": 85.07,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-15",
+      "score": 34.18,
+      "valuation_pct": 94.79,
+      "macro_pct": 57.88,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-16",
+      "score": 34.47,
+      "valuation_pct": 100.0,
+      "macro_pct": 71.03,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-17",
+      "score": 34.84,
+      "valuation_pct": 100.0,
+      "macro_pct": 59.75,
+      "technical_pct": 15.6,
+      "overall_pct": 33.84
+    },
+    {
+      "date": "2026-06-18",
+      "score": 35.48,
+      "valuation_pct": 100.0,
+      "macro_pct": 75.74,
+      "technical_pct": 15.6,
+      "overall_pct": 34.91
+    },
+    {
+      "date": "2026-06-22",
+      "score": 35.91,
+      "valuation_pct": 100.0,
+      "macro_pct": 69.41,
+      "technical_pct": 15.6,
+      "overall_pct": 35.93
+    },
+    {
+      "date": "2026-06-23",
+      "score": 35.21,
+      "valuation_pct": 100.0,
+      "macro_pct": 55.59,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-24",
+      "score": 34.74,
+      "valuation_pct": 100.0,
+      "macro_pct": 56.49,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-25",
+      "score": 35.12,
+      "valuation_pct": 100.0,
+      "macro_pct": 65.87,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-26",
+      "score": 36.08,
+      "valuation_pct": 100.0,
+      "macro_pct": 88.4,
+      "technical_pct": 15.6,
+      "overall_pct": 37.49
+    },
+    {
+      "date": "2026-06-29",
+      "score": 34.97,
+      "valuation_pct": 100.0,
+      "macro_pct": 78.37,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-06-30",
+      "score": 34.13,
+      "valuation_pct": 100.0,
+      "macro_pct": 57.75,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-07-01",
+      "score": 34.02,
+      "valuation_pct": 100.0,
+      "macro_pct": 52.64,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-07-02",
+      "score": 35.45,
+      "valuation_pct": 100.0,
+      "macro_pct": 86.19,
+      "technical_pct": 15.6,
+      "overall_pct": 33.04
+    },
+    {
+      "date": "2026-07-03",
+      "score": 35.29,
+      "valuation_pct": 100.0,
+      "macro_pct": 79.8,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-07-06",
+      "score": 35.03,
+      "valuation_pct": 100.0,
+      "macro_pct": 72.72,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-07-07",
+      "score": 35.6,
+      "valuation_pct": 100.0,
+      "macro_pct": 82.25,
+      "technical_pct": 15.6,
+      "overall_pct": 34.68
+    },
+    {
+      "date": "2026-07-08",
+      "score": 35.88,
+      "valuation_pct": 99.07,
+      "macro_pct": 86.09,
+      "technical_pct": 15.6,
+      "overall_pct": 36.37
+    },
+    {
+      "date": "2026-07-09",
+      "score": 35.08,
+      "valuation_pct": 100.0,
+      "macro_pct": 66.11,
+      "technical_pct": 15.6,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-07-10",
+      "score": 36.2,
+      "valuation_pct": 100.0,
+      "macro_pct": 70.1,
+      "technical_pct": 15.6,
+      "overall_pct": 40.45
+    },
+    {
+      "date": "2026-07-13",
+      "score": 36.55,
+      "valuation_pct": 92.15,
+      "macro_pct": 72.25,
+      "technical_pct": 15.6,
+      "overall_pct": 43.66
+    },
+    {
+      "date": "2026-07-14",
+      "score": 36.42,
+      "valuation_pct": 90.83,
+      "macro_pct": 54.34,
+      "technical_pct": 17.03,
+      "overall_pct": 43.43
+    },
+    {
+      "date": "2026-07-15",
+      "score": 37.29,
+      "valuation_pct": 85.45,
+      "macro_pct": 54.63,
+      "technical_pct": 24.15,
+      "overall_pct": 50.58
+    },
+    {
+      "date": "2026-07-16",
+      "score": 38.27,
+      "valuation_pct": 91.54,
+      "macro_pct": 62.17,
+      "technical_pct": 27.01,
+      "overall_pct": 61.53
+    },
+    {
+      "date": "2026-07-17",
+      "score": 37.85,
+      "valuation_pct": 83.55,
+      "macro_pct": 69.08,
+      "technical_pct": 28.99,
+      "overall_pct": 57.06
+    },
+    {
+      "date": "2026-07-20",
+      "score": 36.67,
+      "valuation_pct": 72.68,
+      "macro_pct": 67.96,
+      "technical_pct": 31.69,
+      "overall_pct": 44.91
+    },
+    {
+      "date": "2026-07-21",
+      "score": 37.09,
+      "valuation_pct": 80.22,
+      "macro_pct": 49.94,
+      "technical_pct": 31.23,
+      "overall_pct": 46.98
+    },
+    {
+      "date": "2026-07-22",
+      "score": 36.83,
+      "valuation_pct": 76.17,
+      "macro_pct": 52.18,
+      "technical_pct": 31.53,
+      "overall_pct": 45.97
+    },
+    {
+      "date": "2026-07-23",
+      "score": 36.75,
+      "valuation_pct": 75.97,
+      "macro_pct": 49.12,
+      "technical_pct": 31.83,
+      "overall_pct": 44.98
+    },
+    {
+      "date": "2026-07-24",
+      "score": 37.86,
+      "valuation_pct": 77.98,
+      "macro_pct": 84.38,
+      "technical_pct": 31.02,
+      "overall_pct": 57.25
+    },
+    {
+      "date": "2026-07-27",
+      "score": 37.46,
+      "valuation_pct": 79.94,
+      "macro_pct": 75.88,
+      "technical_pct": 28.06,
+      "overall_pct": 52.5
+    },
+    {
+      "date": "2026-07-28",
+      "score": 36.83,
+      "valuation_pct": 71.13,
+      "macro_pct": 79.04,
+      "technical_pct": 34.11,
+      "overall_pct": 45.03
+    },
+    {
+      "date": "2026-07-29",
+      "score": 37.01,
+      "valuation_pct": 70.31,
+      "macro_pct": 77.18,
+      "technical_pct": 36.47,
+      "overall_pct": 46.93
+    },
+    {
+      "date": "2026-07-30",
+      "score": 34.38,
+      "valuation_pct": 63.95,
+      "macro_pct": 85.79,
+      "technical_pct": 38.07,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-07-31",
+      "score": 35.58,
+      "valuation_pct": 65.31,
+      "macro_pct": 88.01,
+      "technical_pct": 37.57,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-08-03",
+      "score": 36.05,
+      "valuation_pct": 66.63,
+      "macro_pct": 82.05,
+      "technical_pct": 40.46,
+      "overall_pct": 34.07
+    },
+    {
+      "date": "2026-08-04",
+      "score": 38.52,
+      "valuation_pct": 77.91,
+      "macro_pct": 86.59,
+      "technical_pct": 35.28,
+      "overall_pct": 66.01
+    },
+    {
+      "date": "2026-08-05",
+      "score": 39.14,
+      "valuation_pct": 85.61,
+      "macro_pct": 74.55,
+      "technical_pct": 33.52,
+      "overall_pct": 74.74
+    },
+    {
+      "date": "2026-08-06",
+      "score": 39.01,
+      "valuation_pct": 84.66,
+      "macro_pct": 72.25,
+      "technical_pct": 33.75,
+      "overall_pct": 73.51
+    },
+    {
+      "date": "2026-08-07",
+      "score": 39.04,
+      "valuation_pct": 88.23,
+      "macro_pct": 68.73,
+      "technical_pct": 32.7,
+      "overall_pct": 73.59
+    },
+    {
+      "date": "2026-08-10",
+      "score": 38.11,
+      "valuation_pct": 79.05,
+      "macro_pct": 66.56,
+      "technical_pct": 33.57,
+      "overall_pct": 61.01
+    },
+    {
+      "date": "2026-08-11",
+      "score": 37.94,
+      "valuation_pct": 77.6,
+      "macro_pct": 68.19,
+      "technical_pct": 34.74,
+      "overall_pct": 57.49
+    },
+    {
+      "date": "2026-08-12",
+      "score": 37.94,
+      "valuation_pct": 82.36,
+      "macro_pct": 62.38,
+      "technical_pct": 29.7,
+      "overall_pct": 57.15
+    },
+    {
+      "date": "2026-08-13",
+      "score": 38.01,
+      "valuation_pct": 77.85,
+      "macro_pct": 66.46,
+      "technical_pct": 33.62,
+      "overall_pct": 59.25
+    },
+    {
+      "date": "2026-08-14",
+      "score": 38.97,
+      "valuation_pct": 83.69,
+      "macro_pct": 81.29,
+      "technical_pct": 32.63,
+      "overall_pct": 70.94
+    },
+    {
+      "date": "2026-08-17",
+      "score": 38.59,
+      "valuation_pct": 87.61,
+      "macro_pct": 71.06,
+      "technical_pct": 28.69,
+      "overall_pct": 66.88
+    },
+    {
+      "date": "2026-08-18",
+      "score": 38.85,
+      "valuation_pct": 83.2,
+      "macro_pct": 72.84,
+      "technical_pct": 36.02,
+      "overall_pct": 69.97
+    },
+    {
+      "date": "2026-08-19",
+      "score": 38.44,
+      "valuation_pct": 75.7,
+      "macro_pct": 88.82,
+      "technical_pct": 36.78,
+      "overall_pct": 64.27
+    },
+    {
+      "date": "2026-08-20",
+      "score": 38.71,
+      "valuation_pct": 78.14,
+      "macro_pct": 73.4,
+      "technical_pct": 38.1,
+      "overall_pct": 69.05
+    },
+    {
+      "date": "2026-08-21",
+      "score": 38.93,
+      "valuation_pct": 87.06,
+      "macro_pct": 60.04,
+      "technical_pct": 35.99,
+      "overall_pct": 71.44
+    },
+    {
+      "date": "2026-08-24",
+      "score": 37.91,
+      "valuation_pct": 76.11,
+      "macro_pct": 68.32,
+      "technical_pct": 37.28,
+      "overall_pct": 56.36
+    },
+    {
+      "date": "2026-08-25",
+      "score": 37.2,
+      "valuation_pct": 72.63,
+      "macro_pct": 62.53,
+      "technical_pct": 35.22,
+      "overall_pct": 46.07
+    },
+    {
+      "date": "2026-08-26",
+      "score": 36.99,
+      "valuation_pct": 72.53,
+      "macro_pct": 54.12,
+      "technical_pct": 38.15,
+      "overall_pct": 43.69
+    },
+    {
+      "date": "2026-08-27",
+      "score": 37.26,
+      "valuation_pct": 78.94,
+      "macro_pct": 54.05,
+      "technical_pct": 29.6,
+      "overall_pct": 47.34
+    },
+    {
+      "date": "2026-08-28",
+      "score": 37.44,
+      "valuation_pct": 79.31,
+      "macro_pct": 49.67,
+      "technical_pct": 34.14,
+      "overall_pct": 49.84
+    },
+    {
+      "date": "2026-08-31",
+      "score": 35.67,
+      "valuation_pct": 70.09,
+      "macro_pct": 51.24,
+      "technical_pct": 35.39,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-09-01",
+      "score": 33.47,
+      "valuation_pct": 63.17,
+      "macro_pct": 82.25,
+      "technical_pct": 41.87,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-09-02",
+      "score": 34.29,
+      "valuation_pct": 63.17,
+      "macro_pct": 89.7,
+      "technical_pct": 43.54,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-09-03",
+      "score": 36.49,
+      "valuation_pct": 66.52,
+      "macro_pct": 91.32,
+      "technical_pct": 43.1,
+      "overall_pct": 36.12
+    },
+    {
+      "date": "2026-09-04",
+      "score": 36.71,
+      "valuation_pct": 65.72,
+      "macro_pct": 94.96,
+      "technical_pct": 44.21,
+      "overall_pct": 39.12
+    },
+    {
+      "date": "2026-09-07",
+      "score": 37.27,
+      "valuation_pct": 69.22,
+      "macro_pct": 93.46,
+      "technical_pct": 39.24,
+      "overall_pct": 47.1
+    },
+    {
+      "date": "2026-09-08",
+      "score": 38.4,
+      "valuation_pct": 72.66,
+      "macro_pct": 89.0,
+      "technical_pct": 43.36,
+      "overall_pct": 61.93
+    },
+    {
+      "date": "2026-09-09",
+      "score": 37.94,
+      "valuation_pct": 70.58,
+      "macro_pct": 82.15,
+      "technical_pct": 45.92,
+      "overall_pct": 57.15
+    },
+    {
+      "date": "2026-09-10",
+      "score": 36.83,
+      "valuation_pct": 65.61,
+      "macro_pct": 82.79,
+      "technical_pct": 46.95,
+      "overall_pct": 40.22
+    },
+    {
+      "date": "2026-09-11",
+      "score": 36.93,
+      "valuation_pct": 65.58,
+      "macro_pct": 85.84,
+      "technical_pct": 47.97,
+      "overall_pct": 41.57
+    },
+    {
+      "date": "2026-09-14",
+      "score": 36.36,
+      "valuation_pct": 64.59,
+      "macro_pct": 86.92,
+      "technical_pct": 48.0,
+      "overall_pct": 33.76
+    },
+    {
+      "date": "2026-09-15",
+      "score": 38.56,
+      "valuation_pct": 70.77,
+      "macro_pct": 93.2,
+      "technical_pct": 47.56,
+      "overall_pct": 63.25
+    },
+    {
+      "date": "2026-09-16",
+      "score": 40.04,
+      "valuation_pct": 77.3,
+      "macro_pct": 93.71,
+      "technical_pct": 47.6,
+      "overall_pct": 79.44
+    },
+    {
+      "date": "2026-09-17",
+      "score": 39.7,
+      "valuation_pct": 76.23,
+      "macro_pct": 90.01,
+      "technical_pct": 49.27,
+      "overall_pct": 78.04
+    },
+    {
+      "date": "2026-09-18",
+      "score": 40.59,
+      "valuation_pct": 82.59,
+      "macro_pct": 91.93,
+      "technical_pct": 49.53,
+      "overall_pct": 79.45
+    },
+    {
+      "date": "2026-09-21",
+      "score": 39.9,
+      "valuation_pct": 78.28,
+      "macro_pct": 87.39,
+      "technical_pct": 47.25,
+      "overall_pct": 78.53
+    },
+    {
+      "date": "2026-09-22",
+      "score": 40.06,
+      "valuation_pct": 79.5,
+      "macro_pct": 88.39,
+      "technical_pct": 48.2,
+      "overall_pct": 79.0
+    },
+    {
+      "date": "2026-09-23",
+      "score": 40.47,
+      "valuation_pct": 82.96,
+      "macro_pct": 92.52,
+      "technical_pct": 45.53,
+      "overall_pct": 79.0
+    },
+    {
+      "date": "2026-09-24",
+      "score": 40.39,
+      "valuation_pct": 81.88,
+      "macro_pct": 92.12,
+      "technical_pct": 44.69,
+      "overall_pct": 78.56
+    },
+    {
+      "date": "2026-09-28",
+      "score": 40.45,
+      "valuation_pct": 81.72,
+      "macro_pct": 92.16,
+      "technical_pct": 47.19,
+      "overall_pct": 78.57
+    },
+    {
+      "date": "2026-09-29",
+      "score": 39.88,
+      "valuation_pct": 77.38,
+      "macro_pct": 93.09,
+      "technical_pct": 43.28,
+      "overall_pct": 76.83
+    },
+    {
+      "date": "2026-09-30",
+      "score": 38.05,
+      "valuation_pct": 69.65,
+      "macro_pct": 87.47,
+      "technical_pct": 45.96,
+      "overall_pct": 56.85
+    },
+    {
+      "date": "2026-10-08",
+      "score": 36.75,
+      "valuation_pct": 64.85,
+      "macro_pct": 86.69,
+      "technical_pct": 50.1,
+      "overall_pct": 40.67
+    },
+    {
+      "date": "2026-10-09",
+      "score": 37.53,
+      "valuation_pct": 66.12,
+      "macro_pct": 88.06,
+      "technical_pct": 50.97,
+      "overall_pct": 50.83
+    },
+    {
+      "date": "2026-10-12",
+      "score": 33.02,
+      "valuation_pct": 63.12,
+      "macro_pct": 91.11,
+      "technical_pct": 51.4,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-13",
+      "score": 33.06,
+      "valuation_pct": 63.12,
+      "macro_pct": 94.94,
+      "technical_pct": 50.98,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-14",
+      "score": 27.33,
+      "valuation_pct": 63.12,
+      "macro_pct": 95.79,
+      "technical_pct": 51.4,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-15",
+      "score": 33.06,
+      "valuation_pct": 63.12,
+      "macro_pct": 96.22,
+      "technical_pct": 50.16,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-16",
+      "score": 34.09,
+      "valuation_pct": 63.53,
+      "macro_pct": 96.64,
+      "technical_pct": 49.36,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-19",
+      "score": 27.01,
+      "valuation_pct": 63.11,
+      "macro_pct": 95.02,
+      "technical_pct": 48.56,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-20",
+      "score": 33.95,
+      "valuation_pct": 63.52,
+      "macro_pct": 97.05,
+      "technical_pct": 46.17,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-21",
+      "score": 35.92,
+      "valuation_pct": 64.71,
+      "macro_pct": 96.65,
+      "technical_pct": 48.21,
+      "overall_pct": 33.48
+    },
+    {
+      "date": "2026-10-22",
+      "score": 34.93,
+      "valuation_pct": 63.9,
+      "macro_pct": 96.26,
+      "technical_pct": 47.84,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-23",
+      "score": 36.95,
+      "valuation_pct": 66.26,
+      "macro_pct": 95.87,
+      "technical_pct": 43.93,
+      "overall_pct": 44.83
+    },
+    {
+      "date": "2026-10-26",
+      "score": 35.51,
+      "valuation_pct": 64.28,
+      "macro_pct": 95.1,
+      "technical_pct": 50.24,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-27",
+      "score": 34.87,
+      "valuation_pct": 63.49,
+      "macro_pct": 97.06,
+      "technical_pct": 51.03,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-28",
+      "score": 37.01,
+      "valuation_pct": 66.56,
+      "macro_pct": 97.06,
+      "technical_pct": 47.19,
+      "overall_pct": 45.25
+    },
+    {
+      "date": "2026-10-29",
+      "score": 35.86,
+      "valuation_pct": 64.25,
+      "macro_pct": 97.06,
+      "technical_pct": 47.22,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-10-30",
+      "score": 35.74,
+      "valuation_pct": 65.37,
+      "macro_pct": 90.62,
+      "technical_pct": 43.47,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-11-02",
+      "score": 35.63,
+      "valuation_pct": 64.23,
+      "macro_pct": 90.3,
+      "technical_pct": 46.91,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-11-03",
+      "score": 35.62,
+      "valuation_pct": 63.47,
+      "macro_pct": 93.71,
+      "technical_pct": 49.74,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-11-04",
+      "score": 37.36,
+      "valuation_pct": 66.61,
+      "macro_pct": 92.25,
+      "technical_pct": 51.42,
+      "overall_pct": 49.86
+    },
+    {
+      "date": "2026-11-05",
+      "score": 38.32,
+      "valuation_pct": 68.61,
+      "macro_pct": 93.76,
+      "technical_pct": 51.43,
+      "overall_pct": 63.32
+    },
+    {
+      "date": "2026-11-06",
+      "score": 38.09,
+      "valuation_pct": 68.2,
+      "macro_pct": 93.79,
+      "technical_pct": 51.43,
+      "overall_pct": 60.15
+    },
+    {
+      "date": "2026-11-09",
+      "score": 37.53,
+      "valuation_pct": 66.35,
+      "macro_pct": 93.45,
+      "technical_pct": 51.43,
+      "overall_pct": 52.32
+    },
+    {
+      "date": "2026-11-10",
+      "score": 38.35,
+      "valuation_pct": 69.21,
+      "macro_pct": 92.76,
+      "technical_pct": 50.71,
+      "overall_pct": 62.95
+    },
+    {
+      "date": "2026-11-11",
+      "score": 38.84,
+      "valuation_pct": 70.95,
+      "macro_pct": 91.0,
+      "technical_pct": 50.36,
+      "overall_pct": 72.0
+    },
+    {
+      "date": "2026-11-12",
+      "score": 38.28,
+      "valuation_pct": 68.76,
+      "macro_pct": 93.17,
+      "technical_pct": 50.37,
+      "overall_pct": 62.48
+    },
+    {
+      "date": "2026-11-13",
+      "score": 36.91,
+      "valuation_pct": 63.79,
+      "macro_pct": 88.27,
+      "technical_pct": 51.43,
+      "overall_pct": 43.23
+    },
+    {
+      "date": "2026-11-16",
+      "score": 33.35,
+      "valuation_pct": 63.09,
+      "macro_pct": 73.3,
+      "technical_pct": 51.44,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-11-17",
+      "score": 35.13,
+      "valuation_pct": 63.43,
+      "macro_pct": 82.84,
+      "technical_pct": 51.44,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-11-18",
+      "score": 36.64,
+      "valuation_pct": 63.77,
+      "macro_pct": 84.32,
+      "technical_pct": 51.44,
+      "overall_pct": 41.23
+    },
+    {
+      "date": "2026-11-19",
+      "score": 35.94,
+      "valuation_pct": 63.77,
+      "macro_pct": 80.3,
+      "technical_pct": 51.1,
+      "overall_pct": 33.96
+    },
+    {
+      "date": "2026-11-20",
+      "score": 33.02,
+      "valuation_pct": 63.08,
+      "macro_pct": 86.2,
+      "technical_pct": 51.44,
+      "overall_pct": 33.03
+    },
+    {
+      "date": "2026-11-23",
+      "score": 36.74,
+      "valuation_pct": 64.43,
+      "macro_pct": 82.56,
+      "technical_pct": 51.44,
+      "overall_pct": 41.67
+    },
+    {
+      "date": "2026-11-24",
+      "score": 36.44,
+      "valuation_pct": 64.09,
+      "macro_pct": 83.16,
+      "technical_pct": 51.11,
+      "overall_pct": 38.57
+    },
+    {
+      "date": "2026-11-25",
+      "score": 36.36,
+      "valuation_pct": 64.08,
+      "macro_pct": 72.75,
+      "technical_pct": 51.44,
+      "overall_pct": 37.51
+    },
+    {
+      "date": "2026-11-26",
+      "score": 37.41,
+      "valuation_pct": 65.39,
+      "macro_pct": 84.83,
+      "technical_pct": 51.11,
+      "overall_pct": 49.05
+    },
+    {
+      "date": "2026-11-27",
+      "score": 38.01,
+      "valuation_pct": 67.68,
+      "macro_pct": 75.71,
+      "technical_pct": 51.12,
+      "overall_pct": 58.46
+    },
+    {
+      "date": "2026-11-30",
+      "score": 38.78,
+      "valuation_pct": 69.61,
+      "macro_pct": 90.23,
+      "technical_pct": 50.14,
+      "overall_pct": 71.02
+    },
+    {
+      "date": "2026-12-01",
+      "score": 38.37,
+      "valuation_pct": 67.94,
+      "macro_pct": 88.0,
+      "technical_pct": 48.85,
+      "overall_pct": 65.23
+    },
+    {
+      "date": "2026-12-02",
+      "score": 38.28,
+      "valuation_pct": 67.91,
+      "macro_pct": 89.03,
+      "technical_pct": 47.9,
+      "overall_pct": 63.71
+    },
+    {
+      "date": "2026-12-03",
+      "score": 38.62,
+      "valuation_pct": 70.12,
+      "macro_pct": 89.4,
+      "technical_pct": 47.6,
+      "overall_pct": 68.94
+    },
+    {
+      "date": "2026-12-04",
+      "score": 37.98,
+      "valuation_pct": 65.94,
+      "macro_pct": 86.26,
+      "technical_pct": 47.95,
+      "overall_pct": 57.23
+    },
+    {
+      "date": "2026-12-07",
+      "score": 37.49,
+      "valuation_pct": 65.6,
+      "macro_pct": 87.92,
+      "technical_pct": 49.24,
+      "overall_pct": 50.09
+    },
+    {
+      "date": "2026-12-08",
+      "score": 38.58,
+      "valuation_pct": 67.16,
+      "macro_pct": 87.66,
+      "technical_pct": 51.14,
+      "overall_pct": 68.2
+    },
+    {
+      "date": "2026-12-09",
+      "score": 39.04,
+      "valuation_pct": 69.94,
+      "macro_pct": 89.91,
+      "technical_pct": 51.45,
+      "overall_pct": 72.65
+    },
+    {
+      "date": "2026-12-10",
+      "score": 38.39,
+      "valuation_pct": 66.17,
+      "macro_pct": 88.09,
+      "technical_pct": 50.83,
+      "overall_pct": 66.17
+    },
+    {
+      "date": "2026-12-11",
+      "score": 38.64,
+      "valuation_pct": 67.39,
+      "macro_pct": 91.23,
+      "technical_pct": 48.37,
+      "overall_pct": 69.03
+    },
+    {
+      "date": "2026-12-14",
+      "score": 40.39,
+      "valuation_pct": 77.79,
+      "macro_pct": 84.52,
+      "technical_pct": 50.23,
+      "overall_pct": 79.52
+    },
+    {
+      "date": "2026-12-15",
+      "score": 40.38,
+      "valuation_pct": 78.31,
+      "macro_pct": 84.6,
+      "technical_pct": 48.1,
+      "overall_pct": 79.52
+    },
+    {
+      "date": "2026-12-16",
+      "score": 40.4,
+      "valuation_pct": 79.43,
+      "macro_pct": 84.37,
+      "technical_pct": 46.61,
+      "overall_pct": 79.53
+    },
+    {
+      "date": "2026-12-17",
+      "score": 40.62,
+      "valuation_pct": 80.83,
+      "macro_pct": 86.56,
+      "technical_pct": 47.24,
+      "overall_pct": 79.53
+    },
+    {
+      "date": "2026-12-18",
+      "score": 40.26,
+      "valuation_pct": 78.33,
+      "macro_pct": 83.33,
+      "technical_pct": 46.67,
+      "overall_pct": 78.33
+    },
+    {
+      "date": "2026-12-21",
+      "score": 40.74,
+      "valuation_pct": 80.02,
+      "macro_pct": 84.01,
+      "technical_pct": 51.46,
+      "overall_pct": 79.53
+    }
+  ],
+  "generated_at": "2026-12-21 20:46",
+  "latest_date": "2026-12-21"
+}

@@ -8,6 +8,7 @@ import html
 import json
 import re
 import shutil
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -40,6 +41,23 @@ SLOT_TIMES = {
     "1700": "17:00",
 }
 SLOT_ORDER = ("1445", "1700")
+DAILY_HISTORY_DIR = ROOT / "data" / "history" / "daily"
+DAILY_CHART_CSS_PATH = ROOT / "daily_chart.css"
+DAILY_CHART_JS_PATH = ROOT / "daily_chart.js"
+DAILY_CHART_SERIES = (
+    ("score", "综合评分", "分", "#172033"),
+    ("valuation_pct", "估值面分位", "%", "#6c43d8"),
+    ("macro_pct", "宏观面分位", "%", "#c4822b"),
+    ("technical_pct", "技术面分位", "%", "#3e60b8"),
+    ("overall_pct", "综合分位", "%", "#248765"),
+)
+DAILY_CHART_RANGES = (
+    ("1m", "近1月"),
+    ("3m", "近3月"),
+    ("6m", "近6月"),
+    ("1y", "近1年"),
+    ("all", "全部"),
+)
 
 DIM_ORDER = ("valuation", "macro", "technical")
 FAMILY_ORDER = (
@@ -449,6 +467,177 @@ def _fetch_note(fetch: dict[str, Any], config: dict[str, Any]) -> str:
     return f"数据源：实时 {live}/{total}；缓存回退 {len(used)} 项（{'、'.join(labels)}）"
 
 
+def _daily_chart_style() -> str:
+    return DAILY_CHART_CSS_PATH.read_text(encoding="utf-8")
+
+
+def _daily_chart_script() -> str:
+    return DAILY_CHART_JS_PATH.read_text(encoding="utf-8").replace(
+        "</script>", "<\\/script>"
+    )
+
+
+def _load_daily_history(code: str) -> dict[str, Any] | None:
+    path = DAILY_HISTORY_DIR / f"{code}.json"
+    if not path.is_file():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(payload, dict) or not payload.get("points"):
+        return None
+    return payload
+
+
+def _daily_chart_html(
+    entry: dict[str, Any], listing: dict[str, Any]
+) -> str:
+    history = _load_daily_history(str(entry["code"]))
+    if history is None:
+        return (
+            '<section class="card daily-chart-card" aria-label="每日评分曲线">'
+            '<h2>每日 5 个分数</h2>'
+            '<p class="chart-empty">该指数的每日历史曲线尚未生成。</p>'
+            "</section>"
+        )
+    points = history["points"]
+    series: list[dict[str, Any]] = []
+    for key, label, unit, color in DAILY_CHART_SERIES:
+        series.append(
+            {
+                "key": key,
+                "label": label,
+                "unit": unit,
+                "color": color,
+                "values": [point[key] for point in points],
+            }
+        )
+    first_date = date.fromisoformat(str(points[0]["date"]))
+    last_date = date.fromisoformat(str(points[-1]["date"]))
+    span_days = (last_date - first_date).days
+    default_range = "all" if span_days < 180 else "1y"
+    payload = {
+        "dates": [point["date"] for point in points],
+        "series": series,
+        "default_range": default_range,
+    }
+    data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace(
+        "</", "<\\/"
+    )
+    latest = points[-1]
+    latest_date = html.escape(str(latest["date"]))
+    calibrated = html.escape(str(listing.get("latest_calibration_date") or "12-18"))
+    legend_html = "".join(
+        '<span class="chart-legend-item">'
+        f'<span class="chart-legend-dot" style="background:{color}"></span>'
+        f"{html.escape(label)}</span>"
+        for _, label, _, color in DAILY_CHART_SERIES
+    )
+    buttons_html = "".join(
+        f'<button type="button" class="chart-range'
+        f'{" is-active" if key == default_range else ""}" '
+        f'data-chart-range="{key}" aria-pressed="'
+        f'{"true" if key == default_range else "false"}">{html.escape(label)}</button>'
+        for key, label in DAILY_CHART_RANGES
+    )
+    summary = (
+        f'最新收盘 <span class="chart-summary-date">{latest_date}</span>：'
+        f'综合评分 <b>{float(latest["score"]):.2f}</b> / '
+        f'估值面 <b>{float(latest["valuation_pct"]):.2f}%</b> / '
+        f'宏观面 <b>{float(latest["macro_pct"]):.2f}%</b> / '
+        f'技术面 <b>{float(latest["technical_pct"]):.2f}%</b> / '
+        f'综合分位 <b>{float(latest["overall_pct"]):.2f}%</b>'
+    )
+    footnote = (
+        "每个交易日只保留 17:00 收盘后的一个点，14:45 盘中不写入曲线。"
+        f"曲线为先按原模型计算、再套用 {calibrated} 固定偏移校准的自建结果；"
+        "12-18 点采用校准后的历史存档。起点为各指数可用的样本起点。"
+    )
+    return f"""
+      <section class="card daily-chart-card" aria-labelledby="daily-chart-title">
+        <div class="chart-head">
+          <div>
+            <span class="chart-kicker">DAILY 5 SCORES</span>
+            <h2 id="daily-chart-title">每日 5 个分数</h2>
+            <p class="chart-sub">每个交易日只留一个收盘点；移动鼠标或点按曲线查看当天 5 个数值。</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="时间范围">
+            {buttons_html}
+          </div>
+        </div>
+        <div class="chart-summary">{summary}</div>
+        <div class="chart-legend" aria-label="五条曲线">{legend_html}</div>
+        <div class="chart-wrap">
+          <canvas class="chart-canvas" id="daily-chart-canvas" role="img" aria-label="每日综合评分与四个历史分位的收盘曲线"></canvas>
+          <div class="chart-tooltip" id="daily-chart-tooltip" hidden></div>
+        </div>
+        <p class="chart-foot">{footnote}</p>
+        <script type="application/json" id="daily-chart-data">{data_json}</script>
+      </section>
+      <script>
+{_daily_chart_script()}
+      </script>
+    """
+
+
+def _daily_history_point_from_entry(
+    entry: dict[str, Any], latest_date: str
+) -> dict[str, Any]:
+    latest = entry["latest"]
+    return {
+        "date": latest_date,
+        "score": round(float(latest["score"]), 2),
+        "valuation_pct": round(float(latest["valuation_pct"]) * 100.0, 2),
+        "macro_pct": round(float(latest["macro_pct"]) * 100.0, 2),
+        "technical_pct": round(float(latest["technical_pct"]) * 100.0, 2),
+        "overall_pct": round(float(latest["overall_pct"]) * 100.0, 2),
+    }
+
+
+def _upsert_daily_history(
+    bundle: dict[str, Any], history_dir: Path | None = None
+) -> list[str]:
+    """Append the close point to each index's daily five-score curve."""
+    target_dir = history_dir or DAILY_HISTORY_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
+    listing = bundle["list"]
+    latest_date = str(listing["latest_date"])
+    changed: list[str] = []
+    for entry in listing["entries"]:
+        code = str(entry["code"])
+        path = target_dir / f"{code}.json"
+        if path.is_file():
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            payload = {
+                "code": code,
+                "name": str(entry.get("name", code)),
+                "symbol": str(entry.get("symbol", "")),
+                "method": "fixed-offset",
+                "calibration_date": str(listing.get("latest_calibration_date", "")),
+                "unit_note": "score: 0-100 points; valuation_pct/macro_pct/technical_pct/overall_pct: 0-100 percent",
+                "points": [],
+            }
+        old_points = payload.get("points", [])
+        new_points = [
+            point for point in old_points if str(point.get("date")) != latest_date
+        ]
+        new_points.append(_daily_history_point_from_entry(entry, latest_date))
+        new_points.sort(key=lambda point: str(point.get("date")))
+        if new_points == old_points and path.is_file():
+            continue
+        payload["points"] = new_points
+        payload["generated_at"] = str(bundle.get("generated_at", ""))
+        payload["latest_date"] = latest_date
+        path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        changed.append(code)
+    return changed
+
+
 def _replacements(
     bundle: dict[str, Any],
     config: dict[str, Any],
@@ -470,6 +659,11 @@ def _replacements(
     list_entry = next(
         entry
         for entry in config.get("list_indices", [])
+        if str(entry.get("code")) == str(config.get("index_code"))
+    )
+    board_entry = next(
+        entry
+        for entry in bundle["list"]["entries"]
         if str(entry.get("code")) == str(config.get("index_code"))
     )
     list_author = list_entry["author"]
@@ -526,6 +720,8 @@ def _replacements(
         "%%RATING_ACTION%%": html.escape(
             model.rating_action_for_score(float(overall["raw"]))
         ),
+        "%%DAILY_CHART_STYLE%%": _daily_chart_style(),
+        "%%DAILY_CHART%%": _daily_chart_html(board_entry, bundle["list"]),
     }
     return replacements, all_match
 
@@ -886,6 +1082,8 @@ def render_proxy_detail_html(
         "%%RATING_STYLE%%": _rating_style_html(),
         "%%RATING_LEGEND%%": _rating_legend_html(),
         "%%RATING_BADGE%%": _rating_badge_html(float(entry["latest"]["score"])),
+        "%%DAILY_CHART_STYLE%%": _daily_chart_style(),
+        "%%DAILY_CHART%%": _daily_chart_html(entry, listing),
     }
     for key, value in replacements.items():
         template = template.replace(key, value)
@@ -1469,6 +1667,15 @@ def main() -> int:
             offline=args.offline,
             intraday_at="14:45" if intraday_requested else None,
         )
+        if args.slot == "1700" and not args.init_slots:
+            try:
+                history_changed = _upsert_daily_history(bundle)
+                print(
+                    f"[OK] 每日5分数曲线：{len(history_changed)} 只指数更新，"
+                    f"日期 {bundle['list']['latest_date']}"
+                )
+            except Exception as exc:  # noqa: BLE001 - keep the scheduled close publish alive
+                print(f"[WARN] 每日5分数曲线更新失败：{exc}")
         detail_page, all_match = render_detail_html(bundle, config)
         list_page = render_list_html(bundle, config)
         latest_page = render_latest_html(bundle, config)

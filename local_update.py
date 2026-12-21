@@ -124,6 +124,35 @@ def sync_remote_slots(token: str) -> None:
         log(f"已同步远端 {slot} 快照到本地")
 
 
+def sync_remote_daily_history(token: str) -> None:
+    """Pull the latest per-index close series before appending today's point."""
+    client = gh.GitHubClient(token)
+    repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
+    try:
+        items = client.request(
+            "GET", f"{repo_path}/contents/data/history/daily?ref={gh.BRANCH}"
+        )
+    except RuntimeError as exc:
+        if "404" in str(exc):
+            log("远端还没有每日曲线目录，保留本地历史文件")
+            return
+        raise
+    if not isinstance(items, list):
+        return
+    target_dir = ROOT / "data" / "history" / "daily"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    count = 0
+    for item in items:
+        if item.get("type") != "file" or not str(item.get("name", "")).endswith(".json"):
+            continue
+        content = client.request(
+            "GET", f"{repo_path}/contents/{item['path']}?ref={gh.BRANCH}"
+        )
+        (target_dir / item["name"]).write_bytes(base64.b64decode(content["content"]))
+        count += 1
+    log(f"已同步远端每日曲线 {count} 个文件到本地")
+
+
 def collect_files(slot: str) -> list[tuple[str, bytes]]:
     if not (SITE_DIR / "index.html").is_file():
         raise RuntimeError("site/index.html 不存在，无法发布")
@@ -139,6 +168,10 @@ def collect_files(slot: str) -> list[tuple[str, bytes]]:
         if not path.is_file():
             raise RuntimeError(f"缺少待上传文件：{path}")
         files.append((remote, path.read_bytes()))
+    history_root = ROOT / "data" / "history"
+    if history_root.is_dir():
+        for path in sorted(history_root.rglob("*.json")):
+            files.append((path.relative_to(ROOT).as_posix(), path.read_bytes()))
     return files
 
 
@@ -329,6 +362,7 @@ def main() -> int:
     try:
         token = gh.load_token()
         sync_remote_slots(token)
+        sync_remote_daily_history(token)
         slot_file = ROOT / "data" / "slots" / f"{slot}.json"
         today = now_cn().date().isoformat()
         if slot == "1700" and slot_file.is_file() and not args.force:

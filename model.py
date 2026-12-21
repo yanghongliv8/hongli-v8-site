@@ -10,6 +10,9 @@ three dimension maxima (34 / 26 / 40), a 1128-sample historical window, and:
 * a nine-index board anchored to the 2026-12-09 list screenshot, using damped
   (0.5x) updates from the author's published anchor for the other eight
   indices.
+* a fixed additive offset calibration fitted from our own 2026-12-18 17:00
+  close results versus the 2026-12-18 list screenshot; one point per trading
+  day is also kept for the per-index five-score daily curve.
 
 Future dates are model output, not the author's hidden V6 calculation.
 """
@@ -1273,6 +1276,163 @@ def build_list(
         "source_article": config.get("list_source_article"),
         "source_title": config.get("list_source_title"),
     }
+
+
+DAILY_HISTORY_FIELDS = (
+    "score",
+    "valuation_pct",
+    "macro_pct",
+    "technical_pct",
+    "overall_pct",
+)
+
+
+def _calibrated_daily_values(
+    values: dict[str, float], meta: dict[str, Any]
+) -> dict[str, float]:
+    calibration = meta.get("latest_calibration")
+    if not calibration:
+        return {field: float(values[field]) for field in DAILY_HISTORY_FIELDS}
+    result: dict[str, float] = {}
+    for field in DAILY_HISTORY_FIELDS:
+        offset = float(calibration["target"][field]) - float(
+            calibration["baseline"][field]
+        )
+        value = float(values[field]) + offset
+        result[field] = (
+            _clip_score(value) if field == "score" else _clip01(value)
+        )
+    return result
+
+
+def _daily_history_point(
+    date_text: str, values: dict[str, float], meta: dict[str, Any]
+) -> dict[str, Any]:
+    calibrated = _calibrated_daily_values(values, meta)
+    return {
+        "date": date_text,
+        "score": round(float(calibrated["score"]), 2),
+        "valuation_pct": round(float(calibrated["valuation_pct"]) * 100.0, 2),
+        "macro_pct": round(float(calibrated["macro_pct"]) * 100.0, 2),
+        "technical_pct": round(float(calibrated["technical_pct"]) * 100.0, 2),
+        "overall_pct": round(float(calibrated["overall_pct"]) * 100.0, 2),
+    }
+
+
+def build_daily_history(
+    raw: dict[str, dict[str, Any]],
+    config: dict[str, Any],
+    detail_calibration: dict[str, Any],
+) -> dict[str, dict[str, Any]]:
+    """Build a close-only daily series for each index's five board metrics.
+
+    The base model is identical to ``build_list`` (12-09 anchor for the eight
+    proxy entries, 12-14 detail calibration for 931468), then the fixed
+    12-18 offsets are applied.  The series stores one point per trading day.
+    """
+    meta_items = config["list_indices"]
+    benchmark_code = str((config.get("benchmark") or {}).get("code") or "000300")
+    anchor_date = pd.Timestamp(config["list_anchor_date"])
+    damping = float(config.get("list_update_damping", 0.5))
+    gamma = detail_calibration["gamma"]
+    calibration_date = str(config.get("latest_calibration_date", ""))
+    min_proxy_samples = 30
+    detail_min_samples = int(config.get("sample_size", 1128))
+
+    histories: dict[str, dict[str, Any]] = {}
+    for meta in meta_items:
+        code = str(meta["code"])
+        panel = build_panel(raw, code, benchmark_code)
+        valid = panel.dropna(subset=FEATURE_COLUMNS)
+        if meta.get("use_detail"):
+            start_index = detail_min_samples - 1
+            dates = valid.index[start_index:] if len(valid) >= detail_min_samples else []
+            anchor_model = None
+        else:
+            start_index = min_proxy_samples - 1
+            dates = valid.index[start_index:] if len(valid) >= min_proxy_samples else []
+            anchor_model = _proxy_snapshot(panel, anchor_date, config, gamma)
+        anchor = meta["author"]
+        points: list[dict[str, Any]] = []
+        for date in dates:
+            date_text = date.date().isoformat()
+            if date_text == calibration_date:
+                target = meta["latest_calibration"]["target"]
+                values = {
+                    field: float(target[field]) for field in DAILY_HISTORY_FIELDS
+                }
+                points.append(
+                    {
+                        "date": date_text,
+                        "score": round(float(target["score"]), 2),
+                        "valuation_pct": round(float(target["valuation_pct"]) * 100.0, 2),
+                        "macro_pct": round(float(target["macro_pct"]) * 100.0, 2),
+                        "technical_pct": round(float(target["technical_pct"]) * 100.0, 2),
+                        "overall_pct": round(float(target["overall_pct"]) * 100.0, 2),
+                    }
+                )
+                continue
+            if meta.get("use_detail"):
+                snap = build_snapshot(panel, date, config, detail_calibration)
+                values = {
+                    "score": float(snap["overall"]["raw"]),
+                    "valuation_pct": float(snap["dimensions"]["valuation"]["percentile"]),
+                    "macro_pct": float(snap["dimensions"]["macro"]["percentile"]),
+                    "technical_pct": float(snap["dimensions"]["technical"]["percentile"]),
+                    "overall_pct": float(snap["overall"]["percentile"]),
+                }
+            else:
+                snap = _proxy_snapshot(panel, date, config, gamma)
+                values = {
+                    "score": _clip_score(
+                        float(anchor["score"])
+                        + damping
+                        * (float(snap["total_raw"]) - float(anchor_model["total_raw"]))
+                    ),
+                    "valuation_pct": _clip01(
+                        float(anchor["valuation_pct"])
+                    + damping
+                    * (
+                        float(snap["dimensions"]["valuation"]["percentile_raw"])
+                        - float(anchor_model["dimensions"]["valuation"]["percentile_raw"])
+                    )
+                    ),
+                    "macro_pct": _clip01(
+                        float(anchor["macro_pct"])
+                        + damping
+                        * (
+                            float(snap["dimensions"]["macro"]["percentile_raw"])
+                            - float(anchor_model["dimensions"]["macro"]["percentile_raw"])
+                        )
+                    ),
+                    "technical_pct": _clip01(
+                        float(anchor["technical_pct"])
+                        + damping
+                        * (
+                            float(snap["dimensions"]["technical"]["percentile_raw"])
+                            - float(anchor_model["dimensions"]["technical"]["percentile_raw"])
+                        )
+                    ),
+                    "overall_pct": _clip01(
+                        float(anchor["overall_pct"])
+                        + damping
+                        * (
+                            float(snap["overall_p_raw"])
+                            - float(anchor_model["overall_p_raw"])
+                        )
+                    ),
+                }
+            points.append(_daily_history_point(date_text, values, meta))
+        histories[code] = {
+            "code": code,
+            "name": str(meta.get("name", code)),
+            "symbol": str(meta.get("symbol", "")),
+            "method": "fixed-offset",
+            "calibration_date": calibration_date,
+            "unit_note": "score: 0-100 points; valuation_pct/macro_pct/technical_pct/overall_pct: 0-100 percent",
+            "points": points,
+        }
+    return histories
 
 
 def prepare_model(
