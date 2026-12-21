@@ -1,7 +1,7 @@
 {
   "slot": "1445",
   "slot_time": "14:45",
-  "generated_at": "2026-12-21 19:56",
+  "generated_at": "2026-12-21 20:18",
   "data_date": "2026-12-21",
   "initialized": false,
   "snapshot_kind": "intraday",
@@ -14,11 +14,11 @@
       "name": "中证全指红利质量指数",
       "family": "quality",
       "family_label": "红利质量",
-      "score": 82.12552108764217,
-      "valuation_pct": 0.9843346764346764,
+      "score": 82.12552108764218,
+      "valuation_pct": 0.9829,
       "macro_pct": 0.9860786324786325,
-      "technical_pct": 0.525229995929996,
-      "overall_pct": 0.9788420024420025
+      "technical_pct": 0.5252299959299959,
+      "overall_pct": 0.9769192419825072
     },
     {
       "code": "931468",
@@ -26,11 +26,11 @@
       "name": "中证红利质量指数",
       "family": "quality",
       "family_label": "红利质量",
-      "score": 72.22411396918878,
-      "valuation_pct": 0.20337304964539007,
-      "macro_pct": 0.36689078014184395,
-      "technical_pct": 0.7293829787234043,
-      "overall_pct": 0.4708049645390071
+      "score": 72.05822793837754,
+      "valuation_pct": 0.20479749665952185,
+      "macro_pct": 0.3577275804849635,
+      "technical_pct": 0.7250339477120576,
+      "overall_pct": 0.4675996740792542
     },
     {
       "code": "932422",
@@ -52,9 +52,9 @@
       "family_label": "红利",
       "score": 52.155394027290065,
       "valuation_pct": 0.06866524822695036,
-      "macro_pct": 0.36069078014184397,
+      "macro_pct": 0.360690780141844,
       "technical_pct": 0.5201978723404256,
-      "overall_pct": 0.2347191489361702
+      "overall_pct": 0.23471914893617019
     },
     {
       "code": "H30269",
@@ -88,7 +88,7 @@
       "family_label": "红利",
       "score": 43.39487765751984,
       "valuation_pct": 0.17948404255319148,
-      "macro_pct": 0.40209078014184396,
+      "macro_pct": 0.402090780141844,
       "technical_pct": 0.2161652482269504,
       "overall_pct": 0.1816787234042553
     },
@@ -112,7 +112,7 @@
       "family_label": "红利低波",
       "score": 55.48935580302121,
       "valuation_pct": 0.28315141843971636,
-      "macro_pct": 0.6582907801418441,
+      "macro_pct": 0.658290780141844,
       "technical_pct": 0.3445191489361702,
       "overall_pct": 0.2866163120567376
     }

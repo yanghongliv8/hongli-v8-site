@@ -421,7 +421,7 @@
     <header class="hero">
       <div class="eyebrow">DIVIDEND V6 · INDEX DETAIL</div>
       <h1>中证红利低波动100指数 <span class="hero-code">930955.CSI</span><span class="family-chip">红利低波</span></h1>
-      <p class="hero-sub">单指数模型拆解 · 作者原榜 2026-12-09（历史） → 新锚点 2026-12-18 → 自建模型 2026-12-21</p>
+      <p class="hero-sub">单指数模型拆解 · 作者原榜 2026-12-09（历史） → 2026-12-18 固定偏移校准 → 自建模型 2026-12-21</p>
     </header>
 
     <main>
@@ -432,7 +432,7 @@
             <span>2026-12-21</span>
           </div>
           <div class="metric-list">
-            <div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:55.53%"></span></span><span class="metric-value">55.53</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:28.69%"></span></span><span class="metric-value">28.69%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:66.14%"></span></span><span class="metric-value">66.14%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:34.36%"></span></span><span class="metric-value">34.36%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:28.93%"></span></span><span class="metric-value">28.93%</span></div>
+            <div class="metric-row metric--score"><span class="metric-label">综合评分</span><span class="metric-bar"><span style="width:55.49%"></span></span><span class="metric-value">55.49</span></div><div class="metric-row metric--valuation"><span class="metric-label">估值面历史百分位</span><span class="metric-bar"><span style="width:28.32%"></span></span><span class="metric-value">28.32%</span></div><div class="metric-row metric--macro"><span class="metric-label">宏观面历史百分位</span><span class="metric-bar"><span style="width:65.83%"></span></span><span class="metric-value">65.83%</span></div><div class="metric-row metric--technical"><span class="metric-label">技术面历史百分位</span><span class="metric-bar"><span style="width:34.45%"></span></span><span class="metric-value">34.45%</span></div><div class="metric-row metric--overall"><span class="metric-label">综合评分历史百分位</span><span class="metric-bar"><span style="width:28.66%"></span></span><span class="metric-value">28.66%</span></div>
           </div>
           <p class="metric-note">当前值为自建代理模型输出，用于观察方向，不是作者原模型在同一日期的真实结果。</p>
           <div class="idx-rating"><span class="rating-badge rating-badge--neutral">中性 · 暂不主动</span></div>
@@ -448,11 +448,11 @@
               <tr><th>指标</th><th>作者原榜</th><th>最新模型</th><th>变化</th></tr>
             </thead>
             <tbody>
-              <tr><td>综合评分</td><td class="author-value">39.15</td><td class="num">55.53</td><td class="num delta-up">+16.38</td></tr><tr><td>估值面历史百分位</td><td class="author-value">2.54%</td><td class="num">28.69%</td><td class="num delta-up">+26.15pp</td></tr><tr><td>宏观面历史百分位</td><td class="author-value">9.67%</td><td class="num">66.14%</td><td class="num delta-up">+56.47pp</td></tr><tr><td>技术面历史百分位</td><td class="author-value">33.38%</td><td class="num">34.36%</td><td class="num delta-up">+0.98pp</td></tr><tr><td>综合评分历史百分位</td><td class="author-value">5.01%</td><td class="num">28.93%</td><td class="num delta-up">+23.92pp</td></tr>
+              <tr><td>综合评分</td><td class="author-value">39.15</td><td class="num">55.49</td><td class="num delta-up">+16.34</td></tr><tr><td>估值面历史百分位</td><td class="author-value">2.54%</td><td class="num">28.32%</td><td class="num delta-up">+25.78pp</td></tr><tr><td>宏观面历史百分位</td><td class="author-value">9.67%</td><td class="num">65.83%</td><td class="num delta-up">+56.16pp</td></tr><tr><td>技术面历史百分位</td><td class="author-value">33.38%</td><td class="num">34.45%</td><td class="num delta-up">+1.07pp</td></tr><tr><td>综合评分历史百分位</td><td class="author-value">5.01%</td><td class="num">28.66%</td><td class="num delta-up">+23.65pp</td></tr>
             </tbody>
           </table>
-          <span class="anchor-badge">作者原榜 2026-12-09（历史） · 最新锚点 2026-12-18</span>
-          <p class="compare-note">作者原榜保留 2026-12-09 原值；最新模型以 2026-12-18 博主截图的 9 只指数数值为新锚点，再按代理因子变化更新。</p>
+          <span class="anchor-badge">作者原榜 2026-12-09（历史） · 2026-12-18 固定偏移校准</span>
+          <p class="compare-note">作者原榜保留 2026-12-09 原值；最新模型先按原模型计算，再加 2026-12-18 我们自己的 17:00 结果与博主截图对照拟合的固定偏移。</p>
         </section>
       </div>
 
@@ -487,14 +487,14 @@
             
                 <div class="factor-row">
                   <div class="factor-name">PE 分位<small>低=便宜 · 权重 20</small></div>
-                  <div class="factor-bar"><span style="width:15.47%"></span></div>
-                  <div class="factor-pct">15.5%</div>
+                  <div class="factor-bar"><span style="width:14.18%"></span></div>
+                  <div class="factor-pct">14.2%</div>
                 </div>
                 
                 <div class="factor-row">
                   <div class="factor-name">PE 一年变化<small>下行=便宜 · 权重 14</small></div>
-                  <div class="factor-bar"><span style="width:87.68%"></span></div>
-                  <div class="factor-pct">87.7%</div>
+                  <div class="factor-bar"><span style="width:87.06%"></span></div>
+                  <div class="factor-pct">87.1%</div>
                 </div>
                 
           </div>
@@ -510,20 +510,20 @@
             
                 <div class="factor-row">
                   <div class="factor-name">沪深300 PE<small>低=环境偏宽 · 权重 10</small></div>
-                  <div class="factor-bar"><span style="width:27.88%"></span></div>
-                  <div class="factor-pct">27.9%</div>
+                  <div class="factor-bar"><span style="width:27.22%"></span></div>
+                  <div class="factor-pct">27.2%</div>
                 </div>
                 
                 <div class="factor-row">
                   <div class="factor-name">十年国债 ETF 动量<small>价格涨=利率降 · 权重 9</small></div>
-                  <div class="factor-bar"><span style="width:70.30%"></span></div>
-                  <div class="factor-pct">70.3%</div>
+                  <div class="factor-bar"><span style="width:70.66%"></span></div>
+                  <div class="factor-pct">70.7%</div>
                 </div>
                 
                 <div class="factor-row">
                   <div class="factor-name">USD/CNH 60日<small>人民币偏强 · 权重 7</small></div>
-                  <div class="factor-bar"><span style="width:40.87%"></span></div>
-                  <div class="factor-pct">40.9%</div>
+                  <div class="factor-bar"><span style="width:40.96%"></span></div>
+                  <div class="factor-pct">41.0%</div>
                 </div>
                 
           </div>
@@ -539,8 +539,8 @@
             
                 <div class="factor-row">
                   <div class="factor-name">相对200日均线<small>站上=趋势强 · 权重 8</small></div>
-                  <div class="factor-bar"><span style="width:60.28%"></span></div>
-                  <div class="factor-pct">60.3%</div>
+                  <div class="factor-bar"><span style="width:62.32%"></span></div>
+                  <div class="factor-pct">62.3%</div>
                 </div>
                 
                 <div class="factor-row">
@@ -551,14 +551,14 @@
                 
                 <div class="factor-row">
                   <div class="factor-name">60日动量<small>涨得稳=强 · 权重 8</small></div>
-                  <div class="factor-bar"><span style="width:87.59%"></span></div>
-                  <div class="factor-pct">87.6%</div>
+                  <div class="factor-bar"><span style="width:87.68%"></span></div>
+                  <div class="factor-pct">87.7%</div>
                 </div>
                 
                 <div class="factor-row">
                   <div class="factor-name">20日动量<small>短期趋势 · 权重 4</small></div>
-                  <div class="factor-bar"><span style="width:60.55%"></span></div>
-                  <div class="factor-pct">60.5%</div>
+                  <div class="factor-bar"><span style="width:61.61%"></span></div>
+                  <div class="factor-pct">61.6%</div>
                 </div>
                 
                 <div class="factor-row">
@@ -569,8 +569,8 @@
                 
                 <div class="factor-row">
                   <div class="factor-name">RSI14 低位<small>越低=越超卖 · 权重 6</small></div>
-                  <div class="factor-bar"><span style="width:40.78%"></span></div>
-                  <div class="factor-pct">40.8%</div>
+                  <div class="factor-bar"><span style="width:38.65%"></span></div>
+                  <div class="factor-pct">38.7%</div>
                 </div>
                 
           </div>
@@ -583,11 +583,11 @@
         <h2>这页怎么算</h2>
         <ul>
           <li>9 只指数共用同一套 11 个子因子：估值（PE、PE 一年变化）、宏观（沪深300 PE、十年国债 ETF 动量、USD/CNH）、技术（趋势、动量、相对沪深300强弱、RSI）。</li>
-          <li>作者原榜只有综合评分和四个历史百分位，没有公布各维度原始分与权重，因此除了 931468 以外的 8 只无法反推出作者原公式；这里是在 2026-12-18 新锚点上的自建更新，旧 2026-12-09 原榜保留对照。</li>
-          <li>最新值 = 2026-12-18 截图数值 + 0.5 ×（自建因子变化）。阻尼是为了避免把短历史指数的小样本波动放大。</li>
+          <li>作者原榜只有综合评分和四个历史百分位，没有公布各维度原始分与权重，因此除了 931468 以外的 8 只无法反推出作者原公式；这里先按原模型自建更新，再加 2026-12-18 对照得到的固定偏移，旧 2026-12-09 原榜保留对照。</li>
+          <li>最新值 = 原模型值 + 固定偏移；原模型按 0.5 × 自建因子变化并保持短历史指数的阻尼。偏移用“博主 12-18 值 − 我们 12-18 值”得到。</li>
           <li>数据来源：中证指数有限公司（指数行情与 PE 历史）、东方财富（十年国债 ETF、USD/CNH）。</li>
         </ul>
-        <p class="sample-line">样本窗口：2022-04-28 → 2026-12-21 · 1128 条完整观测 · 生成于 2026-12-21 20:03（Asia/Shanghai） · 数据源：实时 20/22；缓存回退 2 项（十年国债 ETF 行情、USD/CNH 行情）</p>
+        <p class="sample-line">样本窗口：2022-04-28 → 2026-12-21 · 1128 条完整观测 · 生成于 2026-12-21 20:18（Asia/Shanghai） · 数据源：实时 20/22；缓存回退 2 项（十年国债 ETF 行情、USD/CNH 行情）</p>
       </section>
     </main>
 
