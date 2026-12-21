@@ -390,17 +390,31 @@ def _intraday_minute_url(secid: str, day_compact: str) -> str:
     )
 
 
-def _fetch_minute_bars(secid: str, day_compact: str, timeout: float = 20.0) -> list[str]:
-    data = _fetch(
-        _intraday_minute_url(secid, day_compact),
-        "https://quote.eastmoney.com/",
-        timeout,
+def _intraday_trends_url(secid: str) -> str:
+    return (
+        "https://push2.eastmoney.com/api/qt/stock/trends2/get"
+        f"?secid={secid}&fields1=f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,f13"
+        "&fields2=f51,f52,f53,f54,f55,f56,f57,f58&ndays=1&iscr=0"
+        "&ut=fa5fd1943c7b386f172d6893dbfba10b"
     )
-    payload = data.get("data")
-    lines = payload.get("klines") if isinstance(payload, dict) else None
-    if not isinstance(lines, list) or not lines:
-        raise ValueError("分钟行情为空")
-    return [str(line) for line in lines]
+
+
+def _fetch_minute_bars(secid: str, day_compact: str, timeout: float = 20.0) -> list[str]:
+    errors: list[str] = []
+    for url, field in (
+        (_intraday_trends_url(secid), "trends"),
+        (_intraday_minute_url(secid, day_compact), "klines"),
+    ):
+        try:
+            data = _fetch(url, "https://quote.eastmoney.com/", timeout)
+            payload = data.get("data")
+            lines = payload.get(field) if isinstance(payload, dict) else None
+            if not isinstance(lines, list) or not lines:
+                raise ValueError("分钟行情为空")
+            return [str(line) for line in lines]
+        except Exception as exc:  # noqa: BLE001 - try the alternate endpoint
+            errors.append(str(exc)[:100])
+    raise ValueError("；".join(errors))
 
 
 def _minute_close_at(
