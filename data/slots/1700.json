@@ -1,7 +1,7 @@
 {
   "slot": "1700",
   "slot_time": "17:00",
-  "generated_at": "2026-12-21 20:03",
+  "generated_at": "2026-12-21 20:19",
   "data_date": "2026-12-21",
   "initialized": false,
   "snapshot_kind": "close",
@@ -14,11 +14,11 @@
       "name": "中证全指红利质量指数",
       "family": "quality",
       "family_label": "红利质量",
-      "score": 82.1668718129238,
-      "valuation_pct": 0.9857591778591779,
+      "score": 82.16687181292382,
+      "valuation_pct": 0.9829,
       "macro_pct": 0.9932011396011396,
       "technical_pct": 0.5280789987789988,
-      "overall_pct": 0.9802665038665039
+      "overall_pct": 0.9769192419825072
     },
     {
       "code": "931468",
@@ -26,11 +26,11 @@
       "name": "中证红利质量指数",
       "family": "quality",
       "family_label": "红利质量",
-      "score": 72.30886139078822,
-      "valuation_pct": 0.2113517730496454,
-      "macro_pct": 0.3699936170212766,
-      "technical_pct": 0.7315992907801419,
-      "overall_pct": 0.4756808510638298
+      "score": 72.22772278157646,
+      "valuation_pct": 0.2189373198550194,
+      "macro_pct": 0.36207113476523006,
+      "technical_pct": 0.7279372178290987,
+      "overall_pct": 0.4741635496725962
     },
     {
       "code": "932422",
@@ -39,7 +39,7 @@
       "family": "lowvol",
       "family_label": "红利低波",
       "score": 40.73941014727316,
-      "valuation_pct": 0.8002393356144853,
+      "valuation_pct": 0.8002393356144852,
       "macro_pct": 0.8400810806957515,
       "technical_pct": 0.5146131023666951,
       "overall_pct": 0.7952849586541204
@@ -53,8 +53,8 @@
       "score": 52.179667728075486,
       "valuation_pct": 0.07442765957446809,
       "macro_pct": 0.3637936170212766,
-      "technical_pct": 0.5170950354609929,
-      "overall_pct": 0.23649219858156026
+      "technical_pct": 0.517095035460993,
+      "overall_pct": 0.23649219858156023
     },
     {
       "code": "H30269",
@@ -88,7 +88,7 @@
       "family_label": "红利",
       "score": 43.394413009848066,
       "valuation_pct": 0.18014893617021277,
-      "macro_pct": 0.4051936170212766,
+      "macro_pct": 0.40519361702127665,
       "technical_pct": 0.2157219858156029,
       "overall_pct": 0.1816787234042553
     },
@@ -100,7 +100,7 @@
       "family_label": "红利低波",
       "score": 35.27346463542972,
       "valuation_pct": 0.030408510638297852,
-      "macro_pct": 0.2113936170212766,
+      "macro_pct": 0.21139361702127657,
       "technical_pct": 0.39348723404255315,
       "overall_pct": 0.12153049645390074
     },
