@@ -465,7 +465,7 @@ def _intraday_unavailable(reason: str, target_time: str) -> dict[str, Any]:
 def apply_intraday_snapshot(
     raw: dict[str, dict[str, Any]],
     config: dict[str, Any],
-    target_time: str = "14:50",
+    target_time: str = "14:45",
 ) -> dict[str, Any]:
     """Append a synthetic intraday day to daily raw data.
 
@@ -481,6 +481,18 @@ def apply_intraday_snapshot(
         return _intraday_unavailable(
             f"当前北京时间 {now.strftime('%H:%M')} 还没到 {target_time}", target_time
         )
+    if now.strftime("%H:%M") == target_time:
+        hour_text, minute_text = target_time.split(":")
+        bar_end = now.replace(
+            hour=int(hour_text),
+            minute=int(minute_text),
+            second=5,
+            microsecond=0,
+        ) + timedelta(minutes=1)
+        wait_seconds = (bar_end - now).total_seconds()
+        if wait_seconds > 0:
+            time.sleep(wait_seconds)
+            now = now_cn()
 
     codes: list[str] = []
     for meta in config.get("list_indices", []):

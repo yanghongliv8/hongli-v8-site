@@ -13,10 +13,10 @@ on:
       slot:
         description: 时间段
         required: true
-        default: '1450'
+        default: '1445'
         type: choice
         options:
-          - '1450'
+          - '1445'
           - '1700'
       initialize:
         description: 初始化两个时段快照（仅搭建/测试时使用）

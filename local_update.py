@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fast local update for the 14:50 and 17:00 snapshots.
+"""Fast local update for the 14:45 and 17:00 snapshots.
 
 This script is meant to run on the laptop:
 1. Build the selected snapshot locally (same model as build.py).
@@ -15,9 +15,11 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import os
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -33,25 +35,12 @@ LOG_DIR = ROOT / "logs"
 LOG_FILE = LOG_DIR / "local-update.log"
 DEPLOY_WORKFLOW_PATH = ".github/workflows/deploy-pages.yml"
 CN_TZ = timezone(timedelta(hours=8))
-SLOT_TIMES = {"1450": "14:50", "1700": "17:00"}
-SLOT_KINDS = {"1450": "intraday", "1700": "close"}
+SLOT_TIMES = {"1445": "14:45", "1700": "17:00"}
+SLOT_KINDS = {"1445": "intraday", "1700": "close"}
 
 
 def now_cn() -> datetime:
     return datetime.now(CN_TZ)
-
-
-def wait_for_intraday_bar(slot: str) -> None:
-    """At the 14:50 run, wait for the 14:50 one-minute bar to finish."""
-    if slot != "1450":
-        return
-    now = now_cn()
-    if now.hour == 14 and now.minute == 50:
-        target = now.replace(minute=51, second=5, microsecond=0)
-        wait_seconds = (target - now).total_seconds()
-        if wait_seconds > 0:
-            log(f"等待 14:50 分钟行情完成（约 {wait_seconds:.0f} 秒）")
-            time.sleep(wait_seconds)
 
 
 def log(message: str) -> None:
@@ -67,6 +56,9 @@ def run_local_build(slot: str) -> tuple[float, dict[str, Any] | None, bool]:
     slot_file = ROOT / "data" / "slots" / f"{slot}.json"
     started = time.monotonic()
     log(f"开始本地构建 --slot {slot}")
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     proc = subprocess.run(
         [sys.executable, str(BUILD_SCRIPT), "--slot", slot],
         cwd=ROOT,
@@ -75,6 +67,7 @@ def run_local_build(slot: str) -> tuple[float, dict[str, Any] | None, bool]:
         encoding="utf-8",
         errors="replace",
         timeout=480,
+        env=env,
     )
     elapsed = time.monotonic() - started
     output = ((proc.stdout or "") + (proc.stderr or "")).strip()
@@ -86,7 +79,7 @@ def run_local_build(slot: str) -> tuple[float, dict[str, Any] | None, bool]:
         if slot == "1700":
             log("官方收盘数据尚未发布或 17:00 快照已存在，本次不写入")
             return elapsed, None, True
-        raise RuntimeError("本地构建未写入 14:50 快照（非交易日或分钟行情不可用）")
+        raise RuntimeError("本地构建未写入 14:45 快照（非交易日或分钟行情不可用）")
     if not slot_file.is_file():
         raise RuntimeError(f"没有生成 {slot} 快照文件")
     payload = json.loads(slot_file.read_text(encoding="utf-8"))
@@ -110,7 +103,7 @@ def sync_remote_slots(token: str) -> None:
     """Make the local compare page use the latest remote 17:00 close slot."""
     client = gh.GitHubClient(token)
     repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
-    for slot in ("1450", "1700"):
+    for slot in ("1445", "1700"):
         try:
             content = client.request(
                 "GET",
@@ -163,12 +156,16 @@ def upload_files(
             for item in remote_tree.get("tree", [])
             if item.get("type") == "blob"
         }
-        entries: list[dict[str, Any]] = []
-        changed: list[str] = []
+        pending: list[tuple[str, bytes]] = []
         for remote_path, content in files:
             local_sha = gh._git_blob_sha(content)
             if remote_sha.get(remote_path) == local_sha:
                 continue
+            pending.append((remote_path, content))
+        changed = [remote_path for remote_path, _ in pending]
+
+        def make_entry(item: tuple[str, bytes]) -> dict[str, Any]:
+            remote_path, content = item
             blob = client.request(
                 "POST",
                 f"{repo_path}/git/blobs",
@@ -177,15 +174,15 @@ def upload_files(
                     "encoding": "base64",
                 },
             )
-            entries.append(
-                {
-                    "path": remote_path,
-                    "mode": "100644",
-                    "type": "blob",
-                    "sha": blob["sha"],
-                }
-            )
-            changed.append(remote_path)
+            return {
+                "path": remote_path,
+                "mode": "100644",
+                "type": "blob",
+                "sha": blob["sha"],
+            }
+
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            entries = list(executor.map(make_entry, pending))
         if not entries:
             log("GitHub 仓库已是最新，没有需要上传的文件")
             return head_sha, changed, 0
@@ -305,8 +302,8 @@ def main() -> int:
     parser.add_argument(
         "--slot",
         choices=tuple(SLOT_TIMES),
-        default="1450",
-        help="要计算发布的快照时段（默认 1450）",
+        default="1445",
+        help="要计算发布的快照时段（默认 1445）",
     )
     parser.add_argument(
         "--skip-weekend",
@@ -320,7 +317,6 @@ def main() -> int:
         log(f"周末休市，跳过本地 {slot} 更新")
         return 0
     try:
-        wait_for_intraday_bar(slot)
         token = gh.load_token()
         sync_remote_slots(token)
         slot_file = ROOT / "data" / "slots" / f"{slot}.json"
@@ -339,7 +335,7 @@ def main() -> int:
             if slot == "1700":
                 log("17:00 官方收盘数据尚未发布，等待后续重试")
                 return 0
-            raise RuntimeError("14:50 分钟快照未写入")
+            raise RuntimeError("14:45 分钟快照未写入")
         if payload is None:
             raise RuntimeError(f"{slot} 构建没有返回快照数据")
         generated_at = str(payload.get("generated_at", ""))
