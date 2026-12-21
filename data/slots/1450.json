@@ -1,8 +1,8 @@
 {
   "slot": "1450",
   "slot_time": "14:50",
-  "generated_at": "2026-12-18 22:59",
-  "data_date": "2026-12-18",
+  "generated_at": "2026-12-21 14:52",
+  "data_date": "2026-12-21",
   "initialized": false,
   "snapshot_kind": "intraday",
   "capture_time": "14:50",
@@ -14,11 +14,11 @@
       "name": "中证全指红利质量指数",
       "family": "quality",
       "family_label": "红利质量",
-      "score": 74.07045930280239,
+      "score": 74.1225123211603,
       "valuation_pct": 1.0,
-      "macro_pct": 0.8668078717201165,
-      "technical_pct": 0.5464040816326531,
-      "overall_pct": 0.9959093294460641
+      "macro_pct": 0.8485722184844633,
+      "technical_pct": 0.5537626489912204,
+      "overall_pct": 1.0
     },
     {
       "code": "931468",
@@ -26,11 +26,11 @@
       "name": "中证红利质量指数",
       "family": "quality",
       "family_label": "红利质量",
-      "score": 81.67367054836728,
-      "valuation_pct": 0.5767308918020145,
-      "macro_pct": 0.7366304812444917,
-      "technical_pct": 0.7685328063793248,
-      "overall_pct": 0.779920612201141
+      "score": 81.18616657001928,
+      "valuation_pct": 0.5633662630378169,
+      "macro_pct": 0.6874489481670244,
+      "technical_pct": 0.7510817889403165,
+      "overall_pct": 0.7578760013869851
     },
     {
       "code": "932422",
@@ -38,11 +38,11 @@
       "name": "中证A500红利低波动指数",
       "family": "lowvol",
       "family_label": "红利低波",
-      "score": 31.21832949010814,
-      "valuation_pct": 0.426473128742515,
-      "macro_pct": 0.5709500748502994,
-      "technical_pct": 0.3106613023952096,
-      "overall_pct": 0.46202148203592813
+      "score": 31.4214930014679,
+      "valuation_pct": 0.43148988095238094,
+      "macro_pct": 0.5358684523809524,
+      "technical_pct": 0.3555982142857143,
+      "overall_pct": 0.4620482142857143
     },
     {
       "code": "000922",
@@ -50,11 +50,11 @@
       "name": "中证红利指数",
       "family": "dividend",
       "family_label": "红利",
-      "score": 52.933936223325915,
-      "valuation_pct": 0.07084680851063829,
-      "macro_pct": 0.2894943262411348,
-      "technical_pct": 0.7113574468085107,
-      "overall_pct": 0.32480709219858156
+      "score": 52.91112463925168,
+      "valuation_pct": 0.06907375886524822,
+      "macro_pct": 0.2527035460992908,
+      "technical_pct": 0.7255418439716312,
+      "overall_pct": 0.323477304964539
     },
     {
       "code": "H30269",
@@ -62,11 +62,11 @@
       "name": "中证红利低波动指数",
       "family": "lowvol",
       "family_label": "红利低波",
-      "score": 41.20775869918108,
-      "valuation_pct": 0.1999014184397163,
-      "macro_pct": 0.2956943262411348,
-      "technical_pct": 0.38378652482269504,
-      "overall_pct": 0.22720921985815606
+      "score": 41.15173705775023,
+      "valuation_pct": 0.20034468085106383,
+      "macro_pct": 0.2589035460992908,
+      "technical_pct": 0.3864460992907801,
+      "overall_pct": 0.22410638297872343
     },
     {
       "code": "H50040",
@@ -74,11 +74,11 @@
       "name": "上证红利低波动指数",
       "family": "lowvol",
       "family_label": "红利低波",
-      "score": 42.93026381435625,
-      "valuation_pct": 0.12253404255319147,
-      "macro_pct": 0.3551943262411348,
-      "technical_pct": 0.43027092198581557,
-      "overall_pct": 0.1872
+      "score": 42.93398108685089,
+      "valuation_pct": 0.12297730496453899,
+      "macro_pct": 0.3184035460992908,
+      "technical_pct": 0.43736312056737586,
+      "overall_pct": 0.18764326241134754
     },
     {
       "code": "000015",
@@ -86,11 +86,11 @@
       "name": "上证红利指数",
       "family": "dividend",
       "family_label": "红利",
-      "score": 38.896349312760776,
-      "valuation_pct": 0.10804255319148937,
-      "macro_pct": 0.2784943262411348,
-      "technical_pct": 0.28202836879432625,
-      "overall_pct": 0.16097943262411352
+      "score": 38.9066612938448,
+      "valuation_pct": 0.10006382978723405,
+      "macro_pct": 0.2417035460992908,
+      "technical_pct": 0.29089361702127664,
+      "overall_pct": 0.16319574468085107
     },
     {
       "code": "931446",
@@ -98,11 +98,11 @@
       "name": "中证东方红红利低波动指数",
       "family": "lowvol",
       "family_label": "红利低波",
-      "score": 32.38193929265468,
-      "valuation_pct": 0.015286524822695022,
-      "macro_pct": 0.11559432624113476,
-      "technical_pct": 0.32169929078014187,
-      "overall_pct": 0.0640914893617021
+      "score": 32.46103767102005,
+      "valuation_pct": 0.016173049645390073,
+      "macro_pct": 0.07880354609929079,
+      "technical_pct": 0.3403163120567376,
+      "overall_pct": 0.0711836879432624
     },
     {
       "code": "930955",
@@ -110,11 +110,11 @@
       "name": "中证红利低波动100指数",
       "family": "lowvol",
       "family_label": "红利低波",
-      "score": 39.9389081874077,
-      "valuation_pct": 0.0648503546099291,
-      "macro_pct": 0.09049432624113475,
-      "technical_pct": 0.36482836879432623,
-      "overall_pct": 0.10329148936170215
+      "score": 39.936804827725915,
+      "valuation_pct": 0.0637421985815603,
+      "macro_pct": 0.053703546099290775,
+      "technical_pct": 0.3719205673758865,
+      "overall_pct": 0.10373475177304967
     }
   ]
 }
