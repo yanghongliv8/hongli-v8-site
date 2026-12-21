@@ -878,11 +878,11 @@
         <span>数据日期 <time id="scoreDate">%%LATEST_DATE%%</time></span>
         <span class="mode-chip">自建模型 · 仅最新值</span>
       </div>
-      <p class="hero-sub">这页只显示九只红利/红利质量/红利低波指数的最新自建模型估算，不含作者原榜。点卡片看单指数拆解；需要核对作者原值时再进完整对照版。</p>
+      <p class="hero-sub">这页只显示九只红利/红利质量/红利低波指数的最新自建模型估算，已用 %%LATEST_ANCHOR_DATE%% 博主截图重新锚定。点卡片看单指数拆解；历史原榜与旧锚点见完整对照版。</p>
     </header>
 
     <div class="latest-callout">
-      <div><b>口径：</b>931468 沿用上一版 %%DETAIL_ANCHOR_DATE%% 详细模型；其余 8 只是 %%ANCHOR_DATE%% 作者原榜 + 自建因子变化 × %%DAMPING_TEXT%% 阻尼。作者公式未公开，本页不是作者原值。</div>
+      <div><b>口径：</b>9 只指数均以 %%LATEST_ANCHOR_DATE%% 博主截图的综合评分和四个历史分位为新锚点，再按自建因子变化 × %%DAMPING_TEXT%% 阻尼更新。%%ANCHOR_DATE%% 作者原榜和 %%DETAIL_ANCHOR_DATE%% 详细模型保留作历史；作者公式未公开，本页不是作者原值。</div>
       <a href="index.html">看作者原榜与完整对照 →</a>
     </div>
 
@@ -924,7 +924,7 @@
           <li><b>9 只正式指数：</b>2 只红利质量、2 只红利、5 只红利低波；本页只保留自建模型的最新估算值，不再混合作者原榜。</li>
           <li><b>综合评分</b>是模型给出的 0–100 分值；<b>四个历史百分位</b>分别对应估值面、宏观面、技术面与综合评分的自身历史位置。</li>
           <li>默认按「综合评分历史百分位」降序排列；上面可以改按估值面、宏观面、技术面或综合评分排序，也可以按类别筛选。</li>
-          <li>这些数字来自公开数据代理因子，不是作者原程序输出；作者原榜、两张截图对照和上一版 931468 看板都保留在 <a href="index.html">完整对照版</a>。</li>
+          <li>这些数字来自公开数据代理因子，不是作者原程序输出；作者原榜、旧锚点对照和 931468 历史详细看板都保留在 <a href="index.html">完整对照版</a>；新锚点原图见 <a href="%%LATEST_ANCHOR_REF%%" target="_blank" rel="noreferrer">%%LATEST_ANCHOR_DATE%% 截图</a>。</li>
         </ul>
       </article>
       <article class="note-card">
@@ -932,8 +932,8 @@
         <h3>模型口径与已知限制</h3>
         <ul>
           <li>作者未公开 V6 的子因子、权重和阈值。本程序用 11 个公开代理因子重建，最新日期为 <b>%%LATEST_DATE%%</b>。</li>
-          <li><b>931468：</b>直接沿用上一版 %%DETAIL_ANCHOR_DATE%% 带原始维度分的详细校准模型。</li>
-          <li><b>其余 8 只：</b>以 %%ANCHOR_DATE%% 作者原榜为锚 + 自建因子变化 × %%DAMPING_TEXT%%，不能保证复现作者后续原值。</li>
+          <li><b>最新模型：</b>9 只指数以 %%LATEST_ANCHOR_DATE%% 截图数值为锚 + 自建因子变化 × %%DAMPING_TEXT%% 阻尼；锚点日与截图一致，后续不能保证复现作者原值。</li>
+          <li><b>历史保留：</b>%%ANCHOR_DATE%% 作者原榜仍可切换查看；931468 的 %%DETAIL_ANCHOR_DATE%% 带原始维度分详细模型保留在详细拆解页，不作为最新值。</li>
           <li>932315、932422 的 PE 历史较短，回溯窗口只覆盖可用交易日；它们的历史分位参考性弱于长历史指数。</li>
           <li>本页是个人研究复刻，与作者、公众号及中证指数有限公司无关联，不构成投资建议。</li>
         </ul>

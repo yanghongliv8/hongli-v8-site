@@ -52,15 +52,20 @@ def log(message: str) -> None:
         handle.write(line + "\n")
 
 
-def run_local_build(slot: str) -> tuple[float, dict[str, Any] | None, bool]:
+def run_local_build(
+    slot: str, force: bool = False
+) -> tuple[float, dict[str, Any] | None, bool]:
     slot_file = ROOT / "data" / "slots" / f"{slot}.json"
     started = time.monotonic()
     log(f"开始本地构建 --slot {slot}")
     env = dict(os.environ)
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONUTF8"] = "1"
+    command = [sys.executable, str(BUILD_SCRIPT), "--slot", slot]
+    if force:
+        command.append("--force")
     proc = subprocess.run(
-        [sys.executable, str(BUILD_SCRIPT), "--slot", slot],
+        command,
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -310,6 +315,11 @@ def main() -> int:
         action="store_true",
         help="周末直接跳过（计划任务使用）",
     )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="强制重写已存在的当天 17:00 快照（校准回填使用）",
+    )
     args = parser.parse_args()
     slot = args.slot
     started = time.monotonic()
@@ -321,7 +331,7 @@ def main() -> int:
         sync_remote_slots(token)
         slot_file = ROOT / "data" / "slots" / f"{slot}.json"
         today = now_cn().date().isoformat()
-        if slot == "1700" and slot_file.is_file():
+        if slot == "1700" and slot_file.is_file() and not args.force:
             current = json.loads(slot_file.read_text(encoding="utf-8"))
             if (
                 current.get("snapshot_kind") == "close"
@@ -330,7 +340,7 @@ def main() -> int:
             ):
                 log("远端 17:00 收盘快照已是今天的官方数据，本次无需重跑")
                 return 0
-        build_seconds, payload, skipped = run_local_build(slot)
+        build_seconds, payload, skipped = run_local_build(slot, force=args.force)
         if skipped:
             if slot == "1700":
                 log("17:00 官方收盘数据尚未发布，等待后续重试")

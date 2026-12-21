@@ -17,14 +17,14 @@
   },
   "author_display": {
     "date": "2026-12-14",
-    "score": 81.00,
+    "score": 81.0,
     "valuation_raw": 28.77,
     "valuation_max": 34,
     "macro_raw": 23.58,
     "macro_max": 26,
     "technical_raw": 28.66,
     "technical_max": 40,
-    "overall_raw": 81.00,
+    "overall_raw": 81.0,
     "overall_max": 100,
     "valuation_pct": 56.97,
     "macro_pct": 74.89,
@@ -35,7 +35,7 @@
   "source_article": "https://mp.weixin.qq.com/s/h5BzzgZJEkjH33TmFSSw1A",
   "source_account": "纳指红利养老之路",
   "list_anchor_date": "2026-12-09",
-  "list_default_mode": "author",
+  "list_default_mode": "latest",
   "list_update_damping": 0.5,
   "list_source_article": "https://mp.weixin.qq.com/s/hTcA9uOl4vRoxjOmssNBTw",
   "list_source_title": "红利指数策略评分-20261209",
@@ -57,6 +57,13 @@
         "macro_pct": 0.9107,
         "technical_pct": 0.4762,
         "overall_pct": 0.8333
+      },
+      "latest_anchor": {
+        "score": 82.02,
+        "valuation_pct": 0.9829,
+        "macro_pct": 0.9886,
+        "technical_pct": 0.5143,
+        "overall_pct": 0.9714
       }
     },
     {
@@ -67,11 +74,18 @@
       "family_label": "红利质量",
       "use_detail": true,
       "author": {
-        "score": 80.20,
+        "score": 80.2,
         "valuation_pct": 0.5365,
         "macro_pct": 0.6459,
         "technical_pct": 0.7278,
         "overall_pct": 0.7206
+      },
+      "latest_anchor": {
+        "score": 72.39,
+        "valuation_pct": 0.2016,
+        "macro_pct": 0.3926,
+        "technical_pct": 0.748,
+        "overall_pct": 0.481
       }
     },
     {
@@ -86,6 +100,13 @@
         "macro_pct": 0.6038,
         "technical_pct": 0.3585,
         "overall_pct": 0.3962
+      },
+      "latest_anchor": {
+        "score": 40.26,
+        "valuation_pct": 0.7833,
+        "macro_pct": 0.8333,
+        "technical_pct": 0.4667,
+        "overall_pct": 0.7833
       }
     },
     {
@@ -100,6 +121,13 @@
         "macro_pct": 0.2957,
         "technical_pct": 0.5704,
         "overall_pct": 0.2233
+      },
+      "latest_anchor": {
+        "score": 52.08,
+        "valuation_pct": 0.0598,
+        "macro_pct": 0.3864,
+        "technical_pct": 0.5069,
+        "overall_pct": 0.2294
       }
     },
     {
@@ -114,6 +142,13 @@
         "macro_pct": 0.3019,
         "technical_pct": 0.3829,
         "overall_pct": 0.2015
+      },
+      "latest_anchor": {
+        "score": 50.2,
+        "valuation_pct": 0.3244,
+        "macro_pct": 0.5719,
+        "technical_pct": 0.4062,
+        "overall_pct": 0.3099
       }
     },
     {
@@ -128,6 +163,13 @@
         "macro_pct": 0.3614,
         "technical_pct": 0.4152,
         "overall_pct": 0.1872
+      },
+      "latest_anchor": {
+        "score": 46.29,
+        "valuation_pct": 0.1748,
+        "macro_pct": 0.59,
+        "technical_pct": 0.3475,
+        "overall_pct": 0.226
       }
     },
     {
@@ -138,10 +180,17 @@
       "family_label": "红利",
       "author": {
         "score": 38.52,
-        "valuation_pct": 0.1240,
+        "valuation_pct": 0.124,
         "macro_pct": 0.2847,
-        "technical_pct": 0.2510,
+        "technical_pct": 0.251,
         "overall_pct": 0.1366
+      },
+      "latest_anchor": {
+        "score": 43.29,
+        "valuation_pct": 0.1735,
+        "macro_pct": 0.4278,
+        "technical_pct": 0.2073,
+        "overall_pct": 0.1737
       }
     },
     {
@@ -156,6 +205,13 @@
         "macro_pct": 0.1218,
         "technical_pct": 0.3381,
         "overall_pct": 0.0734
+      },
+      "latest_anchor": {
+        "score": 35.09,
+        "valuation_pct": 0.0211,
+        "macro_pct": 0.234,
+        "technical_pct": 0.3762,
+        "overall_pct": 0.1038
       }
     },
     {
@@ -170,7 +226,17 @@
         "macro_pct": 0.0967,
         "technical_pct": 0.3338,
         "overall_pct": 0.0501
+      },
+      "latest_anchor": {
+        "score": 55.45,
+        "valuation_pct": 0.2816,
+        "macro_pct": 0.684,
+        "technical_pct": 0.3392,
+        "overall_pct": 0.2844
       }
     }
-  ]
+  ],
+  "latest_anchor_date": "2026-12-18",
+  "latest_update_damping": 0.5,
+  "latest_anchor_reference": "reference/author_list_2026-12-18.jpg"
 }

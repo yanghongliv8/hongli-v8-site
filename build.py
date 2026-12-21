@@ -30,6 +30,7 @@ SITE_DIR = ROOT / "site"
 SLOT_SNAPSHOT_DIR = ROOT / "data" / "slots"
 SITE_REFERENCE_FILES = (
     "author_2026-12-14.jpg",
+    "author_list_2026-12-18.jpg",
     "author_list_2026-12-09_bottom.jpg",
     "author_list_2026-12-09_header.jpg",
     "author_list_2026-12-09_top.jpg",
@@ -488,6 +489,12 @@ def _replacements(
         "%%SAMPLE_COUNT%%": str(latest["sample_count"]),
         "%%DIM_CARDS%%": _dim_cards(latest),
         "%%AUTHOR_DATE%%": html.escape(config["anchor_date"]),
+        "%%LATEST_ANCHOR_DATE%%": html.escape(
+            str(config.get("latest_anchor_date", config.get("list_anchor_date", "")))
+        ),
+        "%%LATEST_ANCHOR_REF%%": html.escape(
+            str(config.get("latest_anchor_reference") or "#"), quote=True
+        ),
         "%%AUTHOR_SHORT_DATE%%": html.escape(str(author["date"])),
         "%%CHECK_BADGE%%": html.escape(check_badge),
         "%%CHECK_BADGE_CLASS%%": "" if all_match else "check-badge--warn",
@@ -646,14 +653,14 @@ def _merged_931468_section(bundle: dict[str, Any], config: dict[str, Any]) -> st
       <div class="merged-head">
         <div>
           <div class="eyebrow">MERGED WITH THE PREVIOUS VERSION</div>
-          <h2 id="merged-931468-title">931468：上一版 12-14 详细模型，已接入九指数最新模式</h2>
-          <p>931468 的数据最完整：2026-12-09 有九指数榜单行，2026-12-14 有带原始维度分的单指数详情图。最新模式中它直接沿用上一版详细模型；其余 8 只只有 12-09 的单行数据，无法做到同样的双锚点精度。</p>
+          <h2 id="merged-931468-title">931468：上一版 12-14 详细模型（历史保留）</h2>
+          <p>931468 的 2026-12-09 九指数榜单行和 2026-12-14 原始维度分详情图保留作历史对照。当前最新模型已统一改用 2026-12-18 博主截图的新锚点，不再把本页历史模型当作最新值。</p>
         </div>
-        <a class="merged-link" href="detail-931468.html">打开上一版完整看板 →</a>
+        <a class="merged-link" href="detail-931468.html">打开 12-14 历史详细看板 →</a>
       </div>
       <div class="merged-grid">
         <div>
-          <div class="merged-kicker">最新模型（{html.escape(latest["date"])}）</div>
+          <div class="merged-kicker">12-14 详细模型回算 · 历史口径（{html.escape(latest["date"])}）</div>
           <div class="merged-score"><span class="big">{fmt_score(float(overall["raw"]))}</span><span class="max">/ 100</span></div>
           <div class="merged-meta">综合分位 {fmt_pct(float(overall["percentile"]))} · {html.escape(overall["rating"])}</div>
         </div>
@@ -699,6 +706,10 @@ def _list_replacements(
         "%%DEFAULT_MODE%%": default_mode,
         "%%INDEX_COUNT%%": str(len(entries)),
         "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
+        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_anchor_date"])),
+        "%%LATEST_ANCHOR_REF%%": html.escape(
+            str(listing.get("latest_anchor_reference") or "#"), quote=True
+        ),
         "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
         "%%INITIAL_DATE%%": html.escape(str(initial_date)),
         "%%INITIAL_MODE_LABEL%%": initial_label,
@@ -751,6 +762,10 @@ def _latest_replacements(
         "%%INDEX_COUNT%%": str(len(entries)),
         "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
         "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
+        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_anchor_date"])),
+        "%%LATEST_ANCHOR_REF%%": html.escape(
+            str(listing.get("latest_anchor_reference") or "#"), quote=True
+        ),
         "%%DETAIL_ANCHOR_DATE%%": html.escape(str(config["anchor_date"])),
         "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
         "%%LATEST_BOARD%%": latest_cards,
@@ -851,6 +866,10 @@ def render_proxy_detail_html(
         "%%SYMBOL%%": html.escape(entry["symbol"]),
         "%%FAMILY_LABEL%%": html.escape(entry["family_label"]),
         "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
+        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_anchor_date"])),
+        "%%LATEST_ANCHOR_REF%%": html.escape(
+            str(listing.get("latest_anchor_reference") or "#"), quote=True
+        ),
         "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
         "%%LATEST_METRIC_ROWS%%": _proxy_metric_rows(entry),
         "%%COMPARE_ROWS%%": _proxy_compare_rows(entry),
@@ -945,9 +964,8 @@ def build_report(bundle: dict[str, Any], config: dict[str, Any]) -> str:
         [
             "",
             "口径说明：作者没有公开 V6 的子因子、权重和阈值。本页是自建代理模型：",
-            "- 931468 同时有 2026-12-09 九指数榜单行与 2026-12-14 带原始维度分的单指数详情图；最新模型沿用 12-14 详细校准，12-09 作者原值保留在总榜的作者原榜中。",
-            f"- 其余 8 只以 2026-12-09 九指数截图为锚点，最新值 = 作者锚点 + {listing['damping']:g} × 自建因子变化；",
-            "  它们与 931468 采用的锚点日期不同，不代表作者原模型在最新交易日的原值。",
+            f"- 最新模型 9 只指数均以 {listing['latest_anchor_date']} 博主截图的综合评分和四个历史分位为新锚点，锚点之后的日期按自建因子变化 × {listing['damping']:g} 阻尼更新；",
+            "- 2026-12-09 作者原榜和 2026-12-14 的 931468 详细模型保留作历史对照，不再作为最新模型估值。",
             "- 932315（PE 自 2024-06 起）和 932422（PE 自 2025-04 起）的可用样本较短，历史分位参考性弱于长历史指数。",
             "",
             _fetch_note(bundle["fetch"], config) + "。",
@@ -1053,10 +1071,13 @@ def _compare_context(
     compare_date = max(
         str(item.get("generated_at", "")) for item in snapshots.values()
     )[:10]
+    # Keep the latest 14:45 and the latest 17:00 even when the 17:00 close is
+    # still from the previous trading day.  This is what lets the 14:45 update
+    # be compared against yesterday's close until today's close is published.
     active = {
         slot: item
         for slot, item in snapshots.items()
-        if str(item.get("generated_at", ""))[:10] == compare_date
+        if slot in SLOT_TIMES
     }
     return compare_date, active
 
@@ -1077,6 +1098,13 @@ def _slot_summary_html(
         elif slot in active:
             state = "is-ready"
             status = "已更新"
+            if (
+                slot == "1700"
+                and "1445" in active
+                and str(snap.get("data_date", ""))
+                < str(active["1445"].get("data_date", ""))
+            ):
+                status = "上一交易日收盘"
             meta = (
                 f"更新于 <b>{html.escape(str(snap.get('generated_at', '')))}</b>"
                 f"<br>数据日期 <b>{html.escape(str(snap.get('data_date', '')))}</b>"
@@ -1155,10 +1183,17 @@ def _compare_notices_html(
         date_1445 = str(active["1445"].get("data_date", ""))
         date_1700 = str(active["1700"].get("data_date", ""))
         if date_1445 != date_1700:
+            if date_1700 < date_1445:
+                detail = (
+                    "17:00 仍为上一交易日收盘，先与今天的 14:45 快照对比；"
+                    "今天 17:00 收盘数据发布后会替换。"
+                )
+            else:
+                detail = "两个时点来自不同日期，请以各自标注为准。"
             notices.append(
-                '<div class="notice"><strong>数据日期不同：</strong>'
+                '<div class="notice"><strong>跨日对比：</strong>'
                 f"14:45 为 {html.escape(date_1445)}，17:00 为 {html.escape(date_1700)}；"
-                "请以各自标注为准。</div>"
+                f"{detail}</div>"
             )
     return "\n".join(notices)
 
@@ -1359,6 +1394,13 @@ def render_compare_html(
         "%%PAGE_TITLE%%": "14:45 盘中 / 17:00 收盘对比 · 红利V6九指数最新模型",
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%COMPARE_DATE%%": html.escape(compare_date or "—"),
+        "%%LATEST_ANCHOR_DATE%%": html.escape(
+            str(config.get("latest_anchor_date", config.get("list_anchor_date", "")))
+        ),
+        "%%LATEST_ANCHOR_REF%%": html.escape(
+            str(config.get("latest_anchor_reference") or "#"), quote=True
+        ),
+        "%%DAMPING_TEXT%%": f"{float(bundle['list']['damping']):g}",
         "%%COMPARE_NOTICES%%": _compare_notices_html(active),
         "%%SLOT_SUMMARY%%": _slot_summary_html(snapshots, active),
         "%%COMPARE_TABLE%%": _compare_table_html(active),
@@ -1404,6 +1446,11 @@ def main() -> int:
         "--init-slots",
         action="store_true",
         help="首次搭建时生成两个带“初始化”标记的时间点快照。",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="强制重写已存在的当天 17:00 快照（用于校准后回填）。",
     )
     args = parser.parse_args()
 
@@ -1452,6 +1499,7 @@ def main() -> int:
                     existing is not None
                     and not existing.get("initialized")
                     and str(existing.get("data_date", "")) == today
+                    and not args.force
                 ):
                     slot_skip_reason = (
                         "今日 17:00 收盘快照已存在："

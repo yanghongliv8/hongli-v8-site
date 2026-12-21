@@ -158,7 +158,8 @@ class AnchorTests(unittest.TestCase):
         self.assertEqual(page.count('class="idx-card"'), 18)
         self.assertIn('data-board="author"', page)
         self.assertIn('data-board="latest"', page)
-        self.assertIn('data-board="latest" hidden', page)
+        self.assertIn('data-board="author" hidden', page)
+        self.assertNotIn('data-board="latest" hidden', page)
         self.assertIn('data-family="quality"', page)
         self.assertIn('data-family="lowvol"', page)
         self.assertIn("中证红利质量指数", page)
@@ -171,6 +172,8 @@ class AnchorTests(unittest.TestCase):
         self.assertIn("分数对应的操作策略（复刻分档）", page)
         self.assertIn("rating-badge rating-badge--watch-strong", page)
         self.assertIn("偏强观察 · 重点跟踪", page)
+        self.assertIn("2026-12-18 最新锚点原图", page)
+        self.assertIn("最新模型：9 只指数以 2026-12-18 博主截图", page)
 
     def test_proxy_detail_pages_render(self):
         listing = self.bundle["list"]
@@ -187,17 +190,48 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("分数对应的操作策略（复刻分档）", page)
             self.assertIn("rating-badge", page)
 
-    def test_931468_list_uses_detail_calibration(self):
+    def test_latest_board_uses_2026_12_18_anchor(self):
         listing = self.bundle["list"]
-        entry = next(item for item in listing["entries"] if item["code"] == "931468")
-        self.assertTrue(entry["use_detail"])
-        self.assertAlmostEqual(entry["latest"]["score"], self.bundle["latest"]["overall"]["raw"], places=10)
-        for key, field in (("valuation", "valuation_pct"), ("macro", "macro_pct"), ("technical", "technical_pct")):
+        self.assertEqual(listing["latest_anchor_date"], "2026-12-18")
+        self.assertEqual(listing["anchor_date"], "2026-12-09")
+        configured = {item["code"]: item for item in self.config["list_indices"]}
+        for entry in listing["entries"]:
+            target = configured[entry["code"]]["latest_anchor"]
+            anchor = entry["latest"]["latest_anchor"]
+            self.assertEqual(entry["latest"]["method"], "latest-anchored-damped")
+            self.assertEqual(entry["latest"]["latest_anchor_date"], "2026-12-18")
+            for field in ("score", "valuation_pct", "macro_pct", "technical_pct", "overall_pct"):
+                self.assertAlmostEqual(anchor[field], target[field], places=10)
             self.assertAlmostEqual(
-                entry["latest"][field],
-                self.bundle["latest"]["dimensions"][key]["percentile"],
+                entry["author"]["score"],
+                configured[entry["code"]]["author"]["score"],
                 places=10,
             )
+        entry = next(item for item in listing["entries"] if item["code"] == "931468")
+        self.assertTrue(entry["use_detail"])
+        self.assertNotAlmostEqual(
+            entry["latest"]["score"],
+            self.bundle["latest"]["overall"]["raw"],
+            places=3,
+        )
+
+    def test_latest_anchor_matches_2026_12_18_screenshot(self):
+        expected = {
+            "932315": (82.02, 0.9829, 0.9886, 0.5143, 0.9714),
+            "931468": (72.39, 0.2016, 0.3926, 0.7480, 0.4810),
+            "930955": (55.45, 0.2816, 0.6840, 0.3392, 0.2844),
+            "000922": (52.08, 0.0598, 0.3864, 0.5069, 0.2294),
+            "H30269": (50.20, 0.3244, 0.5719, 0.4062, 0.3099),
+            "H50040": (46.29, 0.1748, 0.5900, 0.3475, 0.2260),
+            "000015": (43.29, 0.1735, 0.4278, 0.2073, 0.1737),
+            "932422": (40.26, 0.7833, 0.8333, 0.4667, 0.7833),
+            "931446": (35.09, 0.0211, 0.2340, 0.3762, 0.1038),
+        }
+        fields = ("score", "valuation_pct", "macro_pct", "technical_pct", "overall_pct")
+        for code, values in expected.items():
+            meta = next(item for item in self.config["list_indices"] if item["code"] == code)
+            for field, value in zip(fields, values):
+                self.assertAlmostEqual(meta["latest_anchor"][field], value, places=10)
 
     def test_generic_index_types_and_families(self):
         listing = self.bundle["list"]
@@ -211,10 +245,10 @@ class AnchorTests(unittest.TestCase):
         list_page = build.render_list_html(self.bundle, self.config)
         self.assertIn('href="latest.html"', list_page)
         self.assertIn('id="merged-931468"', list_page)
-        self.assertIn("上一版 12-14 详细模型", list_page)
-        self.assertIn("打开上一版完整看板", list_page)
-        self.assertIn("其余 8 只只有 12-09 的单行数据", list_page)
-        self.assertIn("上一版 931468 双锚点看板", list_page)
+        self.assertIn("上一版 12-14 详细模型（历史保留）", list_page)
+        self.assertIn("打开 12-14 历史详细看板", list_page)
+        self.assertIn("当前最新模型已统一改用 2026-12-18 博主截图的新锚点", list_page)
+        self.assertIn("931468 详细拆解（历史 12-14）", list_page)
 
         detail_page, _ = build.render_detail_html(self.bundle, self.config)
         self.assertIn("第二张作者截图", detail_page)
@@ -281,7 +315,7 @@ class AnchorTests(unittest.TestCase):
         self.assertIn("rating-cell-action", page)
         self.assertIn("m-score-action", page)
 
-    def test_compare_page_marks_a_pending_slot(self):
+    def test_compare_page_keeps_previous_close_for_cross_day_comparison(self):
         snap1445 = build._slot_snapshot_payload(self.bundle, "1445")
         snap1445.update(
             snapshot_kind="intraday",
@@ -292,14 +326,20 @@ class AnchorTests(unittest.TestCase):
         snap1700["snapshot_kind"] = "close"
         snap1445["generated_at"] = "2026-12-18 14:45"
         snap1700["generated_at"] = "2026-12-17 17:00"
+        snap1445["data_date"] = "2026-12-18"
+        snap1700["data_date"] = "2026-12-17"
         page = build.render_compare_html(
             self.bundle,
             self.config,
             snapshots={"1445": snap1445, "1700": snap1700},
         )
-        self.assertIn("17:00 收盘数据待更新", page)
-        self.assertIn("数据发布后晚间会自动重试", page)
-        self.assertIn("上次更新 <b>2026-12-17 17:00</b>", page)
+        self.assertIn("跨日对比", page)
+        self.assertIn("17:00 更新", page)
+        self.assertIn("更新 2026-12-17 17:00", page)
+        self.assertIn("上一交易日收盘", page)
+        self.assertIn("今天 17:00 收盘数据发布后会替换", page)
+        self.assertNotIn("17:00 收盘数据待更新", page)
+        self.assertNotIn("上次更新 <b>2026-12-17 17:00</b>", page)
         self.assertIn("中证红利质量指数", page)
 
     def test_intraday_slot_payload_metadata(self):
