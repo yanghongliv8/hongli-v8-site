@@ -5,7 +5,7 @@
     "sample_end": "2026-12-21",
     "sample_count": 1128,
     "overall": {
-      "raw": 81.35323477599889,
+      "raw": 81.35820327281718,
       "max": 100,
       "percentile": 0.7644398769803271,
       "rating": "偏强观察",
@@ -42,9 +42,9 @@
         "title": "宏观面",
         "percentile_title": "宏观面历史百分位",
         "max": 26.0,
-        "raw": 23.38451492131764,
-        "percentile": 0.691792502447291,
-        "percentile_raw": 0.4073581560283688,
+        "raw": 23.389483418135924,
+        "percentile": 0.6936420789096375,
+        "percentile_raw": 0.4100177304964539,
         "factors": [
           {
             "key": "broad_cheap",
@@ -65,7 +65,7 @@
             "name": "USD/CNH 60日",
             "hint": "人民币偏强",
             "weight": 7,
-            "pct": 0.4086879432624113
+            "pct": 0.4113475177304965
           }
         ]
       },
@@ -554,9 +554,9 @@
           "overall_pct": 0.7206
         },
         "latest": {
-          "score": 72.22772278157646,
+          "score": 72.23269127839475,
           "valuation_pct": 0.2189373198550194,
-          "macro_pct": 0.36207113476523006,
+          "macro_pct": 0.3639207112275766,
           "technical_pct": 0.7279372178290987,
           "overall_pct": 0.4741635496725962,
           "sample_count": 1128,
@@ -608,7 +608,7 @@
                   "name": "USD/CNH 60日",
                   "hint": "人民币偏强",
                   "weight": 7,
-                  "pct": 0.4086879432624113
+                  "pct": 0.4113475177304965
                 }
               ]
             },
@@ -664,9 +664,9 @@
           },
           "method": "detail-calibration+fixed-offset",
           "baseline_values": {
-            "score": 81.35323477599889,
+            "score": 81.35820327281718,
             "valuation_pct": 0.5775060862333145,
-            "macro_pct": 0.691792502447291,
+            "macro_pct": 0.6936420789096375,
             "technical_pct": 0.7534003653169598,
             "overall_pct": 0.7644398769803271
           },
@@ -995,9 +995,9 @@
           "overall_pct": 0.2233
         },
         "latest": {
-          "score": 52.179667728075486,
+          "score": 52.182151976484626,
           "valuation_pct": 0.07442765957446809,
-          "macro_pct": 0.3637936170212766,
+          "macro_pct": 0.3651234042553192,
           "technical_pct": 0.517095035460993,
           "overall_pct": 0.23649219858156023,
           "sample_count": 1128,
@@ -1049,7 +1049,7 @@
                   "name": "USD/CNH 60日",
                   "hint": "人民币偏强",
                   "weight": 7,
-                  "pct": 0.4086879432624113
+                  "pct": 0.4113475177304965
                 }
               ]
             },
@@ -1104,17 +1104,17 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 84.84706478745903,
+          "model_total_raw": 84.85203328427731,
           "model_p_raw": {
             "valuation": 0.3195921985815603,
-            "macro": 0.4073581560283688,
+            "macro": 0.4100177304964539,
             "technical": 0.7016843971631206,
             "overall": 0.4862588652482269
           },
           "baseline_values": {
-            "score": 52.93795814722199,
+            "score": 52.94044239563113,
             "valuation_pct": 0.07483617021276595,
-            "macro_pct": 0.2558063829787234,
+            "macro_pct": 0.25713617021276597,
             "technical_pct": 0.7224390070921987,
             "overall_pct": 0.32525035460992907
           },
@@ -1277,11 +1277,11 @@
           "overall_pct": 0.2015
         },
         "latest": {
-          "score": 50.21165261532582,
+          "score": 50.21413686373496,
           "valuation_pct": 0.33237872340425534,
-          "macro_pct": 0.5492936170212765,
+          "macro_pct": 0.5506234042553191,
           "technical_pct": 0.40708652482269503,
-          "overall_pct": 0.31078652482269503,
+          "overall_pct": 0.31122978723404254,
           "sample_count": 1128,
           "sample_start": "2022-04-28",
           "sample_end": "2026-12-21",
@@ -1331,7 +1331,7 @@
                   "name": "USD/CNH 60日",
                   "hint": "人民币偏强",
                   "weight": 7,
-                  "pct": 0.4086879432624113
+                  "pct": 0.4113475177304965
                 }
               ]
             },
@@ -1386,19 +1386,19 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 86.72607920800803,
+          "model_total_raw": 86.73104770482631,
           "model_p_raw": {
             "valuation": 0.3320035460992908,
-            "macro": 0.4073581560283688,
+            "macro": 0.4100177304964539,
             "technical": 0.7717198581560284,
-            "overall": 0.6387411347517731
+            "overall": 0.6396276595744681
           },
           "baseline_values": {
-            "score": 41.147024428936795,
+            "score": 41.149508677345935,
             "valuation_pct": 0.20123120567375885,
-            "macro_pct": 0.26200638297872336,
+            "macro_pct": 0.26333617021276595,
             "technical_pct": 0.38378652482269504,
-            "overall_pct": 0.22366312056737592
+            "overall_pct": 0.22410638297872343
           },
           "calibration": {
             "date": "2026-12-18",
@@ -1559,9 +1559,9 @@
           "overall_pct": 0.1872
         },
         "latest": {
-          "score": 46.4189022159967,
+          "score": 46.42138646440584,
           "valuation_pct": 0.1856599290780142,
-          "macro_pct": 0.5673936170212766,
+          "macro_pct": 0.5687234042553191,
           "technical_pct": 0.353040780141844,
           "overall_pct": 0.24195744680851067,
           "sample_count": 1128,
@@ -1613,7 +1613,7 @@
                   "name": "USD/CNH 60日",
                   "hint": "人民币偏强",
                   "weight": 7,
-                  "pct": 0.4086879432624113
+                  "pct": 0.4113475177304965
                 }
               ]
             },
@@ -1668,17 +1668,17 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 84.91489218419083,
+          "model_total_raw": 84.91986068100911,
           "model_p_raw": {
             "valuation": 0.1901595744680851,
-            "macro": 0.4073581560283688,
+            "macro": 0.4100177304964539,
             "technical": 0.7548758865248227,
             "overall": 0.4942375886524823
           },
           "baseline_values": {
-            "score": 42.95274640849368,
+            "score": 42.95523065690282,
             "valuation_pct": 0.12696666666666664,
-            "macro_pct": 0.32150638297872336,
+            "macro_pct": 0.32283617021276595,
             "technical_pct": 0.4347035460992908,
             "overall_pct": 0.18941631205673762
           },
@@ -1841,9 +1841,9 @@
           "overall_pct": 0.1366
         },
         "latest": {
-          "score": 43.394413009848066,
+          "score": 43.39689725825721,
           "valuation_pct": 0.18014893617021277,
-          "macro_pct": 0.40519361702127665,
+          "macro_pct": 0.4065234042553192,
           "technical_pct": 0.2157219858156029,
           "overall_pct": 0.1816787234042553,
           "sample_count": 1128,
@@ -1895,7 +1895,7 @@
                   "name": "USD/CNH 60日",
                   "hint": "人民币偏强",
                   "weight": 7,
-                  "pct": 0.4086879432624113
+                  "pct": 0.4113475177304965
                 }
               ]
             },
@@ -1950,17 +1950,17 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 86.64117194393864,
+          "model_total_raw": 86.64614044075694,
           "model_p_raw": {
             "valuation": 0.2646276595744681,
-            "macro": 0.4073581560283688,
+            "macro": 0.4100177304964539,
             "technical": 0.8169326241134752,
             "overall": 0.6431737588652482
           },
           "baseline_values": {
-            "score": 38.9093177159736,
+            "score": 38.91180196438275,
             "valuation_pct": 0.10006382978723405,
-            "macro_pct": 0.2448063829787234,
+            "macro_pct": 0.24613617021276596,
             "technical_pct": 0.29045035460992913,
             "overall_pct": 0.16363900709219859
           },
@@ -2123,9 +2123,9 @@
           "overall_pct": 0.0734
         },
         "latest": {
-          "score": 35.27346463542972,
+          "score": 35.27594888383886,
           "valuation_pct": 0.030408510638297852,
-          "macro_pct": 0.21139361702127657,
+          "macro_pct": 0.21272340425531916,
           "technical_pct": 0.39348723404255315,
           "overall_pct": 0.12153049645390074,
           "sample_count": 1128,
@@ -2177,7 +2177,7 @@
                   "name": "USD/CNH 60日",
                   "hint": "人民币偏强",
                   "weight": 7,
-                  "pct": 0.4086879432624113
+                  "pct": 0.4113475177304965
                 }
               ]
             },
@@ -2232,17 +2232,17 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 86.18348030421733,
+          "model_total_raw": 86.1884488010356,
           "model_p_raw": {
             "valuation": 0.28679078014184395,
-            "macro": 0.4073581560283688,
+            "macro": 0.4100177304964539,
             "technical": 0.7983156028368794,
             "overall": 0.5917553191489362
           },
           "baseline_values": {
-            "score": 32.52721649086013,
+            "score": 32.529700739269266,
             "valuation_pct": 0.021492198581560266,
-            "macro_pct": 0.0819063829787234,
+            "macro_pct": 0.08323617021276596,
             "technical_pct": 0.34164609929078016,
             "overall_pct": 0.07694609929078015
           },
@@ -2405,9 +2405,9 @@
           "overall_pct": 0.0501
         },
         "latest": {
-          "score": 55.530467161836796,
+          "score": 55.53295141024594,
           "valuation_pct": 0.2869191489361702,
-          "macro_pct": 0.6613936170212766,
+          "macro_pct": 0.6627234042553192,
           "technical_pct": 0.34363262411347517,
           "overall_pct": 0.2892758865248227,
           "sample_count": 1128,
@@ -2459,7 +2459,7 @@
                   "name": "USD/CNH 60日",
                   "hint": "人民币偏强",
                   "weight": 7,
-                  "pct": 0.4086879432624113
+                  "pct": 0.4113475177304965
                 }
               ]
             },
@@ -2514,17 +2514,17 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 88.6928437729562,
+          "model_total_raw": 88.69781226977449,
           "model_p_raw": {
             "valuation": 0.4800531914893617,
-            "macro": 0.4073581560283688,
+            "macro": 0.4100177304964539,
             "technical": 0.9046985815602837,
             "overall": 0.7699468085106383
           },
           "baseline_values": {
-            "score": 39.98338210888064,
+            "score": 39.98586635728979,
             "valuation_pct": 0.0675099290780142,
-            "macro_pct": 0.05680638297872338,
+            "macro_pct": 0.058136170212765945,
             "technical_pct": 0.371477304964539,
             "overall_pct": 0.10639432624113479
           },
@@ -2705,7 +2705,7 @@
       "kline_usdcnh"
     ],
     "live": 20,
-    "fetched_at": "2026-12-21 20:19"
+    "fetched_at": "2026-12-21 20:45"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -2726,5 +2726,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-21 20:19"
+  "generated_at": "2026-12-21 20:45"
 }
