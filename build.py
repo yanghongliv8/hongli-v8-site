@@ -1427,7 +1427,12 @@ def _sync_site(html_pages: dict[str, str]) -> None:
     reference_dir = SITE_DIR / "reference"
     reference_dir.mkdir(exist_ok=True)
     for name in SITE_REFERENCE_FILES:
-        shutil.copy2(ROOT / "reference" / name, reference_dir / name)
+        target = reference_dir / name
+        if target.exists():
+            # A copied screenshot can carry the read-only attribute; clear it
+            # before overwriting so repeated builds stay idempotent.
+            target.chmod(0o666)
+        shutil.copyfile(ROOT / "reference" / name, target)
 
 
 def main() -> int:
