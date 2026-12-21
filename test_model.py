@@ -202,6 +202,8 @@ class AnchorTests(unittest.TestCase):
                 page = build.render_proxy_detail_html(entry, self.bundle, self.config)
             self.assertIn('id="daily-chart-data"', page)
             self.assertIn('id="daily-chart-canvas"', page)
+            self.assertIn('id="daily-chart"', page)
+            self.assertIn("每日 5 个分数 · 17:00 收盘", page)
             self.assertIn("每日 5 个分数", page)
             match = re.search(
                 r'<script type="application/json" id="daily-chart-data">(.*?)</script>',
@@ -455,6 +457,12 @@ class AnchorTests(unittest.TestCase):
         self.assertIn("分数对应的操作策略（复刻分档）", page)
         self.assertIn("rating-cell-action", page)
         self.assertIn("m-score-action", page)
+        for entry in self.bundle["list"]["entries"]:
+            self.assertIn(
+                f'href="detail-{entry["code"]}.html#daily-chart"', page
+            )
+        self.assertIn("看17:00曲线", page)
+        self.assertIn("曲线只含每个交易日的 17:00 收盘点", page)
 
     def test_compare_page_keeps_previous_close_for_cross_day_comparison(self):
         snap1445 = build._slot_snapshot_payload(self.bundle, "1445")

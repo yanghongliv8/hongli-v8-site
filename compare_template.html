@@ -434,6 +434,24 @@
       font-size: 10px;
     }
 
+    .compare-table .index-link {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .compare-table .index-link:hover b { color: var(--purple-deep); }
+
+    .compare-table .curve-link {
+      display: inline-flex;
+      margin-top: 5px;
+      color: #6c56ad;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .compare-table .index-link:hover .curve-link { text-decoration: underline; }
+
     .compare-table .num { font-family: var(--num); }
     .compare-table .score { color: #29364d; font-size: 14px; font-weight: 750; }
     .compare-table .score-cell .score-value {
@@ -478,6 +496,24 @@
     .m-cmp-head span {
       color: #8b95a6;
       font-size: 10px;
+    }
+
+    .m-cmp-head .m-cmp-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .m-cmp-head .m-cmp-link:hover b { color: var(--purple-deep); }
+
+    .m-cmp-head .curve-link {
+      display: inline-flex;
+      margin-top: 3px;
+      color: #6c56ad;
+      font-size: 10px;
+      font-weight: 700;
     }
 
     .m-cmp-grid {
@@ -643,7 +679,7 @@
           <span class="kicker">SIDE-BY-SIDE</span>
           <h2 id="compare-title">九只指数两时段对比</h2>
         </div>
-        <p>综合分为 0–100 分；其余为历史百分位。默认按最近可用时段的综合评分历史百分位排序；综合分变化 = 17:00 − 14:45。</p>
+        <p>综合分为 0–100 分；其余为历史百分位。默认按最近可用时段的综合评分历史百分位排序；综合分变化 = 17:00 − 14:45。点击指数名称或「看17:00曲线」可跳到该指数的单指数页，曲线只含每个交易日的 17:00 收盘点。</p>
       </div>
       %%COMPARE_TABLE%%
     </section>

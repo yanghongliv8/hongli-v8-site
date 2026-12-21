@@ -496,7 +496,7 @@ def _daily_chart_html(
     history = _load_daily_history(str(entry["code"]))
     if history is None:
         return (
-            '<section class="card daily-chart-card" aria-label="每日评分曲线">'
+            '<section class="card daily-chart-card" id="daily-chart" aria-label="每日评分曲线">'
             '<h2>每日 5 个分数</h2>'
             '<p class="chart-empty">该指数的每日历史曲线尚未生成。</p>'
             "</section>"
@@ -555,12 +555,12 @@ def _daily_chart_html(
         "12-18 点采用校准后的历史存档。起点为各指数可用的样本起点。"
     )
     return f"""
-      <section class="card daily-chart-card" aria-labelledby="daily-chart-title">
+      <section class="card daily-chart-card" id="daily-chart" aria-labelledby="daily-chart-title">
         <div class="chart-head">
           <div>
             <span class="chart-kicker">DAILY 5 SCORES</span>
-            <h2 id="daily-chart-title">每日 5 个分数</h2>
-            <p class="chart-sub">每个交易日只留一个收盘点；移动鼠标或点按曲线查看当天 5 个数值。</p>
+            <h2 id="daily-chart-title">每日 5 个分数 · 17:00 收盘</h2>
+            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线；移动鼠标或点按曲线查看当天 5 个数值。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="时间范围">
             {buttons_html}
@@ -1489,12 +1489,16 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
                 )
             else:
                 cells.append('<td class="num" colspan="2">—</td>')
+        href = f'detail-{code}.html#daily-chart'
         body_rows.append(
             '<tr><td class="index-cell">'
+            f'<a class="index-link" href="{html.escape(href, quote=True)}" '
+            f'title="查看{html.escape(str(item.get("name", "")), quote=True)}的每日17:00曲线">'
             f"<b>{html.escape(str(item.get('name', '')))}</b>"
             f"<span>{html.escape(str(item.get('symbol', '')))} · "
             f"{html.escape(str(item.get('family_label', item.get('family', ''))))}</span>"
-            f"</td>{''.join(cells)}</tr>"
+            '<small class="curve-link">看17:00曲线 →</small>'
+            f"</a></td>{''.join(cells)}</tr>"
         )
     columns = len(slots) + 1 + (1 if both else 0)
     mobile_cards = []
@@ -1553,11 +1557,17 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
                     )
                 else:
                     cells.append('<div class="m-cell m-val">—</div>')
+        href = f'detail-{code}.html#daily-chart'
         mobile_cards.append(
             '<article class="m-cmp-card">'
-            f'<div class="m-cmp-head"><b>{html.escape(str(item.get("name", "")))}</b>'
+            '<div class="m-cmp-head">'
+            f'<a class="m-cmp-link" href="{html.escape(href, quote=True)}" '
+            f'title="查看{html.escape(str(item.get("name", "")), quote=True)}的每日17:00曲线">'
+            f'<b>{html.escape(str(item.get("name", "")))}</b>'
             f"<span>{html.escape(str(item.get('symbol', '')))} · "
-            f"{html.escape(str(item.get('family_label', item.get('family', ''))))}</span></div>"
+            f"{html.escape(str(item.get('family_label', item.get('family', ''))))}</span>"
+            '<small class="curve-link">看17:00曲线 →</small>'
+            "</a></div>"
             f'<div class="m-cmp-grid m-cmp-grid--{columns}">{"".join(cells)}</div>'
             "</article>"
         )
