@@ -145,9 +145,27 @@ def sync_remote_daily_history(token: str) -> None:
     for item in items:
         if item.get("type") != "file" or not str(item.get("name", "")).endswith(".json"):
             continue
-        content = client.request(
-            "GET", f"{repo_path}/contents/{item['path']}?ref={gh.BRANCH}"
-        )
+        content = None
+        last_error: RuntimeError | None = None
+        for attempt in range(3):
+            try:
+                content = client.request(
+                    "GET", f"{repo_path}/contents/{item['path']}?ref={gh.BRANCH}"
+                )
+                break
+            except RuntimeError as exc:
+                last_error = exc
+                if "返回非 JSON" not in str(exc):
+                    raise
+                log(
+                    f"同步远端曲线 {item['name']} 响应异常，"
+                    f"第 {attempt + 1} 次重试"
+                )
+                time.sleep(2)
+        if content is None:
+            raise last_error or RuntimeError(
+                f"同步远端曲线失败：{item.get('name', '?')}"
+            )
         (target_dir / item["name"]).write_bytes(base64.b64decode(content["content"]))
         count += 1
     log(f"已同步远端每日曲线 {count} 个文件到本地")
