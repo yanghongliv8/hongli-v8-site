@@ -490,10 +490,10 @@ def _replacements(
         "%%DIM_CARDS%%": _dim_cards(latest),
         "%%AUTHOR_DATE%%": html.escape(config["anchor_date"]),
         "%%LATEST_ANCHOR_DATE%%": html.escape(
-            str(config.get("latest_anchor_date", config.get("list_anchor_date", "")))
+            str(config.get("latest_calibration_date", config.get("list_anchor_date", "")))
         ),
         "%%LATEST_ANCHOR_REF%%": html.escape(
-            str(config.get("latest_anchor_reference") or "#"), quote=True
+            str(config.get("latest_calibration_reference") or "#"), quote=True
         ),
         "%%AUTHOR_SHORT_DATE%%": html.escape(str(author["date"])),
         "%%CHECK_BADGE%%": html.escape(check_badge),
@@ -654,7 +654,7 @@ def _merged_931468_section(bundle: dict[str, Any], config: dict[str, Any]) -> st
         <div>
           <div class="eyebrow">MERGED WITH THE PREVIOUS VERSION</div>
           <h2 id="merged-931468-title">931468：上一版 12-14 详细模型（历史保留）</h2>
-          <p>931468 的 2026-12-09 九指数榜单行和 2026-12-14 原始维度分详情图保留作历史对照。当前最新模型已统一改用 2026-12-18 博主截图的新锚点，不再把本页历史模型当作最新值。</p>
+          <p>931468 的 2026-12-09 九指数榜单行和 2026-12-14 原始维度分详情图保留作历史对照。当前最新模型先按原模型算出数值，再套用 2026-12-18 我们自己的 17:00 结果与博主截图的固定偏移校准；本页历史详细模型保留供核对。</p>
         </div>
         <a class="merged-link" href="detail-931468.html">打开 12-14 历史详细看板 →</a>
       </div>
@@ -706,9 +706,9 @@ def _list_replacements(
         "%%DEFAULT_MODE%%": default_mode,
         "%%INDEX_COUNT%%": str(len(entries)),
         "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
-        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_anchor_date"])),
+        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_calibration_date"])),
         "%%LATEST_ANCHOR_REF%%": html.escape(
-            str(listing.get("latest_anchor_reference") or "#"), quote=True
+            str(listing.get("latest_calibration_reference") or "#"), quote=True
         ),
         "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
         "%%INITIAL_DATE%%": html.escape(str(initial_date)),
@@ -762,9 +762,9 @@ def _latest_replacements(
         "%%INDEX_COUNT%%": str(len(entries)),
         "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
         "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
-        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_anchor_date"])),
+        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_calibration_date"])),
         "%%LATEST_ANCHOR_REF%%": html.escape(
-            str(listing.get("latest_anchor_reference") or "#"), quote=True
+            str(listing.get("latest_calibration_reference") or "#"), quote=True
         ),
         "%%DETAIL_ANCHOR_DATE%%": html.escape(str(config["anchor_date"])),
         "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
@@ -866,9 +866,9 @@ def render_proxy_detail_html(
         "%%SYMBOL%%": html.escape(entry["symbol"]),
         "%%FAMILY_LABEL%%": html.escape(entry["family_label"]),
         "%%ANCHOR_DATE%%": html.escape(str(listing["anchor_date"])),
-        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_anchor_date"])),
+        "%%LATEST_ANCHOR_DATE%%": html.escape(str(listing["latest_calibration_date"])),
         "%%LATEST_ANCHOR_REF%%": html.escape(
-            str(listing.get("latest_anchor_reference") or "#"), quote=True
+            str(listing.get("latest_calibration_reference") or "#"), quote=True
         ),
         "%%LATEST_DATE%%": html.escape(str(listing["latest_date"])),
         "%%LATEST_METRIC_ROWS%%": _proxy_metric_rows(entry),
@@ -964,8 +964,8 @@ def build_report(bundle: dict[str, Any], config: dict[str, Any]) -> str:
         [
             "",
             "口径说明：作者没有公开 V6 的子因子、权重和阈值。本页是自建代理模型：",
-            f"- 最新模型 9 只指数均以 {listing['latest_anchor_date']} 博主截图的综合评分和四个历史分位为新锚点，锚点之后的日期按自建因子变化 × {listing['damping']:g} 阻尼更新；",
-            "- 2026-12-09 作者原榜和 2026-12-14 的 931468 详细模型保留作历史对照，不再作为最新模型估值。",
+            f"- 最新模型 9 只指数先按原模型（12-09 作者原榜 + 自建因子变化 × {listing['damping']:g} 阻尼；931468 用 12-14 详细模型）计算，再套用按 {listing['latest_calibration_date']} 我们自己的 17:00 结果与博主截图拟合的固定偏移校准。",
+            "- 2026-12-09 作者原榜和 2026-12-14 的 931468 详细模型保留作历史对照；12-18 的基准/目标与偏移见 `data/history/2026-12-18_1700.json`。",
             "- 932315（PE 自 2024-06 起）和 932422（PE 自 2025-04 起）的可用样本较短，历史分位参考性弱于长历史指数。",
             "",
             _fetch_note(bundle["fetch"], config) + "。",
@@ -1395,10 +1395,10 @@ def render_compare_html(
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%COMPARE_DATE%%": html.escape(compare_date or "—"),
         "%%LATEST_ANCHOR_DATE%%": html.escape(
-            str(config.get("latest_anchor_date", config.get("list_anchor_date", "")))
+            str(config.get("latest_calibration_date", config.get("list_anchor_date", "")))
         ),
         "%%LATEST_ANCHOR_REF%%": html.escape(
-            str(config.get("latest_anchor_reference") or "#"), quote=True
+            str(config.get("latest_calibration_reference") or "#"), quote=True
         ),
         "%%DAMPING_TEXT%%": f"{float(bundle['list']['damping']):g}",
         "%%COMPARE_NOTICES%%": _compare_notices_html(active),

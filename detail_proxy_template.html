@@ -296,7 +296,7 @@
     <header class="hero">
       <div class="eyebrow">DIVIDEND V6 · INDEX DETAIL</div>
       <h1>%%NAME%% <span class="hero-code">%%SYMBOL%%</span><span class="family-chip">%%FAMILY_LABEL%%</span></h1>
-      <p class="hero-sub">单指数模型拆解 · 作者原榜 %%ANCHOR_DATE%%（历史） → 新锚点 %%LATEST_ANCHOR_DATE%% → 自建模型 %%LATEST_DATE%%</p>
+      <p class="hero-sub">单指数模型拆解 · 作者原榜 %%ANCHOR_DATE%%（历史） → %%LATEST_ANCHOR_DATE%% 固定偏移校准 → 自建模型 %%LATEST_DATE%%</p>
     </header>
 
     <main>
@@ -326,8 +326,8 @@
               %%COMPARE_ROWS%%
             </tbody>
           </table>
-          <span class="anchor-badge">作者原榜 %%ANCHOR_DATE%%（历史） · 最新锚点 %%LATEST_ANCHOR_DATE%%</span>
-          <p class="compare-note">作者原榜保留 %%ANCHOR_DATE%% 原值；最新模型以 %%LATEST_ANCHOR_DATE%% 博主截图的 9 只指数数值为新锚点，再按代理因子变化更新。</p>
+          <span class="anchor-badge">作者原榜 %%ANCHOR_DATE%%（历史） · %%LATEST_ANCHOR_DATE%% 固定偏移校准</span>
+          <p class="compare-note">作者原榜保留 %%ANCHOR_DATE%% 原值；最新模型先按原模型计算，再加 %%LATEST_ANCHOR_DATE%% 我们自己的 17:00 结果与博主截图对照拟合的固定偏移。</p>
         </section>
       </div>
 
@@ -347,8 +347,8 @@
         <h2>这页怎么算</h2>
         <ul>
           <li>9 只指数共用同一套 11 个子因子：估值（PE、PE 一年变化）、宏观（沪深300 PE、十年国债 ETF 动量、USD/CNH）、技术（趋势、动量、相对沪深300强弱、RSI）。</li>
-          <li>作者原榜只有综合评分和四个历史百分位，没有公布各维度原始分与权重，因此除了 931468 以外的 8 只无法反推出作者原公式；这里是在 %%LATEST_ANCHOR_DATE%% 新锚点上的自建更新，旧 %%ANCHOR_DATE%% 原榜保留对照。</li>
-          <li>最新值 = %%LATEST_ANCHOR_DATE%% 截图数值 + %%DAMPING_TEXT%% ×（自建因子变化）。阻尼是为了避免把短历史指数的小样本波动放大。</li>
+          <li>作者原榜只有综合评分和四个历史百分位，没有公布各维度原始分与权重，因此除了 931468 以外的 8 只无法反推出作者原公式；这里先按原模型自建更新，再加 %%LATEST_ANCHOR_DATE%% 对照得到的固定偏移，旧 %%ANCHOR_DATE%% 原榜保留对照。</li>
+          <li>最新值 = 原模型值 + 固定偏移；原模型按 %%DAMPING_TEXT%% × 自建因子变化并保持短历史指数的阻尼。偏移用“博主 12-18 值 − 我们 12-18 值”得到。</li>
           <li>数据来源：中证指数有限公司（指数行情与 PE 历史）、东方财富（十年国债 ETF、USD/CNH）。</li>
         </ul>
         <p class="sample-line">样本窗口：%%SAMPLE_START%% → %%SAMPLE_END%% · %%SAMPLE_COUNT%% 条完整观测 · 生成于 %%GENERATED_AT%%（Asia/Shanghai） · %%FETCH_NOTE%%</p>

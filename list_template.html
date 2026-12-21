@@ -750,7 +750,7 @@
         <span>评分日 <time id="scoreDate">%%INITIAL_DATE%%</time></span>
         <span class="mode-chip" id="modeChip">%%INITIAL_MODE_LABEL%%</span>
       </div>
-      <p class="hero-sub">红利质量、红利、红利低波放在同一张表里比较。最新模型已按 %%LATEST_ANCHOR_DATE%% 博主截图重新锚定 9 只指数；切换模式可查看 2026-12-09 作者原榜（历史）与最新模型。</p>
+      <p class="hero-sub">红利质量、红利、红利低波放在同一张表里比较。最新模型先用原模型计算，再套用 %%LATEST_ANCHOR_DATE%% 我们的 17:00 原始结果与博主截图拟合的固定偏移校准；切换模式可查看 2026-12-09 作者原榜（历史）与最新模型。</p>
     </header>
 
     <div class="mode-row">
@@ -759,7 +759,7 @@
         <button type="button" class="tab %%LATEST_TAB_CLASS%%" role="tab" aria-selected="%%LATEST_SELECTED%%" data-mode="latest" data-date="%%LATEST_DATE%%" data-label="最新模型">最新模型 <span>%%LATEST_DATE%%</span></button>
       </div>
       <p class="mode-note" data-note="author" %%AUTHOR_NOTE_HIDDEN%%>来源：作者公众号「%%SOURCE_ACCOUNT%%」文章《%%SOURCE_TITLE%%》配图；9 只正式指数，评分日 %%ANCHOR_DATE%%。</p>
-      <p class="mode-note" data-note="latest" %%LATEST_NOTE_HIDDEN%%>最新模型：9 只指数以 %%LATEST_ANCHOR_DATE%% 博主截图的综合评分和四个历史分位为锚 + 自建因子变化 × %%DAMPING_TEXT%% 阻尼；%%ANCHOR_DATE%% 作者原榜与 %%DETAIL_ANCHOR_DATE%% 详细模型保留作历史对照。不是作者原算法。</p>
+      <p class="mode-note" data-note="latest" %%LATEST_NOTE_HIDDEN%%>最新模型：原模型（%%ANCHOR_DATE%% 作者原榜 + 自建因子变化 × %%DAMPING_TEXT%% 阻尼；931468 用 %%DETAIL_ANCHOR_DATE%% 详细模型）再加 %%LATEST_ANCHOR_DATE%% 对照拟合的固定偏移校准；旧锚点保留作历史。不是作者原算法。</p>
     </div>
 
     <section class="controls" aria-label="筛选与排序">
@@ -802,13 +802,13 @@
         <div class="eyebrow">HOW TO READ</div>
         <h3>这张榜怎么读</h3>
         <ul>
-          <li><b>9 只正式指数</b>来自作者 2026-12-09 的「⑫ 指数每日评分与历史百分位」截图（作者原榜，历史保留）；最新模型另用 %%LATEST_ANCHOR_DATE%% 的 9 只指数截图作为新锚点。</li>
+          <li><b>9 只正式指数</b>来自作者 2026-12-09 的「⑫ 指数每日评分与历史百分位」截图（作者原榜，历史保留）；最新模型另用 %%LATEST_ANCHOR_DATE%% 我们的 17:00 结果与博主截图对照做固定偏移校准。</li>
           <li><b>综合评分</b>是作者页面的 0–100 分值；<b>四个历史百分位</b>分别对应估值面、宏观面、技术面与综合评分的自身历史位置。</li>
           <li>默认排序为「综合评分历史百分位」降序，与截图一致；你可以改用估值面、宏观面或技术面排序，并按类别筛选。</li>
           <li><b>作者原榜</b>是文章截图里的原数值；<b>最新模型</b>是本程序用公开数据代理因子更新到最新交易日的估算值。</li>
         </ul>
         <div class="ref-links">
-          <a href="%%LATEST_ANCHOR_REF%%" target="_blank" rel="noreferrer">%%LATEST_ANCHOR_DATE%% 最新锚点原图</a>
+          <a href="%%LATEST_ANCHOR_REF%%" target="_blank" rel="noreferrer">%%LATEST_ANCHOR_DATE%% 校准参考原图</a>
           <a href="reference/author_list_2026-12-09_header.jpg" target="_blank" rel="noreferrer">12-09 原图 · 表头（历史）</a>
           <a href="reference/author_list_2026-12-09_top.jpg" target="_blank" rel="noreferrer">12-09 原图 · 前 4 只（历史）</a>
           <a href="reference/author_list_2026-12-09_bottom.jpg" target="_blank" rel="noreferrer">12-09 原图 · 后 5 只（历史）</a>
@@ -818,8 +818,8 @@
         <div class="eyebrow">MODEL &amp; LIMITS</div>
         <h3>模型口径与已知限制</h3>
         <ul>
-          <li>作者未公开 V6 的子因子、权重和阈值。本程序用 11 个公开代理因子重建；最新模型以 %%LATEST_ANCHOR_DATE%% 截图上 9 只指数的综合评分和四个历史分位重新锚定，后续按自建因子变化 × %%DAMPING_TEXT%% 阻尼更新。</li>
-          <li><b>最新锚点：</b>%%LATEST_ANCHOR_DATE%% 的综合分与四个历史分位直接采用博主截图值；之后的日期是这一锚点加上代理因子的变化，不是作者原始算法输出。</li>
+          <li>作者未公开 V6 的子因子、权重和阈值。本程序用 11 个公开代理因子重建；最新模型先用原模型计算，再套用按 %%LATEST_ANCHOR_DATE%% 我们自己的 17:00 结果与博主截图对照拟合的固定偏移校准。</li>
+          <li><b>固定校准：</b>对 5 个指标各自计算“博主 12-18 值 − 我们 12-18 基准值”，作为固定偏移加到每天的原始模型结果上；今天和以后仍由当天数据决定，不直接采用 12-18 截图值。基准、目标和偏移记录在 <code>data/history/2026-12-18_1700.json</code>。</li>
           <li><b>历史保留：</b>作者原榜仍保留 2026-12-09 原值；931468 的 2026-12-14 带原始维度分的详细模型保留在 <a href="detail-931468.html">详细拆解页</a>，不再作为最新模型估值。</li>
           <li>932315、932422 的 PE 历史较短，回溯窗口只覆盖可用交易日；它们的历史分位参考性弱于长历史指数。</li>
           <li>本页是个人研究复刻，与作者、公众号及中证指数有限公司无关联，不构成投资建议。</li>

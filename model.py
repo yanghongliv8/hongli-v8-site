@@ -1066,20 +1066,15 @@ def build_list(
 ) -> dict[str, Any]:
     """Build the nine-index board.
 
-    The author board keeps the 2026-12-09 screenshot values as history.  The
-    latest board is re-anchored to the 2026-12-18 screenshot supplied by the
-    reader: each index starts from that day's score and four percentiles and
-    moves with the proxy factor change since 2026-12-18 (damped).
+    The base model is still anchored to the 2026-12-09 screenshot (and the
+    12-14 detailed calibration for 931468).  A fixed additive calibration is
+    then applied to all five metrics, with offsets fitted from our own
+    2026-12-18 17:00 results versus the reader's 2026-12-18 screenshot.
     """
     meta_items = config["list_indices"]
     benchmark_code = str((config.get("benchmark") or {}).get("code") or "000300")
-    author_anchor_date = pd.Timestamp(config["list_anchor_date"])
-    latest_anchor_date = pd.Timestamp(
-        config.get("latest_anchor_date") or config["list_anchor_date"]
-    )
-    damping = float(
-        config.get("latest_update_damping", config.get("list_update_damping", 0.5))
-    )
+    anchor_date = pd.Timestamp(config["list_anchor_date"])
+    damping = float(config.get("list_update_damping", 0.5))
     gamma = detail_calibration["gamma"]
 
     panels: dict[str, pd.DataFrame] = {}
@@ -1093,104 +1088,155 @@ def build_list(
         panels[code] = panel
         last_valid_dates[code] = valid.index[-1]
     latest_date = min(last_valid_dates.values())
-    if latest_date < author_anchor_date:
-        raise ModelError("最新可用日期早于榜单作者原榜锚点日期")
-    if latest_date < latest_anchor_date:
-        raise ModelError(
-            f"最新可用日期 {latest_date.date()} 早于最新锚点日期 "
-            f"{latest_anchor_date.date()}"
-        )
+    if latest_date < anchor_date:
+        raise ModelError("最新可用日期早于榜单锚点日期")
 
     entries: list[dict[str, Any]] = []
     for meta in meta_items:
         code = str(meta["code"])
         panel = panels[code]
         author = meta["author"]
-        latest_anchor = meta.get("latest_anchor")
-        if not latest_anchor:
-            raise ModelError(f"{code} 缺少 2026-12-18 最新锚点")
-        latest_anchor_model = _proxy_snapshot(
-            panel, latest_anchor_date, config, gamma
-        )
-        if latest_anchor_model["date"] != latest_anchor_date.date().isoformat():
-            raise ModelError(
-                f"{code} 最新锚点日缺少完整特征，样本止于 {latest_anchor_model['date']}"
-            )
-        latest_model = _proxy_snapshot(panel, latest_date, config, gamma)
-        if latest_model["date"] != latest_date.date().isoformat():
-            raise ModelError(f"{code} 最新样本日不是 {latest_date.date()}")
-
-        score = _clip_score(
-            float(latest_anchor["score"])
-            + damping * (latest_model["total_raw"] - latest_anchor_model["total_raw"])
-        )
-        pct_values = {
-            "valuation_pct": _clip01(
-                float(latest_anchor["valuation_pct"])
-                + damping
-                * (
-                    latest_model["dimensions"]["valuation"]["percentile_raw"]
-                    - latest_anchor_model["dimensions"]["valuation"]["percentile_raw"]
-                )
-            ),
-            "macro_pct": _clip01(
-                float(latest_anchor["macro_pct"])
-                + damping
-                * (
-                    latest_model["dimensions"]["macro"]["percentile_raw"]
-                    - latest_anchor_model["dimensions"]["macro"]["percentile_raw"]
-                )
-            ),
-            "technical_pct": _clip01(
-                float(latest_anchor["technical_pct"])
-                + damping
-                * (
-                    latest_model["dimensions"]["technical"]["percentile_raw"]
-                    - latest_anchor_model["dimensions"]["technical"]["percentile_raw"]
-                )
-            ),
-            "overall_pct": _clip01(
-                float(latest_anchor["overall_pct"])
-                + damping
-                * (
-                    latest_model["overall_p_raw"]
-                    - latest_anchor_model["overall_p_raw"]
-                )
-            ),
-        }
-        dimensions = {
-            key: {
-                "key": key,
-                "title": group["title"],
-                "percentile_title": group["percentile_title"],
-                "factors": latest_model["dimensions"][key]["factors"],
+        if meta.get("use_detail"):
+            detail_snap = build_snapshot(panel, latest_date, config, detail_calibration)
+            dimensions = {
+                key: {
+                    "key": key,
+                    "title": group["title"],
+                    "percentile_title": group["percentile_title"],
+                    "factors": detail_snap["dimensions"][key]["factors"],
+                }
+                for key, group in GROUPS.items()
             }
-            for key, group in GROUPS.items()
-        }
-        latest_entry = {
-            "score": score,
-            **pct_values,
-            "sample_count": latest_model["sample_count"],
-            "sample_start": latest_model["sample_start"],
-            "sample_end": latest_model["sample_end"],
-            "dimensions": dimensions,
-            "method": "latest-anchored-damped",
-            "model_total_raw": latest_model["total_raw"],
-            "model_p_raw": {
-                "valuation": latest_model["dimensions"]["valuation"]["percentile_raw"],
-                "macro": latest_model["dimensions"]["macro"]["percentile_raw"],
-                "technical": latest_model["dimensions"]["technical"]["percentile_raw"],
-                "overall": latest_model["overall_p_raw"],
-            },
-            "latest_anchor_date": latest_anchor_date.date().isoformat(),
-            "latest_anchor": {
-                "score": float(latest_anchor["score"]),
-                "valuation_pct": float(latest_anchor["valuation_pct"]),
-                "macro_pct": float(latest_anchor["macro_pct"]),
-                "technical_pct": float(latest_anchor["technical_pct"]),
-                "overall_pct": float(latest_anchor["overall_pct"]),
-            },
-        }
+            latest_entry: dict[str, Any] = {
+                "score": float(detail_snap["overall"]["raw"]),
+                "valuation_pct": float(detail_snap["dimensions"]["valuation"]["percentile"]),
+                "macro_pct": float(detail_snap["dimensions"]["macro"]["percentile"]),
+                "technical_pct": float(detail_snap["dimensions"]["technical"]["percentile"]),
+                "overall_pct": float(detail_snap["overall"]["percentile"]),
+                "sample_count": detail_snap["sample_count"],
+                "sample_start": detail_snap["sample_start"],
+                "sample_end": detail_snap["sample_end"],
+                "dimensions": dimensions,
+                "method": "detail-calibration",
+            }
+            anchor_model = None
+        else:
+            anchor_model = _proxy_snapshot(panel, anchor_date, config, gamma)
+            if anchor_model["date"] != anchor_date.date().isoformat():
+                raise ModelError(
+                    f"{code} 锚点日缺少完整特征，样本止于 {anchor_model['date']}"
+                )
+            latest_model = _proxy_snapshot(panel, latest_date, config, gamma)
+            if latest_model["date"] != latest_date.date().isoformat():
+                raise ModelError(f"{code} 最新样本日不是 {latest_date.date()}")
+
+            score = _clip_score(
+                float(author["score"])
+                + damping * (latest_model["total_raw"] - anchor_model["total_raw"])
+            )
+            pct_values = {
+                "valuation_pct": _clip01(
+                    float(author["valuation_pct"])
+                    + damping
+                    * (
+                        latest_model["dimensions"]["valuation"]["percentile_raw"]
+                        - anchor_model["dimensions"]["valuation"]["percentile_raw"]
+                    )
+                ),
+                "macro_pct": _clip01(
+                    float(author["macro_pct"])
+                    + damping
+                    * (
+                        latest_model["dimensions"]["macro"]["percentile_raw"]
+                        - anchor_model["dimensions"]["macro"]["percentile_raw"]
+                    )
+                ),
+                "technical_pct": _clip01(
+                    float(author["technical_pct"])
+                    + damping
+                    * (
+                        latest_model["dimensions"]["technical"]["percentile_raw"]
+                        - anchor_model["dimensions"]["technical"]["percentile_raw"]
+                    )
+                ),
+                "overall_pct": _clip01(
+                    float(author["overall_pct"])
+                    + damping
+                    * (
+                        latest_model["overall_p_raw"]
+                        - anchor_model["overall_p_raw"]
+                    )
+                ),
+            }
+            dimensions = {
+                key: {
+                    "key": key,
+                    "title": group["title"],
+                    "percentile_title": group["percentile_title"],
+                    "factors": latest_model["dimensions"][key]["factors"],
+                }
+                for key, group in GROUPS.items()
+            }
+            latest_entry = {
+                "score": score,
+                **pct_values,
+                "sample_count": latest_model["sample_count"],
+                "sample_start": latest_model["sample_start"],
+                "sample_end": latest_model["sample_end"],
+                "dimensions": dimensions,
+                "method": "anchored-damped",
+                "model_total_raw": latest_model["total_raw"],
+                "model_p_raw": {
+                    "valuation": latest_model["dimensions"]["valuation"]["percentile_raw"],
+                    "macro": latest_model["dimensions"]["macro"]["percentile_raw"],
+                    "technical": latest_model["dimensions"]["technical"]["percentile_raw"],
+                    "overall": latest_model["overall_p_raw"],
+                },
+            }
+
+        calibration = meta.get("latest_calibration")
+        if calibration:
+            fields = (
+                "score",
+                "valuation_pct",
+                "macro_pct",
+                "technical_pct",
+                "overall_pct",
+            )
+            baseline = {
+                field: float(calibration["baseline"][field]) for field in fields
+            }
+            target = {
+                field: float(calibration["target"][field]) for field in fields
+            }
+            offsets = {
+                field: target[field] - baseline[field] for field in fields
+            }
+            base_values = {
+                field: float(latest_entry[field]) for field in fields
+            }
+            latest_entry["baseline_values"] = base_values
+            latest_entry["score"] = _clip_score(
+                base_values["score"] + offsets["score"]
+            )
+            for field in (
+                "valuation_pct",
+                "macro_pct",
+                "technical_pct",
+                "overall_pct",
+            ):
+                latest_entry[field] = _clip01(base_values[field] + offsets[field])
+            latest_entry["calibration"] = {
+                "date": str(config.get("latest_calibration_date", "")),
+                "method": "fixed-offset",
+                "baseline": baseline,
+                "target": target,
+                "offsets": offsets,
+            }
+            latest_entry["method"] = (
+                str(latest_entry.get("method", "")) + "+fixed-offset"
+            )
+
         entries.append(
             {
                 "code": code,
@@ -1207,21 +1253,25 @@ def build_list(
                     "overall_pct": float(author["overall_pct"]),
                 },
                 "latest": latest_entry,
-                "anchor_model": latest_anchor_model,
+                "anchor_model": anchor_model,
             }
         )
 
     return {
-        "anchor_date": author_anchor_date.date().isoformat(),
-        "latest_anchor_date": latest_anchor_date.date().isoformat(),
+        "anchor_date": anchor_date.date().isoformat(),
         "latest_date": latest_date.date().isoformat(),
         "damping": damping,
-        "author_damping": float(config.get("list_update_damping", 0.5)),
+        "latest_calibration_date": str(config.get("latest_calibration_date", "")),
+        "latest_calibration_reference": str(
+            config.get("latest_calibration_reference", "")
+        ),
+        "latest_calibration_source": str(
+            config.get("latest_calibration_source", "")
+        ),
         "entries": entries,
         "benchmark_code": benchmark_code,
         "source_article": config.get("list_source_article"),
         "source_title": config.get("list_source_title"),
-        "latest_anchor_reference": config.get("latest_anchor_reference"),
     }
 
 

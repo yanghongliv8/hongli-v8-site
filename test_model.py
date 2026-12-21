@@ -172,8 +172,8 @@ class AnchorTests(unittest.TestCase):
         self.assertIn("分数对应的操作策略（复刻分档）", page)
         self.assertIn("rating-badge rating-badge--watch-strong", page)
         self.assertIn("偏强观察 · 重点跟踪", page)
-        self.assertIn("2026-12-18 最新锚点原图", page)
-        self.assertIn("最新模型：9 只指数以 2026-12-18 博主截图", page)
+        self.assertIn("2026-12-18 校准参考原图", page)
+        self.assertIn("固定偏移校准", page)
 
     def test_proxy_detail_pages_render(self):
         listing = self.bundle["list"]
@@ -190,18 +190,41 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("分数对应的操作策略（复刻分档）", page)
             self.assertIn("rating-badge", page)
 
-    def test_latest_board_uses_2026_12_18_anchor(self):
+    def test_latest_board_uses_fixed_offset_calibration(self):
         listing = self.bundle["list"]
-        self.assertEqual(listing["latest_anchor_date"], "2026-12-18")
+        self.assertEqual(listing["latest_calibration_date"], "2026-12-18")
         self.assertEqual(listing["anchor_date"], "2026-12-09")
         configured = {item["code"]: item for item in self.config["list_indices"]}
         for entry in listing["entries"]:
-            target = configured[entry["code"]]["latest_anchor"]
-            anchor = entry["latest"]["latest_anchor"]
-            self.assertEqual(entry["latest"]["method"], "latest-anchored-damped")
-            self.assertEqual(entry["latest"]["latest_anchor_date"], "2026-12-18")
-            for field in ("score", "valuation_pct", "macro_pct", "technical_pct", "overall_pct"):
-                self.assertAlmostEqual(anchor[field], target[field], places=10)
+            meta = configured[entry["code"]]
+            cal = entry["latest"]["calibration"]
+            self.assertEqual(cal["method"], "fixed-offset")
+            self.assertEqual(cal["date"], "2026-12-18")
+            base = entry["latest"]["baseline_values"]
+            fields = ("score", "valuation_pct", "macro_pct", "technical_pct", "overall_pct")
+            for field in fields:
+                self.assertAlmostEqual(
+                    cal["offsets"][field],
+                    meta["latest_calibration"]["target"][field]
+                    - meta["latest_calibration"]["baseline"][field],
+                    places=10,
+                )
+                self.assertAlmostEqual(
+                    cal["baseline"][field],
+                    meta["latest_calibration"]["baseline"][field],
+                    places=10,
+                )
+                self.assertAlmostEqual(
+                    cal["target"][field],
+                    meta["latest_calibration"]["target"][field],
+                    places=10,
+                )
+            expected_score = min(100.0, max(0.0, base["score"] + cal["offsets"]["score"]))
+            self.assertAlmostEqual(entry["latest"]["score"], expected_score, places=10)
+            if entry["code"] == "931468":
+                self.assertIn("detail-calibration", entry["latest"]["method"])
+            else:
+                self.assertIn("anchored-damped", entry["latest"]["method"])
             self.assertAlmostEqual(
                 entry["author"]["score"],
                 configured[entry["code"]]["author"]["score"],
@@ -215,7 +238,7 @@ class AnchorTests(unittest.TestCase):
             places=3,
         )
 
-    def test_latest_anchor_matches_2026_12_18_screenshot(self):
+    def test_calibration_uses_our_1218_baseline_and_blogger_targets(self):
         expected = {
             "932315": (82.02, 0.9829, 0.9886, 0.5143, 0.9714),
             "931468": (72.39, 0.2016, 0.3926, 0.7480, 0.4810),
@@ -227,11 +250,46 @@ class AnchorTests(unittest.TestCase):
             "932422": (40.26, 0.7833, 0.8333, 0.4667, 0.7833),
             "931446": (35.09, 0.0211, 0.2340, 0.3762, 0.1038),
         }
+        history_baseline = json.loads(
+            (HERE / "data" / "history" / "2026-12-18_1700_baseline.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        baseline_by_code = {item["code"]: item for item in history_baseline["entries"]}
         fields = ("score", "valuation_pct", "macro_pct", "technical_pct", "overall_pct")
         for code, values in expected.items():
             meta = next(item for item in self.config["list_indices"] if item["code"] == code)
             for field, value in zip(fields, values):
-                self.assertAlmostEqual(meta["latest_anchor"][field], value, places=10)
+                self.assertAlmostEqual(
+                    meta["latest_calibration"]["target"][field], value, places=10
+                )
+                self.assertAlmostEqual(
+                    meta["latest_calibration"]["baseline"][field],
+                    baseline_by_code[code][field],
+                    places=10,
+                )
+
+    def test_1218_history_archive_is_calibrated(self):
+        archive = json.loads(
+            (HERE / "data" / "history" / "2026-12-18_1700.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        baseline = json.loads(
+            (HERE / "data" / "history" / "2026-12-18_1700_baseline.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(archive["data_date"], "2026-12-18")
+        self.assertEqual(baseline["data_date"], "2026-12-18")
+        base_by_code = {item["code"]: item for item in baseline["entries"]}
+        config_by_code = {item["code"]: item for item in self.config["list_indices"]}
+        for item in archive["entries"]:
+            source = base_by_code[item["code"]]
+            target = config_by_code[item["code"]]["latest_calibration"]["target"]
+            for field in ("score", "valuation_pct", "macro_pct", "technical_pct", "overall_pct"):
+                self.assertAlmostEqual(item[field], target[field], places=10)
+                self.assertAlmostEqual(item["baseline"][field], source[field], places=10)
 
     def test_generic_index_types_and_families(self):
         listing = self.bundle["list"]
@@ -247,7 +305,7 @@ class AnchorTests(unittest.TestCase):
         self.assertIn('id="merged-931468"', list_page)
         self.assertIn("上一版 12-14 详细模型（历史保留）", list_page)
         self.assertIn("打开 12-14 历史详细看板", list_page)
-        self.assertIn("当前最新模型已统一改用 2026-12-18 博主截图的新锚点", list_page)
+        self.assertIn("固定偏移校准", list_page)
         self.assertIn("931468 详细拆解（历史 12-14）", list_page)
 
         detail_page, _ = build.render_detail_html(self.bundle, self.config)

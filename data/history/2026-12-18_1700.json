@@ -1,0 +1,251 @@
+{
+  "slot": "1700",
+  "slot_time": "17:00",
+  "snapshot_kind": "close",
+  "data_date": "2026-12-18",
+  "historical": true,
+  "calibration": {
+    "method": "offset",
+    "date": "2026-12-18",
+    "baseline_source": "our 2026-12-18 17:00 close snapshot",
+    "target_source": "reference/author_list_2026-12-18.jpg",
+    "offsets": {
+      "932315": {
+        "score": 7.9964368299,
+        "valuation_pct": -0.0171,
+        "macro_pct": 0.137506414,
+        "technical_pct": -0.0285326531,
+        "overall_pct": -0.023080758
+      },
+      "931468": {
+        "score": -9.1255119944,
+        "valuation_pct": -0.3585687664,
+        "macro_pct": -0.3297213677,
+        "technical_pct": -0.0254631475,
+        "overall_pct": -0.2902763273
+      },
+      "932422": {
+        "score": 9.1863239322,
+        "valuation_pct": 0.3598208832,
+        "macro_pct": 0.2952840569,
+        "technical_pct": 0.1560386976,
+        "overall_pct": 0.3302605539
+      },
+      "000922": {
+        "score": -0.7582904191,
+        "valuation_pct": -0.0004085106,
+        "macro_pct": 0.107987234,
+        "technical_pct": -0.2053439716,
+        "overall_pct": -0.088758156
+      },
+      "H30269": {
+        "score": 9.0646281864,
+        "valuation_pct": 0.1311475177,
+        "macro_pct": 0.287287234,
+        "technical_pct": 0.0233,
+        "overall_pct": 0.0871234043
+      },
+      "H50040": {
+        "score": 3.4661558075,
+        "valuation_pct": 0.0586932624,
+        "macro_pct": 0.245887234,
+        "technical_pct": -0.081662766,
+        "overall_pct": 0.0525411348
+      },
+      "000015": {
+        "score": 4.4850952939,
+        "valuation_pct": 0.0800851064,
+        "macro_pct": 0.160387234,
+        "technical_pct": -0.0747283688,
+        "overall_pct": 0.0180397163
+      },
+      "931446": {
+        "score": 2.7462481446,
+        "valuation_pct": 0.0089163121,
+        "macro_pct": 0.129487234,
+        "technical_pct": 0.0518411348,
+        "overall_pct": 0.0445843972
+      },
+      "930955": {
+        "score": 15.547085053,
+        "valuation_pct": 0.2194092199,
+        "macro_pct": 0.604587234,
+        "technical_pct": -0.0278446809,
+        "overall_pct": 0.1828815603
+      }
+    }
+  },
+  "entries": [
+    {
+      "code": "932315",
+      "symbol": "932315.CSI",
+      "name": "中证全指红利质量指数",
+      "family": "quality",
+      "family_label": "红利质量",
+      "score": 82.02,
+      "valuation_pct": 0.9829,
+      "macro_pct": 0.9886,
+      "technical_pct": 0.5143,
+      "overall_pct": 0.9714,
+      "baseline": {
+        "score": 74.0235631701251,
+        "valuation_pct": 1.0,
+        "macro_pct": 0.8510935860058308,
+        "technical_pct": 0.5428326530612245,
+        "overall_pct": 0.9944807580174928
+      }
+    },
+    {
+      "code": "931468",
+      "symbol": "931468.CSI",
+      "name": "中证红利质量指数",
+      "family": "quality",
+      "family_label": "红利质量",
+      "score": 72.39,
+      "valuation_pct": 0.2016,
+      "macro_pct": 0.3926,
+      "technical_pct": 0.748,
+      "overall_pct": 0.481,
+      "baseline": {
+        "score": 81.51551199442243,
+        "valuation_pct": 0.560168766378295,
+        "macro_pct": 0.7223213676820609,
+        "technical_pct": 0.773463147487861,
+        "overall_pct": 0.7712763273077309
+      }
+    },
+    {
+      "code": "932422",
+      "symbol": "932422.CSI",
+      "name": "中证A500红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 40.26,
+      "valuation_pct": 0.7833,
+      "macro_pct": 0.8333,
+      "technical_pct": 0.4667,
+      "overall_pct": 0.7833,
+      "baseline": {
+        "score": 31.07367606779158,
+        "valuation_pct": 0.4234791167664671,
+        "macro_pct": 0.5380159431137724,
+        "technical_pct": 0.3106613023952096,
+        "overall_pct": 0.4530394461077844
+      }
+    },
+    {
+      "code": "000922",
+      "symbol": "000922.SH",
+      "name": "中证红利指数",
+      "family": "dividend",
+      "family_label": "红利",
+      "score": 52.08,
+      "valuation_pct": 0.0598,
+      "macro_pct": 0.3864,
+      "technical_pct": 0.5069,
+      "overall_pct": 0.2294,
+      "baseline": {
+        "score": 52.8382904191465,
+        "valuation_pct": 0.06020851063829785,
+        "macro_pct": 0.2784127659574468,
+        "technical_pct": 0.7122439716312057,
+        "overall_pct": 0.31815815602836883
+      }
+    },
+    {
+      "code": "H30269",
+      "symbol": "H30269.CSI",
+      "name": "中证红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 50.2,
+      "valuation_pct": 0.3244,
+      "macro_pct": 0.5719,
+      "technical_pct": 0.4062,
+      "overall_pct": 0.3099,
+      "baseline": {
+        "score": 41.13537181361098,
+        "valuation_pct": 0.19325248226950353,
+        "macro_pct": 0.2846127659574468,
+        "technical_pct": 0.3829,
+        "overall_pct": 0.2227765957446809
+      }
+    },
+    {
+      "code": "H50040",
+      "symbol": "H50040.CSI",
+      "name": "上证红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 46.29,
+      "valuation_pct": 0.1748,
+      "macro_pct": 0.59,
+      "technical_pct": 0.3475,
+      "overall_pct": 0.226,
+      "baseline": {
+        "score": 42.82384419249698,
+        "valuation_pct": 0.11610673758865246,
+        "macro_pct": 0.3441127659574468,
+        "technical_pct": 0.4291627659574468,
+        "overall_pct": 0.17345886524822696
+      }
+    },
+    {
+      "code": "000015",
+      "symbol": "000015.SH",
+      "name": "上证红利指数",
+      "family": "dividend",
+      "family_label": "红利",
+      "score": 43.29,
+      "valuation_pct": 0.1735,
+      "macro_pct": 0.4278,
+      "technical_pct": 0.2073,
+      "overall_pct": 0.1737,
+      "baseline": {
+        "score": 38.804904706125534,
+        "valuation_pct": 0.09341489361702127,
+        "macro_pct": 0.2674127659574468,
+        "technical_pct": 0.28202836879432625,
+        "overall_pct": 0.15566028368794327
+      }
+    },
+    {
+      "code": "931446",
+      "symbol": "931446.CSI",
+      "name": "中证东方红红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 35.09,
+      "valuation_pct": 0.0211,
+      "macro_pct": 0.234,
+      "technical_pct": 0.3762,
+      "overall_pct": 0.1038,
+      "baseline": {
+        "score": 32.34375185543041,
+        "valuation_pct": 0.012183687943262415,
+        "macro_pct": 0.10451276595744681,
+        "technical_pct": 0.324358865248227,
+        "overall_pct": 0.05921560283687942
+      }
+    },
+    {
+      "code": "930955",
+      "symbol": "930955.CSI",
+      "name": "中证红利低波动100指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 55.45,
+      "valuation_pct": 0.2816,
+      "macro_pct": 0.684,
+      "technical_pct": 0.3392,
+      "overall_pct": 0.2844,
+      "baseline": {
+        "score": 39.90291494704385,
+        "valuation_pct": 0.062190780141843975,
+        "macro_pct": 0.0794127659574468,
+        "technical_pct": 0.36704468085106384,
+        "overall_pct": 0.10151843971631205
+      }
+    }
+  ]
+}
