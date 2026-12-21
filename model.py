@@ -248,6 +248,7 @@ def _fetch_curl(url: str, referer: str, timeout: float = 30.0) -> dict[str, Any]
     cmd = [
         curl,
         "-sS",
+        "--http1.1",
         "--compressed",
         "--max-time",
         str(int(timeout)),
@@ -513,27 +514,45 @@ def apply_intraday_snapshot(
     }
     jobs.update(INTRADAY_KLINE_SECIDS)
 
-    def fetch_one(item: tuple[str, str]) -> tuple[str, tuple[float, str] | None, str | None]:
+    def fetch_one(
+        item: tuple[str, str], attempts: int = 4
+    ) -> tuple[str, tuple[float, str] | None, str | None]:
         key, secid = item
         last_error: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(attempts):
             try:
                 lines = _fetch_minute_bars(secid, day_compact)
                 return key, _minute_close_at(lines, day_iso, target_time), None
             except Exception as exc:  # noqa: BLE001 - surfaced in the build log
                 last_error = exc
-                if attempt < 2:
-                    time.sleep(0.6 * (attempt + 1))
+                if attempt < attempts - 1:
+                    time.sleep(0.8 * (attempt + 1))
         return key, None, str(last_error)[:180]
 
     closes: dict[str, tuple[float, str]] = {}
     errors: list[str] = []
-    with ThreadPoolExecutor(max_workers=4) as executor:
+    failed_jobs: list[tuple[str, str]] = []
+    with ThreadPoolExecutor(max_workers=2) as executor:
         for key, result, error in executor.map(fetch_one, jobs.items()):
             if error is not None:
-                errors.append(f"{key}: {error}")
+                failed_jobs.append((key, jobs[key]))
             elif result is not None:
                 closes[key] = result
+    # Eastmoney occasionally drops simultaneous connections. Retry misses
+    # one at a time after a short pause before declaring the snapshot failed.
+    for key, secid in failed_jobs:
+        last_error: str | None = None
+        for attempt in range(3):
+            time.sleep(1.5 * (attempt + 1))
+            try:
+                lines = _fetch_minute_bars(secid, day_compact)
+                closes[key] = _minute_close_at(lines, day_iso, target_time)
+                last_error = None
+                break
+            except Exception as exc:  # noqa: BLE001 - surfaced in the build log
+                last_error = str(exc)[:180]
+        if last_error is not None:
+            errors.append(f"{key}: {last_error}")
     if errors:
         return _intraday_unavailable(
             "当日分钟行情不完整：" + "；".join(errors[:3]), target_time
