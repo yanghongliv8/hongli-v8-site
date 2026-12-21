@@ -124,8 +124,24 @@ def sync_remote_slots(token: str) -> None:
         log(f"已同步远端 {slot} 快照到本地")
 
 
-def sync_remote_daily_history(token: str) -> None:
+def sync_remote_daily_history(token: str, remote_close_date: str = "") -> None:
     """Pull the latest per-index close series before appending today's point."""
+    local_dir = ROOT / "data" / "history" / "daily"
+    local_files = sorted(local_dir.glob("*.json")) if local_dir.is_dir() else []
+    if remote_close_date and len(local_files) == 9:
+        try:
+            latest_dates = []
+            for path in local_files:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                points = payload.get("points", [])
+                latest_dates.append(str(points[-1]["date"]) if points else "")
+            if latest_dates and min(latest_dates) >= remote_close_date:
+                log(
+                    f"本地每日曲线已包含 {remote_close_date}，跳过远端历史同步"
+                )
+                return
+        except (OSError, json.JSONDecodeError, KeyError, IndexError):
+            pass
     client = gh.GitHubClient(token)
     repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
     try:
@@ -139,7 +155,7 @@ def sync_remote_daily_history(token: str) -> None:
         raise
     if not isinstance(items, list):
         return
-    target_dir = ROOT / "data" / "history" / "daily"
+    target_dir = local_dir
     target_dir.mkdir(parents=True, exist_ok=True)
     count = 0
     for item in items:
@@ -380,7 +396,6 @@ def main() -> int:
     try:
         token = gh.load_token()
         sync_remote_slots(token)
-        sync_remote_daily_history(token)
         slot_file = ROOT / "data" / "slots" / f"{slot}.json"
         today = now_cn().date().isoformat()
         if slot == "1700" and slot_file.is_file() and not args.force:
@@ -392,6 +407,13 @@ def main() -> int:
             ):
                 log("远端 17:00 收盘快照已是今天的官方数据，本次无需重跑")
                 return 0
+        remote_close_date = ""
+        close_file = ROOT / "data" / "slots" / "1700.json"
+        if close_file.is_file():
+            close_payload = json.loads(close_file.read_text(encoding="utf-8"))
+            if close_payload.get("snapshot_kind") == "close":
+                remote_close_date = str(close_payload.get("data_date", ""))
+        sync_remote_daily_history(token, remote_close_date)
         build_seconds, payload, skipped = run_local_build(slot, force=args.force)
         if skipped:
             if slot == "1700":
