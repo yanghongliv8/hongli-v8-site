@@ -786,6 +786,25 @@ def build_panel(
     return panel
 
 
+def _log_return_series(close: pd.Series) -> pd.Series:
+    """Daily natural-log return as a decimal fraction."""
+    numeric = pd.to_numeric(close, errors="coerce")
+    return np.log(numeric / numeric.shift(1))
+
+
+def _log_return_on(panel: pd.DataFrame, ref_date: Any) -> float:
+    """Latest daily log return available up to ``ref_date``."""
+    day = pd.Timestamp(ref_date)
+    close = panel.loc[:day, "close"].dropna()
+    if len(close) < 2:
+        return 0.0
+    previous = float(close.iloc[-2])
+    current = float(close.iloc[-1])
+    if previous <= 0 or current <= 0:
+        return 0.0
+    return float(np.log(current / previous))
+
+
 def _feature_frame(
     panel: pd.DataFrame,
     ref_date: pd.Timestamp,
@@ -921,6 +940,7 @@ def build_snapshot(
         "sample_start": sample.index[0].date().isoformat(),
         "sample_end": sample.index[-1].date().isoformat(),
         "sample_count": int(len(sample)),
+        "log_return": _log_return_on(panel, ref_date),
         "overall": {
             "raw": overall_raw,
             "max": 100,
@@ -1102,6 +1122,8 @@ def build_list(
         code = str(meta["code"])
         panel = panels[code]
         author = meta["author"]
+        author_log_return = _log_return_on(panel, anchor_date)
+        latest_log_return = _log_return_on(panel, latest_date)
         if meta.get("use_detail"):
             detail_snap = build_snapshot(panel, latest_date, config, detail_calibration)
             dimensions = {
@@ -1122,6 +1144,7 @@ def build_list(
                 "sample_count": detail_snap["sample_count"],
                 "sample_start": detail_snap["sample_start"],
                 "sample_end": detail_snap["sample_end"],
+                "log_return": latest_log_return,
                 "dimensions": dimensions,
                 "method": "detail-calibration",
             }
@@ -1173,6 +1196,7 @@ def build_list(
                         - anchor_model["overall_p_raw"]
                     )
                 ),
+                "log_return": latest_log_return,
             }
             dimensions = {
                 key: {
@@ -1257,6 +1281,7 @@ def build_list(
                     "macro_pct": float(author["macro_pct"]),
                     "technical_pct": float(author["technical_pct"]),
                     "overall_pct": float(author["overall_pct"]),
+                    "log_return": author_log_return,
                 },
                 "latest": latest_entry,
                 "anchor_model": anchor_model,
@@ -1309,7 +1334,10 @@ def _calibrated_daily_values(
 
 
 def _daily_history_point(
-    date_text: str, values: dict[str, float], meta: dict[str, Any]
+    date_text: str,
+    values: dict[str, float],
+    meta: dict[str, Any],
+    log_return: float,
 ) -> dict[str, Any]:
     calibrated = _calibrated_daily_values(values, meta)
     return {
@@ -1319,6 +1347,7 @@ def _daily_history_point(
         "macro_pct": round(float(calibrated["macro_pct"]) * 100.0, 2),
         "technical_pct": round(float(calibrated["technical_pct"]) * 100.0, 2),
         "overall_pct": round(float(calibrated["overall_pct"]) * 100.0, 2),
+        "log_return": round(float(log_return) * 100.0, 2),
     }
 
 
@@ -1470,6 +1499,7 @@ def build_daily_history(
     for meta in meta_items:
         code = str(meta["code"])
         panel = build_panel(raw, code, benchmark_code)
+        log_returns = _log_return_series(panel["close"])
         valid = panel.dropna(subset=FEATURE_COLUMNS)
         if meta.get("use_detail"):
             start_index = detail_min_samples - 1
@@ -1483,6 +1513,13 @@ def build_daily_history(
         points: list[dict[str, Any]] = []
         for date in dates:
             date_text = date.date().isoformat()
+            raw_log_return = log_returns.get(date)
+            log_return = (
+                float(raw_log_return)
+                if raw_log_return is not None
+                and math.isfinite(float(raw_log_return))
+                else 0.0
+            )
             if date_text == calibration_date:
                 target = meta["latest_calibration"]["target"]
                 values = {
@@ -1496,6 +1533,7 @@ def build_daily_history(
                         "macro_pct": round(float(target["macro_pct"]) * 100.0, 2),
                         "technical_pct": round(float(target["technical_pct"]) * 100.0, 2),
                         "overall_pct": round(float(target["overall_pct"]) * 100.0, 2),
+                        "log_return": round(log_return * 100.0, 2),
                     }
                 )
                 continue
@@ -1549,7 +1587,7 @@ def build_daily_history(
                         )
                     ),
                 }
-            points.append(_daily_history_point(date_text, values, meta))
+            points.append(_daily_history_point(date_text, values, meta, log_return))
         points = _apply_score_checkpoints(points, meta)
         method_suffix = (
             "+score-checkpoints-pchip" if meta.get("score_checkpoints") else ""
@@ -1562,7 +1600,7 @@ def build_daily_history(
             "calibration_date": calibration_date,
             "score_checkpoints": dict(meta.get("score_checkpoints") or {}),
             "score_interpolation": "pchip" if meta.get("score_checkpoints") else "none",
-            "unit_note": "score: 0-100 points; valuation_pct/macro_pct/technical_pct/overall_pct: 0-100 percent",
+            "unit_note": "score: 0-100 points; valuation_pct/macro_pct/technical_pct/overall_pct: 0-100 percent; log_return: daily log return in percent",
             "points": points,
         }
     return histories

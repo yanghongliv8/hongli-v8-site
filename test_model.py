@@ -207,8 +207,8 @@ class AnchorTests(unittest.TestCase):
             self.assertIn('id="daily-chart-data"', page)
             self.assertIn('id="daily-chart-canvas"', page)
             self.assertIn('id="daily-chart"', page)
-            self.assertIn("每日 5 个分数 · 17:00 收盘", page)
-            self.assertIn("每日 5 个分数", page)
+            self.assertIn("每日 6 个参数 · 17:00 收盘", page)
+            self.assertIn("日对数收益率", page)
             match = re.search(
                 r'<script type="application/json" id="daily-chart-data">(.*?)</script>',
                 page,
@@ -293,6 +293,35 @@ class AnchorTests(unittest.TestCase):
         # and the June 26 score is followed by the official 7/22 cooldown.
         self.assertGreater(summaries["930955"]["2026-06-30"]["score"], 70.0)
         self.assertGreaterEqual(summaries["930955"]["2026-06-25"]["score"], 70.0)
+
+    def test_sixth_log_return_parameter_is_present(self):
+        for entry in self.bundle["list"]["entries"]:
+            self.assertIn("log_return", entry["author"])
+            self.assertIn("log_return", entry["latest"])
+
+        raw, _ = model.load_sources(offline=True, config=self.config)
+        panel = model.build_panel(raw, "930955", "000300")
+        entry = next(
+            item for item in self.bundle["list"]["entries"] if item["code"] == "930955"
+        )
+        self.assertAlmostEqual(
+            entry["latest"]["log_return"],
+            model._log_return_on(panel, self.bundle["list"]["latest_date"]),
+            places=12,
+        )
+        self.assertAlmostEqual(
+            entry["author"]["log_return"],
+            model._log_return_on(panel, self.config["list_anchor_date"]),
+            places=12,
+        )
+        history = json.loads(
+            (HERE / "data" / "history" / "daily" / "930955.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertTrue(all("log_return" in point for point in history["points"]))
+        page = build.render_latest_html(self.bundle, self.config)
+        self.assertIn("对数收益率（日）", page)
 
     def test_daily_history_upsert_adds_one_point_per_date(self):
         with tempfile.TemporaryDirectory() as tmp:

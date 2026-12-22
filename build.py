@@ -72,6 +72,7 @@ PROXY_METRICS = (
     ("macro_pct", "宏观面历史百分位", "macro"),
     ("technical_pct", "技术面历史百分位", "technical"),
     ("overall_pct", "综合评分历史百分位", "overall"),
+    ("log_return", "对数收益率（日）", "return"),
 )
 
 RATING_STYLE_HTML = """
@@ -497,7 +498,7 @@ def _daily_chart_html(
     if history is None:
         return (
             '<section class="card daily-chart-card" id="daily-chart" aria-label="每日评分曲线">'
-            '<h2>每日 5 个分数</h2>'
+            '<h2>每日 6 个参数</h2>'
             '<p class="chart-empty">该指数的每日历史曲线尚未生成。</p>'
             "</section>"
         )
@@ -547,7 +548,8 @@ def _daily_chart_html(
         f'估值面 <b>{float(latest["valuation_pct"]):.2f}%</b> / '
         f'宏观面 <b>{float(latest["macro_pct"]):.2f}%</b> / '
         f'技术面 <b>{float(latest["technical_pct"]):.2f}%</b> / '
-        f'综合分位 <b>{float(latest["overall_pct"]):.2f}%</b>'
+        f'综合分位 <b>{float(latest["overall_pct"]):.2f}%</b> / '
+        f'日对数收益率 <b>{float(latest.get("log_return", 0.0)):+.2f}%</b>'
     )
     footnote = (
         "每个交易日只保留 17:00 收盘后的一个点，14:45 盘中不写入曲线。"
@@ -558,9 +560,9 @@ def _daily_chart_html(
       <section class="card daily-chart-card" id="daily-chart" aria-labelledby="daily-chart-title">
         <div class="chart-head">
           <div>
-            <span class="chart-kicker">DAILY 5 SCORES</span>
-            <h2 id="daily-chart-title">每日 5 个分数 · 17:00 收盘</h2>
-            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线；虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个数值。</p>
+            <span class="chart-kicker">DAILY 6 PARAMS</span>
+            <h2 id="daily-chart-title">每日 6 个参数 · 17:00 收盘</h2>
+            <p class="chart-sub">5 条评分/分位曲线 + 第 6 参数日对数收益率；每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线。虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个分数。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="时间范围">
             {buttons_html}
@@ -592,6 +594,7 @@ def _daily_history_point_from_entry(
         "macro_pct": round(float(latest["macro_pct"]) * 100.0, 2),
         "technical_pct": round(float(latest["technical_pct"]) * 100.0, 2),
         "overall_pct": round(float(latest["overall_pct"]) * 100.0, 2),
+        "log_return": round(float(latest.get("log_return", 0.0)) * 100.0, 2),
     }
 
 
@@ -680,6 +683,7 @@ def _replacements(
         "%%SCORE_PCT_STYLE%%": f"{float(overall['raw']):.2f}%",
         "%%SCORE_AXIS_LABEL%%": f"{float(overall['raw']):.2f}",
         "%%OVERALL_PCT%%": fmt_pct(float(overall["percentile"])),
+        "%%LOG_RETURN%%": f"{float(latest.get('log_return', 0.0)) * 100.0:+.2f}%",
         "%%SAMPLE_COUNT%%": str(latest["sample_count"]),
         "%%DIM_CARDS%%": _dim_cards(latest),
         "%%AUTHOR_DATE%%": html.escape(config["anchor_date"]),
@@ -747,6 +751,23 @@ def _metric_row_html(
     value: float,
     is_percent: bool,
 ) -> str:
+    if class_key == "return":
+        percent = float(value) * 100.0
+        display = f"{percent:+.2f}%"
+        color = (
+            "var(--green, #248765)"
+            if percent > 0
+            else "var(--red, #cf4d47)"
+            if percent < 0
+            else "var(--muted, #6e788c)"
+        )
+        return (
+            '<div class="metric-row metric--return">'
+            f'<span class="metric-label">{html.escape(label)}</span>'
+            '<span class="metric-bar metric-bar--na" style="visibility:hidden" aria-hidden="true"></span>'
+            f'<span class="metric-value" style="color:{color}">{display}</span>'
+            "</div>"
+        )
     if is_percent:
         width = min(100.0, max(0.0, value * 100.0))
         display = fmt_pct(value)
@@ -766,6 +787,8 @@ def _board_card(entry: dict[str, Any], mode: str) -> str:
     values = entry[mode]
     rows = []
     for field, label, class_key in PROXY_METRICS:
+        if mode == "author" and field == "log_return":
+            continue
         rows.append(
             _metric_row_html(
                 class_key,
@@ -780,6 +803,7 @@ def _board_card(entry: dict[str, Any], mode: str) -> str:
         "macro": f"{float(values['macro_pct']):.6f}",
         "technical": f"{float(values['technical_pct']):.6f}",
         "overall": f"{float(values['overall_pct']):.6f}",
+        "log_return": f"{float(values['log_return']):.6f}",
     }
     return (
         f'<a class="idx-card" href="detail-{html.escape(entry["code"], quote=True)}.html" '
@@ -787,7 +811,7 @@ def _board_card(entry: dict[str, Any], mode: str) -> str:
         f'data-family="{html.escape(entry["family"], quote=True)}" '
         f'data-score="{attrs["score"]}" data-valuation="{attrs["valuation"]}" '
         f'data-macro="{attrs["macro"]}" data-technical="{attrs["technical"]}" '
-        f'data-overall="{attrs["overall"]}">'
+        f'data-overall="{attrs["overall"]}" data-log-return="{attrs["log_return"]}">'
         '<div class="idx-head">'
         f'<h2>{html.escape(entry["name"])}</h2>'
         f'<span class="idx-code">{html.escape(entry["symbol"])}</span>'
@@ -1012,6 +1036,8 @@ def _proxy_compare_rows(entry: dict[str, Any]) -> str:
     latest = entry["latest"]
     rows = []
     for field, label, _ in PROXY_METRICS:
+        if field == "log_return":
+            continue
         if field == "score":
             author_text = f"{float(author[field]):.2f}"
             latest_text = f"{float(latest[field]):.2f}"
