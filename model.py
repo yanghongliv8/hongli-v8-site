@@ -13,6 +13,9 @@ three dimension maxima (34 / 26 / 40), a 1128-sample historical window, and:
 * a fixed additive offset calibration fitted from our own 2026-12-18 17:00
   close results versus the 2026-12-18 list screenshot; one point per trading
   day is also kept for the per-index five-score daily curve.
+* supplied author total-score checkpoints for 930955 and 000922, bridged with
+  a shape-preserving cubic Hermite (PCHIP) residual fit instead of straight
+  line segments.
 
 Future dates are model output, not the author's hidden V6 calculation.
 """
@@ -1319,6 +1322,76 @@ def _daily_history_point(
     }
 
 
+def _pchip_slopes(xs: list[float], ys: list[float]) -> list[float]:
+    """Shape-preserving cubic Hermite slopes (Fritsch-Carlson)."""
+    count = len(xs)
+    if count <= 1:
+        return [0.0] * count
+    widths = [xs[index + 1] - xs[index] for index in range(count - 1)]
+    secants = [
+        (ys[index + 1] - ys[index]) / widths[index]
+        for index in range(count - 1)
+    ]
+    if count == 2:
+        return [secants[0], secants[0]]
+
+    slopes = [0.0] * count
+    for index in range(1, count - 1):
+        if secants[index - 1] * secants[index] > 0:
+            weight_1 = 2.0 * widths[index] + widths[index - 1]
+            weight_2 = widths[index] + 2.0 * widths[index - 1]
+            slopes[index] = (weight_1 + weight_2) / (
+                weight_1 / secants[index - 1] + weight_2 / secants[index]
+            )
+
+    def edge_slope(
+        outer_width: float, inner_width: float, outer_secant: float, inner_secant: float
+    ) -> float:
+        slope = (
+            (2.0 * outer_width + inner_width) * outer_secant
+            - outer_width * inner_secant
+        ) / (outer_width + inner_width)
+        if slope * outer_secant <= 0:
+            return 0.0
+        if outer_secant * inner_secant <= 0 and abs(slope) > 3.0 * abs(outer_secant):
+            return 3.0 * outer_secant
+        return slope
+
+    slopes[0] = edge_slope(widths[0], widths[1], secants[0], secants[1])
+    slopes[-1] = edge_slope(
+        widths[-1], widths[-2], secants[-1], secants[-2]
+    )
+    return slopes
+
+
+def _pchip_interpolate(xs: list[float], ys: list[float], x: float) -> float:
+    """Evaluate a shape-preserving cubic Hermite curve at ``x``."""
+    if not xs:
+        raise ValueError("PCHIP 没有插值节点")
+    if len(xs) == 1:
+        return float(ys[0])
+    if x <= xs[0]:
+        return float(ys[0])
+    if x >= xs[-1]:
+        return float(ys[-1])
+    slopes = _pchip_slopes(xs, ys)
+    for index in range(len(xs) - 1):
+        if xs[index] <= x <= xs[index + 1]:
+            width = xs[index + 1] - xs[index]
+            t = (x - xs[index]) / width
+            h00 = 2.0 * t**3 - 3.0 * t**2 + 1.0
+            h10 = t**3 - 2.0 * t**2 + t
+            h01 = -2.0 * t**3 + 3.0 * t**2
+            h11 = t**3 - t**2
+            return (
+                h00 * ys[index]
+                + h10 * width * slopes[index]
+                + h01 * ys[index + 1]
+                + h11 * width * slopes[index + 1]
+            )
+    return float(ys[-1])
+
+
 def _apply_score_checkpoints(
     points: list[dict[str, Any]], meta: dict[str, Any]
 ) -> list[dict[str, Any]]:
@@ -1328,50 +1401,40 @@ def _apply_score_checkpoints(
     the June 60/40 dashboard and the December V6 board).  Their total scores
     are still authoritative observations of the author's judgement at those
     dates.  We keep the underlying model shape between dates and apply a
-    piecewise-linear additive correction that makes the score land exactly on
-    each supplied checkpoint.  Before the first and after the last checkpoint
-    the base model is left untouched.
+    shape-preserving cubic Hermite (PCHIP) correction on the trading-day
+    axis, so the score lands exactly on every checkpoint without spline
+    overshoot.  Before the first and after the last checkpoint the base model
+    is left untouched.
     """
     raw_checkpoints = meta.get("score_checkpoints") or {}
     if not raw_checkpoints:
         return points
-    by_date = {str(point["date"]): point for point in points}
+    date_positions = {
+        str(point["date"]): index for index, point in enumerate(points)
+    }
     anchors = sorted(
         (str(date_text), float(score))
         for date_text, score in raw_checkpoints.items()
     )
-    missing = [date_text for date_text, _ in anchors if date_text not in by_date]
+    missing = [
+        date_text for date_text, _ in anchors if date_text not in date_positions
+    ]
     if missing:
         raise ModelError(
             f"{meta.get('code', '')} 的分数锚点日期不在历史序列中: {', '.join(missing)}"
         )
-    anchor_dates = [date_text for date_text, _ in anchors]
-    anchor_days = [datetime.strptime(date_text, "%Y-%m-%d").date() for date_text in anchor_dates]
+    anchor_positions = [float(date_positions[date_text]) for date_text, _ in anchors]
     corrections = [
-        target - float(by_date[date_text]["score"])
+        target - float(points[date_positions[date_text]]["score"])
         for date_text, target in anchors
     ]
 
-    def correction_at(date_text: str) -> float:
-        if date_text < anchor_dates[0] or date_text > anchor_dates[-1]:
-            return 0.0
-        for index, anchor_date in enumerate(anchor_dates):
-            if date_text == anchor_date:
-                return corrections[index]
-        point_day = datetime.strptime(date_text, "%Y-%m-%d").date()
-        for index in range(len(anchor_dates) - 1):
-            left_day, right_day = anchor_days[index], anchor_days[index + 1]
-            if left_day < point_day < right_day:
-                span = (right_day - left_day).days
-                fraction = (point_day - left_day).days / float(span)
-                return corrections[index] + (
-                    corrections[index + 1] - corrections[index]
-                ) * fraction
-        return 0.0
-
     adjusted: list[dict[str, Any]] = []
-    for point in points:
-        correction = correction_at(str(point["date"]))
+    for index, point in enumerate(points):
+        if index < anchor_positions[0] or index > anchor_positions[-1]:
+            adjusted.append(point)
+            continue
+        correction = _pchip_interpolate(anchor_positions, corrections, float(index))
         if correction == 0.0:
             adjusted.append(point)
             continue
@@ -1489,7 +1552,7 @@ def build_daily_history(
             points.append(_daily_history_point(date_text, values, meta))
         points = _apply_score_checkpoints(points, meta)
         method_suffix = (
-            "+score-checkpoints" if meta.get("score_checkpoints") else ""
+            "+score-checkpoints-pchip" if meta.get("score_checkpoints") else ""
         )
         histories[code] = {
             "code": code,
@@ -1498,6 +1561,7 @@ def build_daily_history(
             "method": "fixed-offset" + method_suffix,
             "calibration_date": calibration_date,
             "score_checkpoints": dict(meta.get("score_checkpoints") or {}),
+            "score_interpolation": "pchip" if meta.get("score_checkpoints") else "none",
             "unit_note": "score: 0-100 points; valuation_pct/macro_pct/technical_pct/overall_pct: 0-100 percent",
             "points": points,
         }

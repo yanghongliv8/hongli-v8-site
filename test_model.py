@@ -284,6 +284,7 @@ class AnchorTests(unittest.TestCase):
                     encoding="utf-8"
                 )
             )
+            self.assertEqual(history.get("score_interpolation"), "pchip")
             points = {point["date"]: point for point in history["points"]}
             for date_text, target in checkpoints.items():
                 self.assertAlmostEqual(points[date_text]["score"], target, places=2)
