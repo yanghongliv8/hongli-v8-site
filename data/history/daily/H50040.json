@@ -5,6 +5,7 @@
   "method": "fixed-offset",
   "calibration_date": "2026-12-18",
   "score_checkpoints": {},
+  "score_interpolation": "none",
   "unit_note": "score: 0-100 points; valuation_pct/macro_pct/technical_pct/overall_pct: 0-100 percent",
   "points": [
     {
@@ -17403,11 +17404,11 @@
       "date": "2026-12-22",
       "score": 46.32,
       "valuation_pct": 16.08,
-      "macro_pct": 58.56,
+      "macro_pct": 58.65,
       "technical_pct": 36.37,
       "overall_pct": 22.69
     }
   ],
-  "generated_at": "2026-12-22 20:05",
+  "generated_at": "2026-12-22 20:27",
   "latest_date": "2026-12-22"
 }
