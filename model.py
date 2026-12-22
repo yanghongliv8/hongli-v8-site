@@ -929,51 +929,51 @@ def build_snapshot(
     }
 
 
-# Replica-only score bands. The 81-point author screenshot maps to 偏强观察.
-# The action hints are generic research labels, not the author's rules or
-# personalised investment advice.
+# Research score bands taken from the signal reference shown in the author's
+# screenshots (85 / 70 / 60 / 45 / 30).  The action labels are explicit
+# research prompts, not personalised investment advice.
 RATING_BANDS = (
     {
-        "min": 90.0,
-        "range": "≥ 90",
-        "label": "强势信号",
+        "min": 85.0,
+        "range": "85–100",
+        "label": "强烈买入",
         "key": "strong",
-        "action": "积极跟踪",
-    },
-    {
-        "min": 80.0,
-        "range": "80–89.99",
-        "label": "偏强观察",
-        "key": "watch-strong",
-        "action": "重点跟踪",
+        "action": "加大布局",
     },
     {
         "min": 70.0,
-        "range": "70–79.99",
-        "label": "观察",
+        "range": "70–84.99",
+        "label": "强买入",
+        "key": "watch-strong",
+        "action": "分批买入",
+    },
+    {
+        "min": 60.0,
+        "range": "60–69.99",
+        "label": "中性偏多",
         "key": "watch",
-        "action": "等待确认",
+        "action": "小仓试探",
     },
     {
-        "min": 55.0,
-        "range": "55–69.99",
-        "label": "中性",
+        "min": 45.0,
+        "range": "45–59.99",
+        "label": "中性观望",
         "key": "neutral",
-        "action": "暂不主动",
+        "action": "暂不介入",
     },
     {
-        "min": 40.0,
-        "range": "40–54.99",
-        "label": "偏弱观察",
+        "min": 30.0,
+        "range": "30–44.99",
+        "label": "中性偏空",
         "key": "weak",
-        "action": "谨慎对待",
+        "action": "减仓/不追高",
     },
     {
         "min": 0.0,
-        "range": "0–39.99",
-        "label": "回避",
+        "range": "0–29.99",
+        "label": "高估警示",
         "key": "avoid",
-        "action": "不参与",
+        "action": "卖出/回避",
     },
 )
 
@@ -986,7 +986,7 @@ def rating_band_for_score(score: float) -> dict[str, Any]:
 
 
 def rating_for_score(score: float) -> tuple[str, str]:
-    """Visible label is calibrated to 81 -> 偏强观察 in the author screenshot."""
+    """Return the visible rating and CSS key for a composite score."""
     band = rating_band_for_score(score)
     return str(band["label"]), str(band["key"])
 
@@ -1319,6 +1319,70 @@ def _daily_history_point(
     }
 
 
+def _apply_score_checkpoints(
+    points: list[dict[str, Any]], meta: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Blend official score checkpoints into a close-only score history.
+
+    Some screenshots come from different author model versions (for example
+    the June 60/40 dashboard and the December V6 board).  Their total scores
+    are still authoritative observations of the author's judgement at those
+    dates.  We keep the underlying model shape between dates and apply a
+    piecewise-linear additive correction that makes the score land exactly on
+    each supplied checkpoint.  Before the first and after the last checkpoint
+    the base model is left untouched.
+    """
+    raw_checkpoints = meta.get("score_checkpoints") or {}
+    if not raw_checkpoints:
+        return points
+    by_date = {str(point["date"]): point for point in points}
+    anchors = sorted(
+        (str(date_text), float(score))
+        for date_text, score in raw_checkpoints.items()
+    )
+    missing = [date_text for date_text, _ in anchors if date_text not in by_date]
+    if missing:
+        raise ModelError(
+            f"{meta.get('code', '')} 的分数锚点日期不在历史序列中: {', '.join(missing)}"
+        )
+    anchor_dates = [date_text for date_text, _ in anchors]
+    anchor_days = [datetime.strptime(date_text, "%Y-%m-%d").date() for date_text in anchor_dates]
+    corrections = [
+        target - float(by_date[date_text]["score"])
+        for date_text, target in anchors
+    ]
+
+    def correction_at(date_text: str) -> float:
+        if date_text < anchor_dates[0] or date_text > anchor_dates[-1]:
+            return 0.0
+        for index, anchor_date in enumerate(anchor_dates):
+            if date_text == anchor_date:
+                return corrections[index]
+        point_day = datetime.strptime(date_text, "%Y-%m-%d").date()
+        for index in range(len(anchor_dates) - 1):
+            left_day, right_day = anchor_days[index], anchor_days[index + 1]
+            if left_day < point_day < right_day:
+                span = (right_day - left_day).days
+                fraction = (point_day - left_day).days / float(span)
+                return corrections[index] + (
+                    corrections[index + 1] - corrections[index]
+                ) * fraction
+        return 0.0
+
+    adjusted: list[dict[str, Any]] = []
+    for point in points:
+        correction = correction_at(str(point["date"]))
+        if correction == 0.0:
+            adjusted.append(point)
+            continue
+        updated = dict(point)
+        updated["score"] = round(
+            _clip_score(float(point["score"]) + correction), 2
+        )
+        adjusted.append(updated)
+    return adjusted
+
+
 def build_daily_history(
     raw: dict[str, dict[str, Any]],
     config: dict[str, Any],
@@ -1423,12 +1487,17 @@ def build_daily_history(
                     ),
                 }
             points.append(_daily_history_point(date_text, values, meta))
+        points = _apply_score_checkpoints(points, meta)
+        method_suffix = (
+            "+score-checkpoints" if meta.get("score_checkpoints") else ""
+        )
         histories[code] = {
             "code": code,
             "name": str(meta.get("name", code)),
             "symbol": str(meta.get("symbol", "")),
-            "method": "fixed-offset",
+            "method": "fixed-offset" + method_suffix,
             "calibration_date": calibration_date,
+            "score_checkpoints": dict(meta.get("score_checkpoints") or {}),
             "unit_note": "score: 0-100 points; valuation_pct/macro_pct/technical_pct/overall_pct: 0-100 percent",
             "points": points,
         }

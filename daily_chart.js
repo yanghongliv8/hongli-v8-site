@@ -172,6 +172,37 @@
     ctx.restore();
   }
 
+  function drawSignalLines() {
+    if (!layout) return;
+    var ctx = canvas.getContext('2d');
+    var guides = [
+      { value: 70, color: 'rgba(36, 135, 101, .64)', label: '买点 70' },
+      { value: 45, color: 'rgba(207, 77, 71, .58)', label: '卖点 45' }
+    ];
+    ctx.save();
+    ctx.font = '10px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    guides.forEach(function (guide) {
+      var y = yFor(guide.value);
+      ctx.strokeStyle = guide.color;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(layout.left, y + .5);
+      ctx.lineTo(layout.left + layout.plotW, y + .5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = guide.color;
+      ctx.fillText(
+        guide.label,
+        layout.left + layout.plotW - 3,
+        Math.max(layout.top + 11, y - 3)
+      );
+    });
+    ctx.restore();
+  }
+
   function markerRadius(count) {
     if (count <= 140) return 2.1;
     if (count <= 420) return 1.5;
@@ -266,6 +297,7 @@
     layout = buildLayout(cssWidth, cssHeight);
     drawTicks();
     drawDateTicks();
+    drawSignalLines();
     drawSeries();
     if (hoverIndex >= 0) {
       drawHover();

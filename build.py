@@ -234,13 +234,13 @@ def _rating_legend_html() -> str:
             "</div>"
         )
     return f"""
-    <section class="rating-legend" aria-label="分数对应的操作策略">
+    <section class="rating-legend" aria-label="分数对应的研究信号">
       <div class="rating-legend-head">
         <div>
           <div class="rating-kicker">SCORE → ACTION</div>
-          <h2>分数对应的操作策略（复刻分档）</h2>
+          <h2>评分信号与操作提示（研究分档）</h2>
         </div>
-        <p>按综合评分 0–100 分分档；分档与操作提示是复刻设定，作者未公开原始规则。仅作研究提示，不构成投资建议。</p>
+        <p>按作者补图中的评分信号区间（85 / 70 / 60 / 45 / 30）整理；仅作研究提示，不构成投资建议。买点看 ≥70，卖点看 &lt;45。</p>
       </div>
       <div class="rating-bands">
         {"".join(bands)}
@@ -560,7 +560,7 @@ def _daily_chart_html(
           <div>
             <span class="chart-kicker">DAILY 5 SCORES</span>
             <h2 id="daily-chart-title">每日 5 个分数 · 17:00 收盘</h2>
-            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线；移动鼠标或点按曲线查看当天 5 个数值。</p>
+            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线；虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个数值。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="时间范围">
             {buttons_html}

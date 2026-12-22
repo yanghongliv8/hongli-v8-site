@@ -82,19 +82,23 @@ class AnchorTests(unittest.TestCase):
         self.assertTrue(all_match)
         self.assertNotIn("✗ 需复核", page)
         self.assertIn("2026-12-14 锚点一致", page)
-        self.assertIn("分数对应的操作策略（复刻分档）", page)
-        self.assertIn("偏强观察", page)
-        self.assertIn("重点跟踪", page)
+        self.assertIn("评分信号与操作提示（研究分档）", page)
+        self.assertIn("强买入", page)
+        self.assertIn("分批买入", page)
 
     def test_rating_thresholds(self):
-        self.assertEqual(model.rating_for_score(81.0), ("偏强观察", "watch-strong"))
-        self.assertEqual(model.rating_for_score(80.94), ("偏强观察", "watch-strong"))
-        self.assertEqual(model.rating_for_score(79.99), ("观察", "watch"))
-        self.assertEqual(model.rating_for_score(0.0), ("回避", "avoid"))
-        self.assertEqual(model.rating_action_for_score(90.0), "积极跟踪")
-        self.assertEqual(model.rating_action_for_score(80.0), "重点跟踪")
-        self.assertEqual(model.rating_action_for_score(40.0), "谨慎对待")
-        self.assertEqual(model.rating_action_for_key("avoid"), "不参与")
+        self.assertEqual(model.rating_for_score(85.0), ("强烈买入", "strong"))
+        self.assertEqual(model.rating_for_score(84.99), ("强买入", "watch-strong"))
+        self.assertEqual(model.rating_for_score(70.0), ("强买入", "watch-strong"))
+        self.assertEqual(model.rating_for_score(60.0), ("中性偏多", "watch"))
+        self.assertEqual(model.rating_for_score(45.0), ("中性观望", "neutral"))
+        self.assertEqual(model.rating_for_score(30.0), ("中性偏空", "weak"))
+        self.assertEqual(model.rating_for_score(0.0), ("高估警示", "avoid"))
+        self.assertEqual(model.rating_action_for_score(90.0), "加大布局")
+        self.assertEqual(model.rating_action_for_score(80.0), "分批买入")
+        self.assertEqual(model.rating_action_for_score(55.0), "暂不介入")
+        self.assertEqual(model.rating_action_for_score(40.0), "减仓/不追高")
+        self.assertEqual(model.rating_action_for_key("avoid"), "卖出/回避")
 
     def test_intraday_minute_close_uses_the_requested_time(self):
         lines = [
@@ -173,9 +177,9 @@ class AnchorTests(unittest.TestCase):
         self.assertIn('data-score="72.0400" data-valuation="0.857100"', page)
         self.assertIn('href="detail-932315.html"', page)
         self.assertIn('href="detail-931468.html"', page)
-        self.assertIn("分数对应的操作策略（复刻分档）", page)
+        self.assertIn("评分信号与操作提示（研究分档）", page)
         self.assertIn("rating-badge rating-badge--watch-strong", page)
-        self.assertIn("偏强观察 · 重点跟踪", page)
+        self.assertIn("强买入 · 分批买入", page)
         self.assertIn("2026-12-18 校准参考原图", page)
         self.assertIn("固定偏移校准", page)
 
@@ -191,8 +195,8 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("与作者原榜对照", page)
             self.assertIn("子因子拆解", page)
             self.assertIn("返回九只指数总榜", page)
-            self.assertIn("分数对应的操作策略（复刻分档）", page)
-            self.assertIn("rating-badge", page)
+        self.assertIn("评分信号与操作提示（研究分档）", page)
+        self.assertIn("rating-badge", page)
 
     def test_detail_pages_include_daily_five_score_chart(self):
         for entry in self.bundle["list"]["entries"]:
@@ -257,6 +261,37 @@ class AnchorTests(unittest.TestCase):
             self.assertAlmostEqual(point_1218["score"], target["score"], places=2)
             for field in ("valuation_pct", "macro_pct", "technical_pct", "overall_pct"):
                 self.assertAlmostEqual(point_1218[field], target[field] * 100.0, places=2)
+
+    def test_supplied_author_score_checkpoints_are_used(self):
+        expected = {
+            "930955": {
+                "2026-06-25": 78.0,
+                "2026-06-26": 81.0,
+                "2026-07-22": 55.9,
+                "2026-10-09": 51.22,
+                "2026-12-18": 55.45,
+            },
+            "000922": {
+                "2026-07-30": 47.7,
+                "2026-08-03": 54.9,
+                "2026-12-18": 52.08,
+            },
+        }
+        summaries = {}
+        for code, checkpoints in expected.items():
+            history = json.loads(
+                (HERE / "data" / "history" / "daily" / f"{code}.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            points = {point["date"]: point for point in history["points"]}
+            for date_text, target in checkpoints.items():
+                self.assertAlmostEqual(points[date_text]["score"], target, places=2)
+            summaries[code] = points
+        # The end of June is deliberately inside the 70+ buy zone for 930955,
+        # and the June 26 score is followed by the official 7/22 cooldown.
+        self.assertGreater(summaries["930955"]["2026-06-30"]["score"], 70.0)
+        self.assertGreaterEqual(summaries["930955"]["2026-06-25"]["score"], 70.0)
 
     def test_daily_history_upsert_adds_one_point_per_date(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -419,8 +454,8 @@ class AnchorTests(unittest.TestCase):
         entry_931468 = next(item for item in listing["entries"] if item["code"] == "931468")
         self.assertIn(f'{entry_931468["latest"]["score"]:.2f}', page)
         self.assertIn("仅显示最新模型估算", page)
-        self.assertIn("分数对应的操作策略（复刻分档）", page)
-        self.assertIn("偏强观察 · 重点跟踪", page)
+        self.assertIn("评分信号与操作提示（研究分档）", page)
+        self.assertIn("强买入 · 分批买入", page)
 
     def test_compare_page_shows_intraday_and_close_slots_side_by_side(self):
         snap1445 = build._slot_snapshot_payload(self.bundle, "1445")
@@ -454,7 +489,7 @@ class AnchorTests(unittest.TestCase):
         self.assertIn('href="latest.html"', page)
         self.assertIn('href="index.html"', page)
         self.assertIn("每天 14:45 取盘中快照", page)
-        self.assertIn("分数对应的操作策略（复刻分档）", page)
+        self.assertIn("评分信号与操作提示（研究分档）", page)
         self.assertIn("rating-cell-action", page)
         self.assertIn("m-score-action", page)
         for entry in self.bundle["list"]["entries"]:
