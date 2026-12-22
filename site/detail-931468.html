@@ -982,7 +982,7 @@
       <span>单指数完整详情 · 931468</span>
     </nav>
     <div style="margin:0 0 14px;padding:11px 14px;border:1px solid rgba(196,130,43,.32);border-radius:12px;background:rgba(255,248,230,.9);color:#6b5a3a;font-size:12px;line-height:1.7;">
-      <b>历史详细模型：</b>页面下方的分数卡、维度卡和基准对照保留 931468 的 2026-12-14 原始维度锚点，供核对作者早期截图。页面最上方的「每日 5 个分数」曲线使用最新模型（原模型算出后再套用 <b>2026-12-18</b> 固定偏移校准）；最新评分也可看 <a href="index.html">完整对照版</a> 或 <a href="latest.html">只看最新模型</a>。
+            <b>历史详细模型：</b>页面下方的分数卡、维度卡和基准对照保留 931468 的 2026-12-14 原始维度锚点，供核对作者早期截图。页面最上方的「每日 6 个参数」区块使用最新模型（原模型算出后再套用 <b>2026-12-18</b> 固定偏移校准）；最新评分也可看 <a href="index.html">完整对照版</a> 或 <a href="latest.html">只看最新模型</a>。
     </div>
     <header class="masthead">
       <div>
@@ -996,7 +996,7 @@
           <span class="dot" aria-hidden="true"></span>
           <div>
             <b>数据日 2026-12-22</b>
-            <small>生成于 2026-12-22 20:27</small>
+            <small>生成于 2026-12-22 21:02</small>
           </div>
         </div>
         <a class="base-link" href="#anchor-check">核对作者 2026-12-14 基准 →</a>
@@ -1008,15 +1008,15 @@
       <section class="card daily-chart-card" id="daily-chart" aria-labelledby="daily-chart-title">
         <div class="chart-head">
           <div>
-            <span class="chart-kicker">DAILY 5 SCORES</span>
-            <h2 id="daily-chart-title">每日 5 个分数 · 17:00 收盘</h2>
-            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线；虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个数值。</p>
+            <span class="chart-kicker">DAILY 6 PARAMS</span>
+            <h2 id="daily-chart-title">每日 6 个参数 · 17:00 收盘</h2>
+            <p class="chart-sub">5 条评分/分位曲线 + 第 6 参数日对数收益率；每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线。虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个分数。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="时间范围">
             <button type="button" class="chart-range" data-chart-range="1m" aria-pressed="false">近1月</button><button type="button" class="chart-range" data-chart-range="3m" aria-pressed="false">近3月</button><button type="button" class="chart-range" data-chart-range="6m" aria-pressed="false">近6月</button><button type="button" class="chart-range is-active" data-chart-range="1y" aria-pressed="true">近1年</button><button type="button" class="chart-range" data-chart-range="all" aria-pressed="false">全部</button>
           </div>
         </div>
-        <div class="chart-summary">最新收盘 <span class="chart-summary-date">2026-12-22</span>：综合评分 <b>72.62</b> / 估值面 <b>21.89%</b> / 宏观面 <b>38.73%</b> / 技术面 <b>75.00%</b> / 综合分位 <b>49.48%</b></div>
+        <div class="chart-summary">最新收盘 <span class="chart-summary-date">2026-12-22</span>：综合评分 <b>72.62</b> / 估值面 <b>21.89%</b> / 宏观面 <b>38.73%</b> / 技术面 <b>75.00%</b> / 综合分位 <b>49.48%</b> / 日对数收益率 <b>-0.88%</b></div>
         <div class="chart-legend" aria-label="五条曲线"><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#172033"></span>综合评分</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#6c43d8"></span>估值面分位</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#c4822b"></span>宏观面分位</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#3e60b8"></span>技术面分位</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#248765"></span>综合分位</span></div>
         <div class="chart-wrap">
           <canvas class="chart-canvas" id="daily-chart-canvas" role="img" aria-label="每日综合评分与四个历史分位的收盘曲线"></canvas>
@@ -1419,7 +1419,7 @@
           </div>
           <div class="scale-ticks" aria-hidden="true"><span>0 低分</span><span>25</span><span>50</span><span>75</span><span>100 高分</span></div>
         </div>
-        <div class="score-meta">综合评分历史分位 <b>78.51%</b> · 可比历史样本 <b>1128</b> 条 · 模型 <code>V6_RECON_MODEL_V1</code></div>
+        <div class="score-meta">综合评分历史分位 <b>78.51%</b> · 日对数收益率 <b>-0.88%</b> · 可比历史样本 <b>1128</b> 条 · 模型 <code>V6_RECON_MODEL_V1</code></div>
       </section>
 
       <section class="dims" aria-label="分维度历史分位">
@@ -1672,7 +1672,7 @@
 
     <footer class="page-footer">
       <p><b>使用说明：</b>这是一份个人研究用的自建复刻，不是作者、公众号或中证指数公司的官方程序。页面不构成任何投资建议或买卖依据。</p>
-      <p>数据窗口：2022-04-29 → 2026-12-22（1128 条） · 生成于 2026-12-22 20:27（Asia/Shanghai） · 数据源：22/22 实时读取。</p>
+      <p>数据窗口：2022-04-29 → 2026-12-22（1128 条） · 生成于 2026-12-22 21:02（Asia/Shanghai） · 数据源：实时 0/22；缓存回退 22 项（中证全指红利质量指数 行情、中证全指红利质量指数 PE、中证红利质量指数 行情 等）。</p>
     </footer>
   </div>
 </body>
