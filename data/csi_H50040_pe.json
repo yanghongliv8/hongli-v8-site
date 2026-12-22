@@ -19537,6 +19537,12 @@
       "indexName": "上红低波",
       "indexNameEn": "SSE Dividend Low Volatility",
       "peg": 8.59
+    },
+    {
+      "tradeDate": "20261222",
+      "indexName": "上红低波",
+      "indexNameEn": "SSE Dividend Low Volatility",
+      "peg": 8.73
     }
   ],
   "success": true

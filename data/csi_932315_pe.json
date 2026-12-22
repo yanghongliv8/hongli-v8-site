@@ -3877,6 +3877,12 @@
       "indexName": "中证红利质量",
       "indexNameEn": "CSI Dividend Quality",
       "peg": 13.11
+    },
+    {
+      "tradeDate": "20261222",
+      "indexName": "中证红利质量",
+      "indexNameEn": "CSI Dividend Quality",
+      "peg": 13.3
     }
   ],
   "success": true

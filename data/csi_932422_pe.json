@@ -2695,6 +2695,12 @@
       "indexName": "A500红利低波",
       "indexNameEn": "A500 Dividend LV",
       "peg": 10.28
+    },
+    {
+      "tradeDate": "20261222",
+      "indexName": "A500红利低波",
+      "indexNameEn": "A500 Dividend LV",
+      "peg": 10.4
     }
   ],
   "success": true
