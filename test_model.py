@@ -207,8 +207,25 @@ class AnchorTests(unittest.TestCase):
             self.assertIn('id="daily-chart-data"', page)
             self.assertIn('id="daily-chart-canvas"', page)
             self.assertIn('id="daily-chart"', page)
-            self.assertIn("每日 6 个参数 · 17:00 收盘", page)
-            self.assertIn("日对数收益率", page)
+            self.assertIn("每日 5 个分数 · 17:00 收盘", page)
+            self.assertNotIn("每日 6 个参数", page)
+            self.assertIn("对数收益率曲线", page)
+            self.assertIn('id="log-return-chart"', page)
+            self.assertIn('id="log-return-chart-data"', page)
+            self.assertIn("止盈线", page)
+            self.assertIn("风险边界", page)
+            log_return_match = re.search(
+                r'<script type="application/json" id="log-return-chart-data">(.*?)</script>',
+                page,
+                re.S,
+            )
+            self.assertIsNotNone(log_return_match, entry["code"])
+            log_return_payload = json.loads(log_return_match.group(1))
+            self.assertEqual(
+                len(log_return_payload["values"]),
+                len(log_return_payload["dates"]),
+            )
+            self.assertEqual(len(log_return_payload["guides"]), 2)
             match = re.search(
                 r'<script type="application/json" id="daily-chart-data">(.*?)</script>',
                 page,
@@ -320,8 +337,40 @@ class AnchorTests(unittest.TestCase):
             )
         )
         self.assertTrue(all("log_return" in point for point in history["points"]))
-        page = build.render_latest_html(self.bundle, self.config)
-        self.assertIn("对数收益率（日）", page)
+        latest_page = build.render_latest_html(self.bundle, self.config)
+        self.assertNotIn("对数收益率（日）", latest_page)
+        self.assertIn("对数收益率曲线", latest_page)
+
+        snap1445 = build._slot_snapshot_payload(self.bundle, "1445")
+        snap1700 = build._slot_snapshot_payload(self.bundle, "1700")
+        self.assertTrue(all("log_return" in item for item in snap1445["entries"]))
+        compare_page = build.render_compare_html(
+            self.bundle,
+            self.config,
+            snapshots={"1445": snap1445, "1700": snap1700},
+        )
+        self.assertIn("<th>对数收益率</th>", compare_page)
+        self.assertIn("对数收益率 = 100×ln", compare_page)
+
+        intraday_entry = copy.deepcopy(entry)
+        intraday_entry["latest"]["log_return"] = 0.02
+        future_listing = dict(self.bundle["list"])
+        future_listing["latest_date"] = "2099-01-02"
+        chart_html = build._log_return_chart_html(
+            intraday_entry,
+            future_listing,
+            intraday_available=True,
+        )
+        chart_match = re.search(
+            r'<script type="application/json" id="log-return-chart-data">(.*?)</script>',
+            chart_html,
+            re.S,
+        )
+        self.assertIsNotNone(chart_match)
+        chart_payload = json.loads(chart_match.group(1))
+        self.assertEqual(chart_payload["dates"][-1], "2099-01-02")
+        self.assertTrue(chart_payload["intraday"]["appended"])
+        self.assertAlmostEqual(chart_payload["values"][-1], 2.0, places=6)
 
     def test_daily_history_upsert_adds_one_point_per_date(self):
         with tempfile.TemporaryDirectory() as tmp:

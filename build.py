@@ -12,6 +12,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 import model
 
 
@@ -44,6 +46,7 @@ SLOT_ORDER = ("1445", "1700")
 DAILY_HISTORY_DIR = ROOT / "data" / "history" / "daily"
 DAILY_CHART_CSS_PATH = ROOT / "daily_chart.css"
 DAILY_CHART_JS_PATH = ROOT / "daily_chart.js"
+LOG_RETURN_CHART_JS_PATH = ROOT / "log_return_chart.js"
 DAILY_CHART_SERIES = (
     ("score", "综合评分", "分", "#172033"),
     ("valuation_pct", "估值面分位", "%", "#6c43d8"),
@@ -72,7 +75,6 @@ PROXY_METRICS = (
     ("macro_pct", "宏观面历史百分位", "macro"),
     ("technical_pct", "技术面历史百分位", "technical"),
     ("overall_pct", "综合评分历史百分位", "overall"),
-    ("log_return", "对数收益率（日）", "return"),
 )
 
 RATING_STYLE_HTML = """
@@ -478,6 +480,12 @@ def _daily_chart_script() -> str:
     )
 
 
+def _log_return_chart_script() -> str:
+    return LOG_RETURN_CHART_JS_PATH.read_text(encoding="utf-8").replace(
+        "</script>", "<\\/script>"
+    )
+
+
 def _load_daily_history(code: str) -> dict[str, Any] | None:
     path = DAILY_HISTORY_DIR / f"{code}.json"
     if not path.is_file():
@@ -498,7 +506,7 @@ def _daily_chart_html(
     if history is None:
         return (
             '<section class="card daily-chart-card" id="daily-chart" aria-label="每日评分曲线">'
-            '<h2>每日 6 个参数</h2>'
+            '<h2>每日 5 个分数</h2>'
             '<p class="chart-empty">该指数的每日历史曲线尚未生成。</p>'
             "</section>"
         )
@@ -548,8 +556,7 @@ def _daily_chart_html(
         f'估值面 <b>{float(latest["valuation_pct"]):.2f}%</b> / '
         f'宏观面 <b>{float(latest["macro_pct"]):.2f}%</b> / '
         f'技术面 <b>{float(latest["technical_pct"]):.2f}%</b> / '
-        f'综合分位 <b>{float(latest["overall_pct"]):.2f}%</b> / '
-        f'日对数收益率 <b>{float(latest.get("log_return", 0.0)):+.2f}%</b>'
+        f'综合分位 <b>{float(latest["overall_pct"]):.2f}%</b>'
     )
     footnote = (
         "每个交易日只保留 17:00 收盘后的一个点，14:45 盘中不写入曲线。"
@@ -560,9 +567,9 @@ def _daily_chart_html(
       <section class="card daily-chart-card" id="daily-chart" aria-labelledby="daily-chart-title">
         <div class="chart-head">
           <div>
-            <span class="chart-kicker">DAILY 6 PARAMS</span>
-            <h2 id="daily-chart-title">每日 6 个参数 · 17:00 收盘</h2>
-            <p class="chart-sub">5 条评分/分位曲线 + 第 6 参数日对数收益率；每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线。虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个分数。</p>
+            <span class="chart-kicker">DAILY 5 SCORES</span>
+            <h2 id="daily-chart-title">每日 5 个分数 · 17:00 收盘</h2>
+            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线；虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个数值。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="时间范围">
             {buttons_html}
@@ -579,6 +586,171 @@ def _daily_chart_html(
       </section>
       <script>
 {_daily_chart_script()}
+      </script>
+    """
+
+
+def _log_return_chart_html(
+    entry: dict[str, Any],
+    listing: dict[str, Any],
+    intraday_available: bool = False,
+) -> str:
+    code = str(entry["code"])
+    history = _load_daily_history(code)
+    empty = (
+        '<section class="card daily-chart-card log-return-chart-card" '
+        'id="log-return-chart" aria-label="对数收益率曲线">'
+        '<h2>对数收益率曲线</h2>'
+        '<p class="chart-empty">该指数的对数收益率曲线尚未生成。</p>'
+        "</section>"
+    )
+    if history is None:
+        return empty
+    points = [
+        point
+        for point in history.get("points", [])
+        if point.get("log_return") is not None
+    ]
+    if not points:
+        return empty
+
+    close_dates = [str(point["date"]) for point in points]
+    close_values = [float(point["log_return"]) for point in points]
+    chart_dates = list(close_dates)
+    chart_values = list(close_values)
+    recent = close_values[-252:]
+    window_label = "近1年" if len(close_values) >= 252 else "样本内"
+    take_profit = float(np.percentile(recent, 95))
+    risk_boundary = float(np.percentile(recent, 5))
+
+    intraday: dict[str, Any] | None = None
+    latest_data_date = str(listing.get("latest_date") or "")
+    if intraday_available and latest_data_date > close_dates[-1]:
+        intraday_value = entry.get("latest", {}).get("log_return")
+        if intraday_value is not None:
+            value = float(intraday_value) * 100.0
+            chart_dates.append(latest_data_date)
+            chart_values.append(value)
+            intraday = {
+                "date": latest_data_date,
+                "value": value,
+                "index": len(chart_dates) - 1,
+                "appended": True,
+            }
+    elif latest_data_date == close_dates[-1]:
+        snap = _load_slot_snapshots().get("1445")
+        data_date = str(snap.get("data_date") or "") if snap else ""
+        if data_date == close_dates[-1]:
+            for item in snap.get("entries", []):
+                if str(item.get("code")) != code or item.get("log_return") is None:
+                    continue
+                intraday = {
+                    "date": data_date,
+                    "value": float(item["log_return"]) * 100.0,
+                    "index": len(chart_dates) - 1,
+                    "appended": False,
+                }
+                break
+
+    first_date = date.fromisoformat(chart_dates[0])
+    last_date = date.fromisoformat(chart_dates[-1])
+    span_days = (last_date - first_date).days
+    default_range = "all" if span_days < 180 else "1y"
+    guides = [
+        {
+            "key": "take_profit",
+            "label": "止盈线",
+            "value": round(take_profit, 4),
+            "color": "rgba(180, 83, 9, .78)",
+        },
+        {
+            "key": "risk_boundary",
+            "label": "风险边界",
+            "value": round(risk_boundary, 4),
+            "color": "rgba(207, 77, 71, .68)",
+        },
+    ]
+    payload = {
+        "dates": chart_dates,
+        "values": [round(value, 4) for value in chart_values],
+        "guides": guides,
+        "intraday": intraday,
+        "default_range": default_range,
+    }
+    data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace(
+        "</", "<\\/"
+    )
+    buttons_html = "".join(
+        f'<button type="button" class="chart-range'
+        f'{" is-active" if key == default_range else ""}" '
+        f'data-log-return-range="{key}" aria-pressed="'
+        f'{"true" if key == default_range else "false"}">{html.escape(label)}</button>'
+        for key, label in DAILY_CHART_RANGES
+    )
+    latest_close_date = html.escape(close_dates[-1])
+    latest_close_value = close_values[-1]
+    summary = (
+        f'最新 17:00 <span class="chart-summary-date">{latest_close_date}</span>：'
+        f'<b>{latest_close_value:+.2f}%</b>'
+    )
+    if intraday is not None:
+        intraday_date = html.escape(str(intraday["date"]))
+        intraday_value = float(intraday["value"])
+        if intraday["date"] == close_dates[-1]:
+            summary += (
+                f' / 14:45（{intraday_date}）：'
+                f'<b>{intraday_value:+.2f}%</b>'
+            )
+        else:
+            summary += (
+                f' / 14:45（{intraday_date}）：'
+                f'<b>{intraday_value:+.2f}%</b> / 17:00 待更新'
+            )
+    summary += (
+        f' / 止盈线 <b>{take_profit:+.2f}%</b> / '
+        f'风险边界 <b>{risk_boundary:+.2f}%</b>'
+    )
+    legend_html = (
+        '<span class="chart-legend-item">'
+        '<span class="chart-legend-dot" style="background:#0e7490"></span>'
+        "日对数收益率（17:00）</span>"
+        '<span class="chart-legend-item">'
+        '<span class="chart-legend-dot" style="background:rgba(180,83,9,.78)"></span>'
+        f"止盈线（{window_label}95%分位）</span>"
+        '<span class="chart-legend-item">'
+        '<span class="chart-legend-dot" style="background:rgba(207,77,71,.68)"></span>'
+        f"风险边界（{window_label}5%分位）</span>"
+    )
+    footnote = (
+        "日对数收益率 = 100×ln(当日指数/前一日收盘)，跨期可直接相加。"
+        "曲线按每个交易日 17:00 收盘点绘制；当日 14:45 有盘中快照时先补在曲线末端，"
+        "17:00 收盘后换成收盘点。"
+        f"止盈线/风险边界按{window_label}日对数收益率的 95% / 5% 分位绘制，"
+        "仅作研究参考，不是投资建议。"
+    )
+    return f"""
+      <section class="card daily-chart-card log-return-chart-card" id="log-return-chart" aria-labelledby="log-return-chart-title">
+        <div class="chart-head">
+          <div>
+            <span class="chart-kicker">DAILY LOG RETURN</span>
+            <h2 id="log-return-chart-title">对数收益率曲线</h2>
+            <p class="chart-sub">日对数收益率；曲线按 17:00 收盘，14:45 盘中快照会提前补在末端。虚线为{window_label} 95% / 5% 分位的止盈线和风险边界。</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="对数收益率时间范围">
+            {buttons_html}
+          </div>
+        </div>
+        <div class="chart-summary">{summary}</div>
+        <div class="chart-legend" aria-label="对数收益率图例">{legend_html}</div>
+        <div class="chart-wrap">
+          <canvas class="chart-canvas" id="log-return-chart-canvas" role="img" aria-label="每日对数收益率曲线与止盈线、风险边界"></canvas>
+          <div class="chart-tooltip" id="log-return-chart-tooltip" hidden></div>
+        </div>
+        <p class="chart-foot">{footnote}</p>
+        <script type="application/json" id="log-return-chart-data">{data_json}</script>
+      </section>
+      <script>
+{_log_return_chart_script()}
       </script>
     """
 
@@ -683,7 +855,6 @@ def _replacements(
         "%%SCORE_PCT_STYLE%%": f"{float(overall['raw']):.2f}%",
         "%%SCORE_AXIS_LABEL%%": f"{float(overall['raw']):.2f}",
         "%%OVERALL_PCT%%": fmt_pct(float(overall["percentile"])),
-        "%%LOG_RETURN%%": f"{float(latest.get('log_return', 0.0)) * 100.0:+.2f}%",
         "%%SAMPLE_COUNT%%": str(latest["sample_count"]),
         "%%DIM_CARDS%%": _dim_cards(latest),
         "%%AUTHOR_DATE%%": html.escape(config["anchor_date"]),
@@ -726,6 +897,11 @@ def _replacements(
         ),
         "%%DAILY_CHART_STYLE%%": _daily_chart_style(),
         "%%DAILY_CHART%%": _daily_chart_html(board_entry, bundle["list"]),
+        "%%LOG_RETURN_CHART%%": _log_return_chart_html(
+            board_entry,
+            bundle["list"],
+            bundle.get("capture_kind") == "intraday",
+        ),
     }
     return replacements, all_match
 
@@ -751,23 +927,6 @@ def _metric_row_html(
     value: float,
     is_percent: bool,
 ) -> str:
-    if class_key == "return":
-        percent = float(value) * 100.0
-        display = f"{percent:+.2f}%"
-        color = (
-            "var(--green, #248765)"
-            if percent > 0
-            else "var(--red, #cf4d47)"
-            if percent < 0
-            else "var(--muted, #6e788c)"
-        )
-        return (
-            '<div class="metric-row metric--return">'
-            f'<span class="metric-label">{html.escape(label)}</span>'
-            '<span class="metric-bar metric-bar--na" style="visibility:hidden" aria-hidden="true"></span>'
-            f'<span class="metric-value" style="color:{color}">{display}</span>'
-            "</div>"
-        )
     if is_percent:
         width = min(100.0, max(0.0, value * 100.0))
         display = fmt_pct(value)
@@ -787,8 +946,6 @@ def _board_card(entry: dict[str, Any], mode: str) -> str:
     values = entry[mode]
     rows = []
     for field, label, class_key in PROXY_METRICS:
-        if mode == "author" and field == "log_return":
-            continue
         rows.append(
             _metric_row_html(
                 class_key,
@@ -803,7 +960,6 @@ def _board_card(entry: dict[str, Any], mode: str) -> str:
         "macro": f"{float(values['macro_pct']):.6f}",
         "technical": f"{float(values['technical_pct']):.6f}",
         "overall": f"{float(values['overall_pct']):.6f}",
-        "log_return": f"{float(values['log_return']):.6f}",
     }
     return (
         f'<a class="idx-card" href="detail-{html.escape(entry["code"], quote=True)}.html" '
@@ -811,7 +967,7 @@ def _board_card(entry: dict[str, Any], mode: str) -> str:
         f'data-family="{html.escape(entry["family"], quote=True)}" '
         f'data-score="{attrs["score"]}" data-valuation="{attrs["valuation"]}" '
         f'data-macro="{attrs["macro"]}" data-technical="{attrs["technical"]}" '
-        f'data-overall="{attrs["overall"]}" data-log-return="{attrs["log_return"]}">'
+        f'data-overall="{attrs["overall"]}">'
         '<div class="idx-head">'
         f'<h2>{html.escape(entry["name"])}</h2>'
         f'<span class="idx-code">{html.escape(entry["symbol"])}</span>'
@@ -1036,8 +1192,6 @@ def _proxy_compare_rows(entry: dict[str, Any]) -> str:
     latest = entry["latest"]
     rows = []
     for field, label, _ in PROXY_METRICS:
-        if field == "log_return":
-            continue
         if field == "score":
             author_text = f"{float(author[field]):.2f}"
             latest_text = f"{float(latest[field]):.2f}"
@@ -1110,6 +1264,11 @@ def render_proxy_detail_html(
         "%%RATING_BADGE%%": _rating_badge_html(float(entry["latest"]["score"])),
         "%%DAILY_CHART_STYLE%%": _daily_chart_style(),
         "%%DAILY_CHART%%": _daily_chart_html(entry, listing),
+        "%%LOG_RETURN_CHART%%": _log_return_chart_html(
+            entry,
+            listing,
+            bundle.get("capture_kind") == "intraday",
+        ),
     }
     for key, value in replacements.items():
         template = template.replace(key, value)
@@ -1235,6 +1394,7 @@ def _slot_snapshot_payload(
                 "macro_pct": float(latest["macro_pct"]),
                 "technical_pct": float(latest["technical_pct"]),
                 "overall_pct": float(latest["overall_pct"]),
+                "log_return": float(latest.get("log_return", 0.0)),
             }
         )
     kind = "init" if init else str(bundle.get("capture_kind") or "close")
@@ -1459,20 +1619,20 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
         kind_label = _slot_kind_label(snap, short=True)
         kind_prefix = f"{html.escape(kind_label)} · " if kind_label else ""
         groups.append(
-            f'<th colspan="5" class="slot-head slot-head--{slot}">'
+            f'<th colspan="6" class="slot-head slot-head--{slot}">'
             f"{html.escape(str(snap.get('slot_time', SLOT_TIMES[slot])))} 更新"
             f"<span>{kind_prefix}更新 {html.escape(str(snap.get('generated_at', '')))}"
             f" · 数据 {html.escape(str(snap.get('data_date', '')))}</span></th>"
         )
     delta_head = (
-        f'<th colspan="2" rowspan="2" class="delta-head">{SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}'
-        "<span>综合分 / 综合分位</span></th>"
+        f'<th colspan="3" rowspan="2" class="delta-head">{SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}'
+        "<span>综合分 / 综合分位 / 对数收益率</span></th>"
         if both
         else ""
     )
     subheaders = (
         "<th>综合分</th><th>综合分位</th><th>估值分位</th>"
-        "<th>宏观分位</th><th>技术分位</th>"
+        "<th>宏观分位</th><th>技术分位</th><th>对数收益率</th>"
     ) * len(slots)
     body_rows = []
     for item in rows:
@@ -1481,7 +1641,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
         for slot in slots:
             values = by_slot[slot].get(code)
             if values is None:
-                cells.append('<td class="num" colspan="5">—</td>')
+                cells.append('<td class="num" colspan="6">—</td>')
                 continue
             score = float(values["score"])
             band = model.rating_band_for_score(score)
@@ -1495,6 +1655,13 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
                     f'<td class="num">{float(values["valuation_pct"]) * 100:.2f}%</td>',
                     f'<td class="num">{float(values["macro_pct"]) * 100:.2f}%</td>',
                     f'<td class="num">{float(values["technical_pct"]) * 100:.2f}%</td>',
+                    '<td class="num">'
+                    + (
+                        f'{float(values["log_return"]) * 100:+.2f}%'
+                        if "log_return" in values
+                        else "—"
+                    )
+                    + "</td>",
                 ]
             )
         if both:
@@ -1513,8 +1680,15 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
                         " pp",
                     )
                 )
+                cells.append(
+                    _delta_cell(
+                        (float(new.get("log_return", 0.0)) - float(old.get("log_return", 0.0)))
+                        * 100.0,
+                        " pp",
+                    )
+                )
             else:
-                cells.append('<td class="num" colspan="2">—</td>')
+                cells.append('<td class="num" colspan="3">—</td>')
         href = f'detail-{code}.html#daily-chart'
         body_rows.append(
             '<tr><td class="index-cell">'
@@ -1544,6 +1718,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
             ("估值分位", "valuation_pct", True),
             ("宏观分位", "macro_pct", True),
             ("技术分位", "technical_pct", True),
+            ("对数收益率", "log_return", True),
         ):
             cells.append(f'<div class="m-cell m-label">{label}</div>')
             values: dict[str, float] = {}
@@ -1554,7 +1729,10 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
                     continue
                 value = float(values_at_slot[field])
                 values[slot] = value
-                text = f"{value * 100:.2f}%" if is_pct else f"{value:.2f}"
+                if field == "log_return":
+                    text = f"{value * 100:+.2f}%"
+                else:
+                    text = f"{value * 100:.2f}%" if is_pct else f"{value:.2f}"
                 if field == "score":
                     band = model.rating_band_for_score(value)
                     cells.append(
@@ -1609,6 +1787,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
         f"<tbody>{''.join(body_rows)}</tbody>"
         "</table></div>"
         f'<div class="table-foot">综合分变化 = {SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}；综合分位变化单位为百分点（pp）。'
+        " 对数收益率 = 100×ln(指数/前一交易日收盘)，14:45 用盘中价、17:00 用收盘价；其变化单位为百分点（pp），等于下午时段的对数收益率。"
         "只有同一天两个时段都有快照时才显示两列和变化。</div>"
         "</div>"
         f'<div class="mobile-compare">{"".join(mobile_cards)}</div>'

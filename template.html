@@ -667,7 +667,7 @@
       <span>单指数完整详情 · 931468</span>
     </nav>
     <div style="margin:0 0 14px;padding:11px 14px;border:1px solid rgba(196,130,43,.32);border-radius:12px;background:rgba(255,248,230,.9);color:#6b5a3a;font-size:12px;line-height:1.7;">
-            <b>历史详细模型：</b>页面下方的分数卡、维度卡和基准对照保留 931468 的 2026-12-14 原始维度锚点，供核对作者早期截图。页面最上方的「每日 6 个参数」区块使用最新模型（原模型算出后再套用 <b>%%LATEST_ANCHOR_DATE%%</b> 固定偏移校准）；最新评分也可看 <a href="index.html">完整对照版</a> 或 <a href="latest.html">只看最新模型</a>。
+            <b>历史详细模型：</b>页面下方的分数卡、维度卡和基准对照保留 931468 的 2026-12-14 原始维度锚点，供核对作者早期截图。页面最上方的「每日 5 个分数」和「对数收益率曲线」使用最新模型（原模型算出后再套用 <b>%%LATEST_ANCHOR_DATE%%</b> 固定偏移校准）；最新评分也可看 <a href="index.html">完整对照版</a> 或 <a href="latest.html">只看最新模型</a>。
     </div>
     <header class="masthead">
       <div>
@@ -690,6 +690,7 @@
 
     <main id="main">
       %%DAILY_CHART%%
+      %%LOG_RETURN_CHART%%
 
       <section class="score-card card" aria-labelledby="score-title">
         <div class="watermark" aria-hidden="true">复刻版 · 自建模型</div>
@@ -708,7 +709,7 @@
           </div>
           <div class="scale-ticks" aria-hidden="true"><span>0 低分</span><span>25</span><span>50</span><span>75</span><span>100 高分</span></div>
         </div>
-        <div class="score-meta">综合评分历史分位 <b>%%OVERALL_PCT%%</b> · 日对数收益率 <b>%%LOG_RETURN%%</b> · 可比历史样本 <b>%%SAMPLE_COUNT%%</b> 条 · 模型 <code>%%MODEL_ID%%</code></div>
+        <div class="score-meta">综合评分历史分位 <b>%%OVERALL_PCT%%</b> · 可比历史样本 <b>%%SAMPLE_COUNT%%</b> 条 · 模型 <code>%%MODEL_ID%%</code></div>
       </section>
 
       <section class="dims" aria-label="分维度历史分位">
