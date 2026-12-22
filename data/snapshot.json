@@ -8,7 +8,7 @@
       "raw": 81.73746609044278,
       "max": 100,
       "percentile": 0.7850766042168629,
-      "rating": "偏强观察",
+      "rating": "强买入",
       "rating_key": "watch-strong"
     },
     "dimensions": {
@@ -133,7 +133,7 @@
       "raw": 81.0,
       "max": 100,
       "percentile": 0.7471,
-      "rating": "偏强观察",
+      "rating": "强买入",
       "rating_key": "watch-strong"
     },
     "dimensions": {
@@ -995,7 +995,7 @@
           "overall_pct": 0.2233
         },
         "latest": {
-          "score": 51.958509271953886,
+          "score": 51.95850927195389,
           "valuation_pct": 0.03187446808510639,
           "macro_pct": 0.3819673758865249,
           "technical_pct": 0.5197546099290781,
@@ -1104,7 +1104,7 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 84.40271339274321,
+          "model_total_raw": 84.40271339274322,
           "model_p_raw": {
             "valuation": 0.23448581560283688,
             "macro": 0.4428191489361702,
@@ -1112,7 +1112,7 @@
             "overall": 0.4516843971631206
           },
           "baseline_values": {
-            "score": 52.71679969110039,
+            "score": 52.7167996911004,
             "valuation_pct": 0.03228297872340424,
             "macro_pct": 0.2739801418439717,
             "technical_pct": 0.7250985815602837,
@@ -2700,12 +2700,9 @@
   "fetch": {
     "offline": false,
     "total": 22,
-    "used_cache": [
-      "kline_511260",
-      "kline_usdcnh"
-    ],
-    "live": 20,
-    "fetched_at": "2026-12-22 19:08"
+    "used_cache": [],
+    "live": 22,
+    "fetched_at": "2026-12-22 20:09"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -2726,5 +2723,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-22 19:08"
+  "generated_at": "2026-12-22 20:09"
 }
