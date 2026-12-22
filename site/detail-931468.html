@@ -982,7 +982,7 @@
       <span>单指数完整详情 · 931468</span>
     </nav>
     <div style="margin:0 0 14px;padding:11px 14px;border:1px solid rgba(196,130,43,.32);border-radius:12px;background:rgba(255,248,230,.9);color:#6b5a3a;font-size:12px;line-height:1.7;">
-            <b>历史详细模型：</b>页面下方的分数卡、维度卡和基准对照保留 931468 的 2026-12-14 原始维度锚点，供核对作者早期截图。页面最上方的「每日 6 个参数」区块使用最新模型（原模型算出后再套用 <b>2026-12-18</b> 固定偏移校准）；最新评分也可看 <a href="index.html">完整对照版</a> 或 <a href="latest.html">只看最新模型</a>。
+            <b>历史详细模型：</b>页面下方的分数卡、维度卡和基准对照保留 931468 的 2026-12-14 原始维度锚点，供核对作者早期截图。页面最上方的「每日 5 个分数」和「对数收益率曲线」使用最新模型（原模型算出后再套用 <b>2026-12-18</b> 固定偏移校准）；最新评分也可看 <a href="index.html">完整对照版</a> 或 <a href="latest.html">只看最新模型</a>。
     </div>
     <header class="masthead">
       <div>
@@ -996,7 +996,7 @@
           <span class="dot" aria-hidden="true"></span>
           <div>
             <b>数据日 2026-12-22</b>
-            <small>生成于 2026-12-22 21:02</small>
+            <small>生成于 2026-12-22 21:38</small>
           </div>
         </div>
         <a class="base-link" href="#anchor-check">核对作者 2026-12-14 基准 →</a>
@@ -1008,15 +1008,15 @@
       <section class="card daily-chart-card" id="daily-chart" aria-labelledby="daily-chart-title">
         <div class="chart-head">
           <div>
-            <span class="chart-kicker">DAILY 6 PARAMS</span>
-            <h2 id="daily-chart-title">每日 6 个参数 · 17:00 收盘</h2>
-            <p class="chart-sub">5 条评分/分位曲线 + 第 6 参数日对数收益率；每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线。虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个分数。</p>
+            <span class="chart-kicker">DAILY 5 SCORES</span>
+            <h2 id="daily-chart-title">每日 5 个分数 · 17:00 收盘</h2>
+            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线；虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个数值。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="时间范围">
             <button type="button" class="chart-range" data-chart-range="1m" aria-pressed="false">近1月</button><button type="button" class="chart-range" data-chart-range="3m" aria-pressed="false">近3月</button><button type="button" class="chart-range" data-chart-range="6m" aria-pressed="false">近6月</button><button type="button" class="chart-range is-active" data-chart-range="1y" aria-pressed="true">近1年</button><button type="button" class="chart-range" data-chart-range="all" aria-pressed="false">全部</button>
           </div>
         </div>
-        <div class="chart-summary">最新收盘 <span class="chart-summary-date">2026-12-22</span>：综合评分 <b>72.62</b> / 估值面 <b>21.89%</b> / 宏观面 <b>38.73%</b> / 技术面 <b>75.00%</b> / 综合分位 <b>49.48%</b> / 日对数收益率 <b>-0.88%</b></div>
+        <div class="chart-summary">最新收盘 <span class="chart-summary-date">2026-12-22</span>：综合评分 <b>72.62</b> / 估值面 <b>21.89%</b> / 宏观面 <b>38.73%</b> / 技术面 <b>75.00%</b> / 综合分位 <b>49.48%</b></div>
         <div class="chart-legend" aria-label="五条曲线"><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#172033"></span>综合评分</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#6c43d8"></span>估值面分位</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#c4822b"></span>宏观面分位</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#3e60b8"></span>技术面分位</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#248765"></span>综合分位</span></div>
         <div class="chart-wrap">
           <canvas class="chart-canvas" id="daily-chart-canvas" role="img" aria-label="每日综合评分与四个历史分位的收盘曲线"></canvas>
@@ -1401,6 +1401,524 @@
 
       </script>
     
+      
+      <section class="card daily-chart-card log-return-chart-card" id="log-return-chart" aria-labelledby="log-return-chart-title">
+        <div class="chart-head">
+          <div>
+            <span class="chart-kicker">DAILY LOG RETURN</span>
+            <h2 id="log-return-chart-title">对数收益率曲线</h2>
+            <p class="chart-sub">日对数收益率；曲线按 17:00 收盘，14:45 盘中快照会提前补在末端。虚线为样本内 95% / 5% 分位的止盈线和风险边界。</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="对数收益率时间范围">
+            <button type="button" class="chart-range" data-log-return-range="1m" aria-pressed="false">近1月</button><button type="button" class="chart-range" data-log-return-range="3m" aria-pressed="false">近3月</button><button type="button" class="chart-range" data-log-return-range="6m" aria-pressed="false">近6月</button><button type="button" class="chart-range is-active" data-log-return-range="1y" aria-pressed="true">近1年</button><button type="button" class="chart-range" data-log-return-range="all" aria-pressed="false">全部</button>
+          </div>
+        </div>
+        <div class="chart-summary">最新 17:00 <span class="chart-summary-date">2026-12-22</span>：<b>-0.88%</b> / 14:45（2026-12-22）：<b>-0.73%</b> / 止盈线 <b>+2.02%</b> / 风险边界 <b>-2.12%</b></div>
+        <div class="chart-legend" aria-label="对数收益率图例"><span class="chart-legend-item"><span class="chart-legend-dot" style="background:#0e7490"></span>日对数收益率（17:00）</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:rgba(180,83,9,.78)"></span>止盈线（样本内95%分位）</span><span class="chart-legend-item"><span class="chart-legend-dot" style="background:rgba(207,77,71,.68)"></span>风险边界（样本内5%分位）</span></div>
+        <div class="chart-wrap">
+          <canvas class="chart-canvas" id="log-return-chart-canvas" role="img" aria-label="每日对数收益率曲线与止盈线、风险边界"></canvas>
+          <div class="chart-tooltip" id="log-return-chart-tooltip" hidden></div>
+        </div>
+        <p class="chart-foot">日对数收益率 = 100×ln(当日指数/前一日收盘)，跨期可直接相加。曲线按每个交易日 17:00 收盘点绘制；当日 14:45 有盘中快照时先补在曲线末端，17:00 收盘后换成收盘点。止盈线/风险边界按样本内日对数收益率的 95% / 5% 分位绘制，仅作研究参考，不是投资建议。</p>
+        <script type="application/json" id="log-return-chart-data">{"dates":["2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-03","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-25","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-28","2026-09-29","2026-09-30","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22"],"values":[-0.39,1.16,1.15,-0.23,0.6,0.47,0.48,-0.41,-0.32,1.53,0.06,0.95,-1.13,0.65,0.34,0.22,-0.85,-2.99,2.11,0.57,-0.7,-0.42,2.02,0.22,-0.2,0.0,-1.33,0.16,0.44,0.36,0.26,-0.89,-2.58,-1.08,0.54,0.94,-1.11,1.95,0.14,-0.94,-0.23,0.29,-0.3,0.7,-2.13,0.18,-4.38,2.25,2.02,-1.52,1.41,0.22,-2.08,2.51,-1.32,-1.02,-0.57,3.8,0.02,1.3,-0.89,0.18,-0.41,1.41,-0.24,0.34,0.54,0.15,-1.46,0.01,1.97,0.13,1.32,0.01,0.81,0.81,-0.56,1.25,-1.08,0.51,-2.55,-0.11,-1.1,0.76,0.33,-2.59,1.63,-0.23,-0.52,-1.45,-0.55,-2.12,-0.12,-0.26,-0.13,-0.42,-0.16,-1.51,2.23,-0.31,-0.53,1.24,0.7,-1.18,-0.18,-0.44,2.25,-1.58,0.3,0.51,-2.57,2.21,0.21,1.33,-0.94,1.12,0.09,-1.73,-0.94,0.56,0.1,-2.02,1.91,1.77,-0.68,-4.31,3.27,1.06,0.04,0.43,-2.74,1.56,-1.19,2.18,0.3,1.09,-0.82,0.74,1.2,-0.37,1.41,1.32,-0.73,0.08,-1.11,-0.15,0.98,0.16,-2.48,1.31,-0.76,-0.68,0.44,0.05,1.47,-0.2,-0.14,-0.54,-1.47,0.67,0.26,-0.57,-0.3,0.09,-0.94,-1.5,0.17,-0.63,0.53,-1.1,0.87,0.49,0.12,-0.11,-1.81,-1.37,0.3,1.06,-1.46,1.21,-1.54,-0.03,-0.25,-1.74,-0.5,1.16,-0.21,-1.22,-2.33,1.95,0.76,-2.29,0.33,-0.14,-1.29,1.87,0.6,2.09,0.73,-0.88,-0.56,-0.47,-0.08,-1.65,-0.6,-0.29,-0.1,-0.66,-0.2,-2.09,1.0,-1.33,-1.47,-0.34,4.02,1.06,-0.25,-0.23,0.09,-1.29,1.08,1.63,-0.42,0.69,-0.73,0.34,0.22,-0.53,0.08,-0.04,0.04,-0.88],"guides":[{"key":"take_profit","label":"止盈线","value":2.02,"color":"rgba(180, 83, 9, .78)"},{"key":"risk_boundary","label":"风险边界","value":-2.1245,"color":"rgba(207, 77, 71, .68)"}],"intraday":{"date":"2026-12-22","value":-0.726645290537431,"index":231,"appended":false},"default_range":"1y"}</script>
+      </section>
+      <script>
+(function () {
+  'use strict';
+
+  var dataEl = document.getElementById('log-return-chart-data');
+  var canvas = document.getElementById('log-return-chart-canvas');
+  var tooltip = document.getElementById('log-return-chart-tooltip');
+  if (!dataEl || !canvas || !tooltip) return;
+
+  var data;
+  try {
+    data = JSON.parse(dataEl.textContent || '{}');
+  } catch (err) {
+    return;
+  }
+  var dates = data.dates || [];
+  var values = data.values || [];
+  var guides = data.guides || [];
+  var intraday = data.intraday || null;
+  if (!dates.length || !values.length) return;
+
+  var stamps = dates.map(function (value) {
+    var parts = value.split('-').map(Number);
+    return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+  });
+  var rangeDays = { '1m': 30, '3m': 90, '6m': 180, '1y': 365 };
+  var activeRange = data.default_range || '1y';
+  var rangeButtons = Array.prototype.slice.call(
+    document.querySelectorAll('[data-log-return-range]')
+  );
+  var currentStart = 0;
+  var currentEnd = dates.length - 1;
+  var hoverIndex = -1;
+  var layout = null;
+  var scale = null;
+  var chartFont = '11px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+  var curveColor = '#0e7490';
+
+  function applyRange(range) {
+    activeRange = range || 'all';
+    var n = dates.length;
+    if (activeRange === 'all' || !rangeDays[activeRange]) {
+      currentStart = 0;
+      currentEnd = n - 1;
+    } else {
+      var cutoff = stamps[n - 1] - rangeDays[activeRange] * 86400000;
+      var start = 0;
+      while (start < n - 1 && stamps[start] < cutoff) start += 1;
+      currentStart = start;
+      currentEnd = n - 1;
+    }
+    if (currentStart > currentEnd) currentStart = currentEnd;
+    hoverIndex = -1;
+    hideTooltip();
+    updateRangeButtons();
+    draw();
+  }
+
+  function updateRangeButtons() {
+    rangeButtons.forEach(function (button) {
+      var active = button.getAttribute('data-log-return-range') === activeRange;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function hideTooltip() {
+    tooltip.hidden = true;
+    tooltip.innerHTML = '';
+  }
+
+  function numberText(value) {
+    var number = Number(value);
+    if (!isFinite(number)) return '—';
+    var sign = number > 0 ? '+' : '';
+    return sign + number.toFixed(2) + '%';
+  }
+
+  function niceStep(raw) {
+    if (!(raw > 0) || !isFinite(raw)) return 1;
+    var exponent = Math.floor(Math.log(raw) / Math.LN10);
+    var fraction = raw / Math.pow(10, exponent);
+    var nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 5 ? 5 : 10;
+    return nice * Math.pow(10, exponent);
+  }
+
+  function computeScale() {
+    var count = currentEnd - currentStart + 1;
+    var lows = [0];
+    var highs = [0];
+    for (var i = currentStart; i <= currentEnd; i += 1) {
+      var number = Number(values[i]);
+      if (i === currentEnd && intraday && intraday.appended) continue;
+      if (!isFinite(number)) continue;
+      lows.push(number);
+      highs.push(number);
+    }
+    guides.forEach(function (guide) {
+      var value = Number(guide.value);
+      if (isFinite(value)) {
+        lows.push(value);
+        highs.push(value);
+      }
+    });
+    if (intraday) {
+      var intradayValue = Number(intraday.value);
+      if (isFinite(intradayValue)) {
+        lows.push(intradayValue);
+        highs.push(intradayValue);
+      }
+    }
+    var low = Math.min.apply(null, lows);
+    var high = Math.max.apply(null, highs);
+    if (!isFinite(low) || !isFinite(high)) {
+      low = -1;
+      high = 1;
+    }
+    if (high - low < 0.001) {
+      low -= 0.5;
+      high += 0.5;
+    }
+    var padding = (high - low) * 0.12;
+    low -= padding;
+    high += padding;
+    var step = niceStep((high - low) / 4);
+    var min = Math.floor(low / step) * step;
+    var max = Math.ceil(high / step) * step;
+    if (max <= min) max = min + step;
+    return { min: min, max: max, step: step };
+  }
+
+  function buildLayout(width, height) {
+    var compact = width < 520;
+    var left = compact ? 40 : 51;
+    var right = compact ? 8 : 14;
+    var top = 18;
+    var bottom = 32;
+    return {
+      width: width,
+      height: height,
+      left: left,
+      right: right,
+      top: top,
+      bottom: bottom,
+      plotW: Math.max(1, width - left - right),
+      plotH: Math.max(1, height - top - bottom)
+    };
+  }
+
+  function xFor(localIndex, count) {
+    if (!layout) return 0;
+    if (count <= 1) return layout.left + layout.plotW / 2;
+    return layout.left + (localIndex / (count - 1)) * layout.plotW;
+  }
+
+  function yFor(value) {
+    if (!layout || !scale) return 0;
+    var bounded = Math.max(scale.min, Math.min(scale.max, Number(value)));
+    return layout.top + ((scale.max - bounded) / (scale.max - scale.min)) * layout.plotH;
+  }
+
+  function setTooltip(index) {
+    var date = dates[index];
+    var rows = [];
+    var number = Number(values[index]);
+    var appended = intraday && intraday.appended && index === intraday.index;
+    if (appended) {
+      rows.push(
+        '<div class="chart-tooltip-row">' +
+          '<span><i style="background:' + curveColor + '"></i>14:45 盘中</span>' +
+          '<span>' + numberText(number) + '</span></div>'
+      );
+    } else {
+      rows.push(
+        '<div class="chart-tooltip-row">' +
+          '<span><i style="background:' + curveColor + '"></i>17:00 收盘</span>' +
+          '<span>' + numberText(number) + '</span></div>'
+      );
+    }
+    if (intraday && !appended && index === intraday.index) {
+      rows.push(
+        '<div class="chart-tooltip-row">' +
+          '<span><i style="background:#b45309"></i>14:45 盘中</span>' +
+          '<span>' + numberText(intraday.value) + '</span></div>'
+      );
+    }
+    guides.forEach(function (guide) {
+      rows.push(
+        '<div class="chart-tooltip-row">' +
+          '<span><i style="background:' + guide.color + '"></i>' + guide.label + '</span>' +
+          '<span>' + numberText(guide.value) + '</span></div>'
+      );
+    });
+    tooltip.innerHTML = '<b>' + date + '</b>' + rows.join('');
+    tooltip.hidden = false;
+    var count = currentEnd - currentStart + 1;
+    var local = index - currentStart;
+    var pointX = xFor(local, count);
+    var boxWidth = tooltip.offsetWidth || 180;
+    var left = pointX + 12;
+    if (left + boxWidth > layout.width) left = Math.max(4, pointX - boxWidth - 12);
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = '10px';
+  }
+
+  function ticksForScale() {
+    var result = [];
+    var value = scale.min;
+    var guard = 0;
+    while (value <= scale.max + scale.step * 0.25 && guard < 20) {
+      result.push(value);
+      value += scale.step;
+      guard += 1;
+    }
+    return result;
+  }
+
+  function drawTicks() {
+    if (!layout || !scale) return;
+    var ctx = canvas.getContext('2d');
+    var digits = scale.step < 0.1 ? 2 : scale.step < 1 ? 2 : 1;
+    ctx.save();
+    ctx.font = chartFont;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(28, 42, 72, .09)';
+    ctx.fillStyle = '#98a1b2';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ticksForScale().forEach(function (value) {
+      var y = yFor(value);
+      ctx.beginPath();
+      ctx.moveTo(layout.left, y + 0.5);
+      ctx.lineTo(layout.left + layout.plotW, y + 0.5);
+      ctx.stroke();
+      ctx.fillText(value.toFixed(digits) + '%', layout.left - 6, y);
+    });
+    if (scale.min <= 0 && scale.max >= 0) {
+      var zeroY = yFor(0);
+      ctx.strokeStyle = 'rgba(28, 42, 72, .22)';
+      ctx.beginPath();
+      ctx.moveTo(layout.left, zeroY + 0.5);
+      ctx.lineTo(layout.left + layout.plotW, zeroY + 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawDateTicks() {
+    if (!layout) return;
+    var ctx = canvas.getContext('2d');
+    var count = currentEnd - currentStart + 1;
+    if (count <= 0) return;
+    var maxTicks = Math.max(2, Math.min(7, Math.floor(layout.plotW / 78)));
+    var ticks = [];
+    if (count <= maxTicks) {
+      for (var i = 0; i < count; i += 1) ticks.push(i);
+    } else {
+      for (var k = 0; k < maxTicks; k += 1) {
+        var idx = Math.round((k / (maxTicks - 1)) * (count - 1));
+        if (ticks.indexOf(idx) === -1) ticks.push(idx);
+      }
+    }
+    var spanDays = (stamps[currentEnd] - stamps[currentStart]) / 86400000;
+    ctx.save();
+    ctx.font = chartFont;
+    ctx.fillStyle = '#98a1b2';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ticks.forEach(function (local) {
+      var globalIndex = currentStart + local;
+      var label = spanDays > 400 ? dates[globalIndex].slice(0, 7) : dates[globalIndex].slice(5);
+      if (intraday && intraday.appended && globalIndex === intraday.index) label = '14:45';
+      ctx.fillText(label, xFor(local, count), layout.top + layout.plotH + 9);
+    });
+    ctx.restore();
+  }
+
+  function drawGuides() {
+    if (!layout) return;
+    var ctx = canvas.getContext('2d');
+    var count = currentEnd - currentStart + 1;
+    ctx.save();
+    ctx.font = '10px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'right';
+    guides.forEach(function (guide) {
+      var value = Number(guide.value);
+      if (!isFinite(value)) return;
+      var y = yFor(value);
+      ctx.strokeStyle = guide.color;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(layout.left, y + 0.5);
+      ctx.lineTo(layout.left + layout.plotW, y + 0.5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = guide.color;
+      ctx.textBaseline = guide.value >= 0 ? 'top' : 'bottom';
+      var labelY = guide.value >= 0 ? y + 3 : y - 3;
+      ctx.fillText(
+        guide.label + ' ' + numberText(value),
+        Math.max(layout.left + 60, layout.left + layout.plotW - 3),
+        Math.max(layout.top + 9, Math.min(layout.top + layout.plotH - 4, labelY))
+      );
+    });
+    ctx.restore();
+  }
+
+  function drawCurve() {
+    if (!layout) return;
+    var ctx = canvas.getContext('2d');
+    var count = currentEnd - currentStart + 1;
+    if (count <= 0) return;
+    ctx.save();
+    ctx.strokeStyle = curveColor;
+    ctx.fillStyle = curveColor;
+    ctx.lineWidth = 1.8;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    if (count > 1) {
+      ctx.beginPath();
+      var started = false;
+      for (var i = currentStart; i <= currentEnd; i += 1) {
+        var value = Number(values[i]);
+        if (!isFinite(value)) {
+          started = false;
+          continue;
+        }
+        var x = xFor(i - currentStart, count);
+        var y = yFor(value);
+        if (!started) {
+          ctx.moveTo(x, y);
+          started = true;
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.stroke();
+    }
+    if (count <= 160) {
+      for (var j = currentStart; j <= currentEnd; j += 1) {
+        var markerValue = Number(values[j]);
+        if (!isFinite(markerValue)) continue;
+        if (intraday && intraday.appended && j === intraday.index) continue;
+        ctx.beginPath();
+        ctx.arc(xFor(j - currentStart, count), yFor(markerValue), 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawIntradayMarker() {
+    if (!layout || !intraday) return;
+    var index = intraday.index;
+    if (index < currentStart || index > currentEnd) return;
+    var ctx = canvas.getContext('2d');
+    var count = currentEnd - currentStart + 1;
+    var x = xFor(index - currentStart, count);
+    var y = yFor(Number(intraday.value));
+    ctx.save();
+    ctx.fillStyle = '#b45309';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x, y - 4);
+    ctx.lineTo(x + 4, y);
+    ctx.lineTo(x, y + 4);
+    ctx.lineTo(x - 4, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawHover() {
+    if (!layout || hoverIndex < 0 || hoverIndex < currentStart || hoverIndex > currentEnd) {
+      return;
+    }
+    var ctx = canvas.getContext('2d');
+    var count = currentEnd - currentStart + 1;
+    var local = hoverIndex - currentStart;
+    var x = xFor(local, count);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(23, 32, 51, .22)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x, layout.top);
+    ctx.lineTo(x, layout.top + layout.plotH);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    var value = Number(values[hoverIndex]);
+    if (isFinite(value)) {
+      ctx.beginPath();
+      ctx.fillStyle = curveColor;
+      ctx.arc(x, yFor(value), 3.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, .95)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    ctx.restore();
+    setTooltip(hoverIndex);
+  }
+
+  function draw() {
+    var rect = canvas.getBoundingClientRect();
+    var cssWidth = rect.width || 320;
+    var cssHeight = rect.height || 340;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(cssWidth * dpr);
+    canvas.height = Math.round(cssHeight * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssWidth, cssHeight);
+    layout = buildLayout(cssWidth, cssHeight);
+    scale = computeScale();
+    drawTicks();
+    drawDateTicks();
+    drawGuides();
+    drawCurve();
+    drawIntradayMarker();
+    if (hoverIndex >= 0) {
+      drawHover();
+    } else {
+      hideTooltip();
+    }
+  }
+
+  function indexFromEvent(event) {
+    if (!layout) return -1;
+    var rect = canvas.getBoundingClientRect();
+    var x = event.clientX - rect.left;
+    if (x < 0 || x > rect.width) return -1;
+    var count = currentEnd - currentStart + 1;
+    if (count <= 1) return currentStart;
+    var ratio = (x - layout.left) / layout.plotW;
+    ratio = Math.max(0, Math.min(1, ratio));
+    return currentStart + Math.round(ratio * (count - 1));
+  }
+
+  rangeButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      applyRange(button.getAttribute('data-log-return-range') || 'all');
+    });
+  });
+
+  canvas.addEventListener('pointermove', function (event) {
+    var index = indexFromEvent(event);
+    if (index < 0) {
+      if (hoverIndex !== -1) {
+        hoverIndex = -1;
+        hideTooltip();
+        draw();
+      }
+      return;
+    }
+    if (index !== hoverIndex) {
+      hoverIndex = index;
+      draw();
+    }
+  });
+  canvas.addEventListener('pointerdown', function (event) {
+    var index = indexFromEvent(event);
+    if (index >= 0) {
+      hoverIndex = index;
+      draw();
+    }
+  });
+  canvas.addEventListener('pointerleave', function () {
+    if (hoverIndex !== -1) {
+      hoverIndex = -1;
+      hideTooltip();
+      draw();
+    }
+  });
+  canvas.addEventListener('pointercancel', function () {
+    hoverIndex = -1;
+    hideTooltip();
+    draw();
+  });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      hoverIndex = -1;
+      draw();
+    }, 80);
+  });
+
+  applyRange(activeRange);
+})();
+
+      </script>
+    
 
       <section class="score-card card" aria-labelledby="score-title">
         <div class="watermark" aria-hidden="true">复刻版 · 自建模型</div>
@@ -1419,7 +1937,7 @@
           </div>
           <div class="scale-ticks" aria-hidden="true"><span>0 低分</span><span>25</span><span>50</span><span>75</span><span>100 高分</span></div>
         </div>
-        <div class="score-meta">综合评分历史分位 <b>78.51%</b> · 日对数收益率 <b>-0.88%</b> · 可比历史样本 <b>1128</b> 条 · 模型 <code>V6_RECON_MODEL_V1</code></div>
+        <div class="score-meta">综合评分历史分位 <b>78.51%</b> · 可比历史样本 <b>1128</b> 条 · 模型 <code>V6_RECON_MODEL_V1</code></div>
       </section>
 
       <section class="dims" aria-label="分维度历史分位">
@@ -1672,7 +2190,7 @@
 
     <footer class="page-footer">
       <p><b>使用说明：</b>这是一份个人研究用的自建复刻，不是作者、公众号或中证指数公司的官方程序。页面不构成任何投资建议或买卖依据。</p>
-      <p>数据窗口：2022-04-29 → 2026-12-22（1128 条） · 生成于 2026-12-22 21:02（Asia/Shanghai） · 数据源：实时 0/22；缓存回退 22 项（中证全指红利质量指数 行情、中证全指红利质量指数 PE、中证红利质量指数 行情 等）。</p>
+      <p>数据窗口：2022-04-29 → 2026-12-22（1128 条） · 生成于 2026-12-22 21:38（Asia/Shanghai） · 数据源：实时 0/22；缓存回退 22 项（中证全指红利质量指数 行情、中证全指红利质量指数 PE、中证红利质量指数 行情 等）。</p>
     </footer>
   </div>
 </body>
