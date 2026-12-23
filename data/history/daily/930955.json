@@ -18555,8 +18555,17 @@
       "technical_pct": 35.21,
       "overall_pct": 29.02,
       "log_return": 0.36
+    },
+    {
+      "date": "2026-12-23",
+      "score": 55.5,
+      "valuation_pct": 26.96,
+      "macro_pct": 67.11,
+      "technical_pct": 35.34,
+      "overall_pct": 28.75,
+      "log_return": 0.32
     }
   ],
-  "generated_at": "2026-12-23 17:41",
-  "latest_date": "2026-12-22"
+  "generated_at": "2026-12-23 18:30",
+  "latest_date": "2026-12-23"
 }
