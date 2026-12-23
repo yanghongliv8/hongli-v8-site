@@ -2722,7 +2722,7 @@
     "total": 22,
     "used_cache": [],
     "live": 22,
-    "fetched_at": "2026-12-23 18:30"
+    "fetched_at": "2026-12-23 19:08"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -2743,5 +2743,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-23 18:30"
+  "generated_at": "2026-12-23 19:08"
 }

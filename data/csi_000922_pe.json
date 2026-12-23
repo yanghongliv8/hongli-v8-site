@@ -23065,6 +23065,12 @@
       "indexName": "中证红利",
       "indexNameEn": "CSI Dividend",
       "peg": 9.02
+    },
+    {
+      "tradeDate": "20261223",
+      "indexName": "中证红利",
+      "indexNameEn": "CSI Dividend",
+      "peg": 9.13
     }
   ],
   "success": true
