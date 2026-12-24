@@ -992,170 +992,6 @@
     grid-template-columns: 1fr;
   }
 }
-
-.market-benchmarks-card {
-  margin-top: 18px;
-  padding: 20px 22px 16px;
-  background: var(--card, #fff);
-  border: 1px solid var(--line-soft, var(--line, #e6eaf2));
-  border-radius: var(--radius, 18px);
-  box-shadow: var(--shadow, 0 12px 30px rgba(23, 32, 51, .06));
-}
-
-.market-benchmarks-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.market-benchmarks-kicker {
-  display: block;
-  color: var(--purple, #6c43d8);
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: .12em;
-}
-
-.market-benchmarks-card h2 {
-  margin: 3px 0 0;
-  color: var(--ink, #172033);
-  font-size: 18px;
-  line-height: 1.35;
-  letter-spacing: -.01em;
-}
-
-.market-benchmarks-sub {
-  margin: 5px 0 0;
-  color: var(--muted, #647084);
-  font-size: 11.5px;
-  line-height: 1.65;
-}
-
-.market-benchmarks-date {
-  flex: 0 0 auto;
-  padding: 6px 9px;
-  border: 1px solid var(--line, #e6eaf2);
-  border-radius: 8px;
-  background: rgba(247, 249, 253, .8);
-  color: var(--muted, #647084);
-  font-size: 10.5px;
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-.market-benchmarks-date b {
-  color: var(--ink, #172033);
-  font-variant-numeric: tabular-nums;
-}
-
-.market-benchmarks-wrap {
-  margin-top: 10px;
-  overflow-x: auto;
-}
-
-.market-benchmarks-table {
-  width: 100%;
-  min-width: 540px;
-  border-collapse: collapse;
-  color: var(--ink, #172033);
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-.market-benchmarks-table th {
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--line, #e6eaf2);
-  color: var(--faint, #8b95a8);
-  font-size: 10px;
-  font-weight: 650;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.market-benchmarks-table th:first-child,
-.market-benchmarks-table td:first-child {
-  padding-left: 0;
-  text-align: left;
-}
-
-.market-benchmarks-table th:last-child,
-.market-benchmarks-table td:last-child {
-  padding-right: 0;
-}
-
-.market-benchmarks-table td {
-  padding: 9px 8px;
-  border-bottom: 1px solid rgba(230, 234, 242, .7);
-  text-align: right;
-  white-space: nowrap;
-}
-
-.market-benchmarks-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.market-benchmarks-name {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  flex-wrap: wrap;
-  font-weight: 700;
-}
-
-.market-benchmarks-name small {
-  color: var(--muted, #647084);
-  font-size: 10px;
-  font-weight: 500;
-}
-
-.market-benchmarks-tag {
-  display: inline-block;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: rgba(108, 67, 216, .09);
-  color: var(--purple, #6c43d8);
-  font-size: 9px;
-  font-weight: 700;
-}
-
-.market-benchmarks-table tr.is-current td {
-  background: rgba(247, 249, 253, .75);
-}
-
-.market-benchmarks-table .is-current td:first-child {
-  border-radius: 8px 0 0 8px;
-}
-
-.market-benchmarks-table .is-current td:last-child {
-  border-radius: 0 8px 8px 0;
-}
-
-.market-return--up { color: #1d805f; font-weight: 700; }
-.market-return--down { color: #b65048; font-weight: 700; }
-.market-return--flat { color: var(--muted, #647084); }
-
-.market-benchmarks-foot {
-  margin: 8px 0 0;
-  color: var(--faint, #8b95a8);
-  font-size: 10.5px;
-  line-height: 1.6;
-}
-
-@media (max-width: 760px) {
-  .market-benchmarks-card {
-    padding: 17px 14px 13px;
-  }
-
-  .market-benchmarks-card h2 {
-    font-size: 17px;
-  }
-
-  .market-benchmarks-date {
-    white-space: normal;
-  }
-}
 </style>
 </head>
 <body>
@@ -1720,29 +1556,6 @@
 })();
 
       </script>
-    
-      
-      <section class="market-benchmarks-card" id="market-benchmarks" aria-labelledby="market-benchmarks-title">
-        <div class="market-benchmarks-head">
-          <div>
-            <span class="market-benchmarks-kicker">BROAD MARKET · 收盘表现</span>
-            <h2 id="market-benchmarks-title">宽基表现参照</h2>
-            <p class="market-benchmarks-sub">中证500 / 中证1000 / 中证2000 的官方日线收盘表现，用来对照红利风格；不参与九只红利的五因子评分，也不改变模型的评分或仓位结论。</p>
-          </div>
-          <div class="market-benchmarks-date">官方收盘口径<br>数据日 <b>2026-12-24</b></div>
-        </div>
-        <div class="market-benchmarks-wrap">
-          <table class="market-benchmarks-table" aria-label="中证500、中证1000、中证2000 宽基表现参照">
-            <thead>
-              <tr><th>指数</th><th>收盘</th><th>当日涨跌</th><th>近20日</th><th>近60日</th><th>20日相对本页</th></tr>
-            </thead>
-            <tbody>
-              <tr class="is-current"><td><div class="market-benchmarks-name"><b>上证红利低波动指数</b><small>H50040.CSI</small><span class="market-benchmarks-tag">本页</span></div></td><td>11,294.53</td><td class="market-return--down">-0.32%</td><td class="market-return--up">+0.37%</td><td class="market-return--up">+5.16%</td><td class="market-return--flat">—</td></tr><tr><td><div class="market-benchmarks-name"><b>中证500</b><small>000905.SH</small></div></td><td>6,411.65</td><td class="market-return--up">+0.55%</td><td class="market-return--up">+9.35%</td><td class="market-return--down">-17.71%</td><td class="market-return--up">+8.99pp</td></tr><tr><td><div class="market-benchmarks-name"><b>中证1000</b><small>000852.SH</small></div></td><td>6,064.37</td><td class="market-return--up">+1.17%</td><td class="market-return--up">+9.63%</td><td class="market-return--down">-21.71%</td><td class="market-return--up">+9.26pp</td></tr><tr><td><div class="market-benchmarks-name"><b>中证2000</b><small>932000.CSI</small></div></td><td>2,570.99</td><td class="market-return--up">+1.05%</td><td class="market-return--up">+9.69%</td><td class="market-return--down">-21.13%</td><td class="market-return--up">+9.33pp</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="market-benchmarks-foot">涨跌幅按官方日线收盘价计算；这里只做市场风格参照，不进入九只红利的五因子评分。中证500、中证1000、中证2000 暂不提供同款评分卡。</p>
-      </section>
     
       
       <section class="card position-model-card" id="position-model" aria-labelledby="position-model-title">
@@ -2499,7 +2312,7 @@
           <li>最新值 = 原模型值 + 固定偏移；原模型按 0.5 × 自建因子变化并保持短历史指数的阻尼。偏移用“博主 12-18 值 − 我们 12-18 值”得到。</li>
           <li>数据来源：中证指数有限公司（指数行情与 PE 历史）、东方财富（十年国债 ETF、USD/CNH）。</li>
         </ul>
-        <p class="sample-line">样本窗口：2022-05-06 → 2026-12-24 · 1128 条完整观测 · 生成于 2026-12-24 22:24（Asia/Shanghai） · 数据源：实时 0/26；缓存回退 26 项（中证全指红利质量指数 行情、中证全指红利质量指数 PE、中证红利质量指数 行情 等）</p>
+        <p class="sample-line">样本窗口：2022-05-06 → 2026-12-24 · 1128 条完整观测 · 生成于 2026-12-24 22:54（Asia/Shanghai） · 数据源：实时 0/26；缓存回退 26 项（中证全指红利质量指数 行情、中证全指红利质量指数 PE、中证红利质量指数 行情 等）</p>
       </section>
     </main>
 
