@@ -901,11 +901,12 @@ def _position_model_html(entry: dict[str, Any]) -> str:
         data_payload, ensure_ascii=False, separators=(",", ":")
     ).replace("</", "<\\/")
     params = position.get("parameters") or {}
+    c1_text = f"{float(params.get('c1', 3.0)):g}"
+    c2_text = f"{float(params.get('c2', 0.03)):g}"
+    drawdown_text = f"{float(params.get('drawdown_penalty_per_5pct', 0.02)):g}"
+    kcap_text = f"{float(params.get('k_cap', 1 / 3)):.4f}"
     coefficients = (
-        f"c1={float(params.get('c1', 3.0)):g}、"
-        f"c2={float(params.get('c2', 0.03)):g}、"
-        f"回撤惩罚={float(params.get('drawdown_penalty_per_5pct', 0.02)):g}"
-        "/5%"
+        f"c1={c1_text}、c2={c2_text}、回撤惩罚={drawdown_text}/5%"
     )
     return f"""
       <section class="card position-model-card" id="position-model" aria-labelledby="position-model-title">
@@ -913,13 +914,14 @@ def _position_model_html(entry: dict[str, Any]) -> str:
           <div>
             <span class="position-kicker">POSITION DISCIPLINE · f(x)</span>
             <h2 id="position-model-title">仓位纪律模型</h2>
-            <p class="position-sub">按攻略：x = 当前仓位 w ÷ 基准仓位 w0（归一化仓位，不是日收益率百分比）。k 由20日波动、回撤、成交额放大估算；x1 = f'(x) 的零点，x2 = f(x) 的零点。当前 30% / 30% 是示例值，改成你的实际仓位后即时重算。</p>
+            <p class="position-sub">按攻略：x = 当前仓位 w ÷ 基准仓位 w0。k 由20日波动、回撤、成交额放大估算；x1 = f'(x) 的零点，x2 = f(x) 的零点。当前 30% / 30% 是示例值，改成你的实际仓位后即时重算。</p>
           </div>
           <div class="position-inputs">
-            <label class="position-field">当前仓位 w (%)<input id="position-w" type="number" min="0" max="200" step="0.1" value="{w_initial:.1f}" inputmode="decimal"></label>
-            <label class="position-field">基准仓位 w0 (%)<input id="position-w0" type="number" min="0.01" max="200" step="0.1" value="{w0_initial:.1f}" inputmode="decimal"></label>
+            <label class="position-field">当前仓位 w（%，满仓=100）<input id="position-w" type="number" min="0" max="200" step="0.1" value="{w_initial:.1f}" inputmode="decimal"></label>
+            <label class="position-field">基准仓位 w0（%，核心仓位）<input id="position-w0" type="number" min="0.01" max="200" step="0.1" value="{w0_initial:.1f}" inputmode="decimal"></label>
           </div>
         </div>
+        <p class="position-unit-hint"><b>w</b> = 当前仓位，<b>w0</b> = 基准/核心仓位；都按“占总资金 %”填写，<b>满仓填 100</b>。x=w/w0 是相对基准的倍数，不是满仓比例，也不是日收益率百分比。不是每天要改模型参数，只有这两个输入随你的实际仓位改。</p>
         <div class="position-meta">
           <span>数据日 <b>{data_date}</b></span>
           <span>来源 <b>{source}</b></span>
@@ -940,6 +942,38 @@ def _position_model_html(entry: dict[str, Any]) -> str:
         </div>
         <div class="position-decision is-{band}" id="position-decision"><span class="position-light"></span><div><b>{band_title}</b><span>{band_hint}</span></div></div>
         <p class="position-readout" id="position-readout">当前归一化仓位 <b>x = {w_initial:.1f} / {w0_initial:.1f} = {x_initial:.2f}</b>；按 w0 折算：{threshold_text}。</p>
+        <details class="position-help" id="position-help">
+          <summary>参数说明 / W 和 W0 到底怎么填、结果怎么读（点开）</summary>
+          <div class="position-help-body">
+            <div class="position-help-block">
+              <h3>1. 你只需要填 W 和 W0</h3>
+              <p><b>w（当前仓位 %）</b>：你现在实际持仓占总资金的比例；满仓填 <b>100</b>，不要填 1。</p>
+              <p><b>w0（基准仓位 %）</b>：你自己选的核心/基准仓位，<b>不是满仓</b>；攻略示例用 30%。</p>
+              <p class="position-help-formula">x = w / w0。x=1 表示“正好等于你的基准仓位”，不是满仓；x1 也是相对 w0 的倍数，不是满仓比例或收益率百分比。按当前 k≤1/3 的设定，x1 最小约 1.3247，x1 不会等于 1。</p>
+            </div>
+            <div class="position-help-block">
+              <h3>2. k、x1、x2 怎么读</h3>
+              <ul class="position-help-list">
+                <li><b>k 估算</b>：摩擦系数，由近20日年化波动、20日最大回撤、近5/20日成交额放大估算；k 越大越保守，k≥1/3 就暂停加仓。</li>
+                <li><b>x1 最优/停加线</b>：x≥x1 停止加仓；x 在 x1 附近是“最优持有”。</li>
+                <li><b>x2 盈亏/减仓线</b>：x≥x2 开始减仓；等价的实际仓位是 x2×w0。</li>
+                <li><b>2x1 翻倍禁区</b>：x≥2x1 禁止加仓、禁止翻倍。</li>
+              </ul>
+            </div>
+            <div class="position-help-block">
+              <h3>3. 红绿灯怎么执行</h3>
+              <p><b>绿</b>：可分批加；<b>黄</b>：停止加仓（x≈x1 或 k≥1/3）；<b>橙</b>：只持不加；<b>红</b>：减仓；<b>深色</b>：翻倍禁区。</p>
+              <p class="position-help-note">日常先看颜色框就够了：绿色才加；黄色/橙色不加；红色/禁区减仓不加。k 和 x1/x2 是解释和算阈值的，不用每天重算一遍。</p>
+            </div>
+            <div class="position-help-block">
+              <h3>4. 哪些参数能改</h3>
+              <p><b>页面只改 w、w0</b>（即时生效，浏览器记住）。后台 <code>config.json → position_model</code> 可改 <code>c1</code>、<code>c2</code>、<code>drawdown_penalty_per_5pct</code>、<code>k_cap</code>：本页当前 c1={c1_text}、c2={c2_text}、回撤惩罚={drawdown_text}/5%、k_cap={kcap_text}。</p>
+              <p><code>c1</code> 是20日波动项系数；<code>c2</code> 是成交额放大项系数；回撤惩罚是每 5% 回撤对 k 的增量。调大更保守，调小更宽松，改完要重新发布页面。</p>
+              <p><code>k_cap</code> 达到即暂停加仓，保持 1/3 即可，不建议超过 1/3。<code>default_w_pct</code> / <code>default_w0_pct</code> 只是初始示例值；<code>etf_for_index</code> 是数据映射（930955→515100 ETF，其余暂用指数日线代理）。σ20、回撤、成交额放大、20日涨跌，以及其他非上述参数的数值，都是行情数据或计算结果，不能直接手改。</p>
+              <p class="position-help-note">本页数据源：{source}。20日窗口、5/20成交额窗口目前写在代码里。</p>
+            </div>
+          </div>
+        </details>
         <p class="position-foot">攻略口径：x=w/w0；k=min(k_cap, c1×σ20 + c2×max(成交额放大−1,0) + 回撤惩罚×|20日最大回撤|/5%)；{coefficients}；σ20=20日简单收益年化波动。k≥1/3暂停加仓、只减不加。上方日收益率图的两条虚线仍是日收益历史分位参考，不是本卡片的仓位阈值。</p>
         <script type="application/json" id="position-model-data">{data_json}</script>
         <script>

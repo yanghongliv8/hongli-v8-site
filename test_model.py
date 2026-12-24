@@ -216,7 +216,10 @@ class AnchorTests(unittest.TestCase):
             self.assertIn('id="position-model"', page)
             self.assertIn('id="position-model-data"', page)
             self.assertIn('id="position-w"', page)
+            self.assertIn('id="position-help"', page)
             self.assertIn("仓位纪律模型", page)
+            self.assertIn("满仓填", page)
+            self.assertIn("x1 不会等于 1", page)
             self.assertIn("止盈线", page)
             self.assertIn("风险边界", page)
             log_return_match = re.search(
