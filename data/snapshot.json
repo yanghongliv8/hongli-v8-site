@@ -2944,7 +2944,7 @@
   },
   "fetch": {
     "offline": true,
-    "total": 23,
+    "total": 26,
     "used_cache": [
       "index_932315",
       "pe_932315",
@@ -2966,12 +2966,15 @@
       "pe_930955",
       "index_000300",
       "pe_000300",
+      "index_000905",
+      "index_000852",
+      "index_932000",
       "kline_511260",
       "kline_515100",
       "kline_usdcnh"
     ],
     "live": 0,
-    "fetched_at": "2026-12-24 21:51"
+    "fetched_at": "2026-12-24 22:24"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -2992,5 +2995,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-24 21:51"
+  "generated_at": "2026-12-24 22:24"
 }
