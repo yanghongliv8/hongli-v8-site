@@ -10399,6 +10399,12 @@
       "indexName": "红利质量",
       "indexNameEn": "Dividend Quality",
       "peg": 17.48
+    },
+    {
+      "tradeDate": "20261224",
+      "indexName": "红利质量",
+      "indexNameEn": "Dividend Quality",
+      "peg": 17.43
     }
   ],
   "success": true
