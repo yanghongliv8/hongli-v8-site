@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import copy
+import math
 import re
 import shutil
 import tempfile
@@ -146,7 +147,7 @@ class AnchorTests(unittest.TestCase):
         self.assertRegex(listing["latest_date"], r"^\d{4}-\d{2}-\d{2}$")
         self.assertGreaterEqual(listing["latest_date"], "2026-12-16")
         self.assertEqual(len(listing["entries"]), 9)
-        self.assertEqual(len(model.sources_for(self.config)), 22)
+        self.assertEqual(len(model.sources_for(self.config)), 23)
         order = [
             entry["code"] for entry in build._sorted_entries(listing["entries"], "author")
         ]
@@ -212,6 +213,10 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("对数收益率曲线", page)
             self.assertIn('id="log-return-chart"', page)
             self.assertIn('id="log-return-chart-data"', page)
+            self.assertIn('id="position-model"', page)
+            self.assertIn('id="position-model-data"', page)
+            self.assertIn('id="position-w"', page)
+            self.assertIn("仓位纪律模型", page)
             self.assertIn("止盈线", page)
             self.assertIn("风险边界", page)
             log_return_match = re.search(
@@ -371,6 +376,29 @@ class AnchorTests(unittest.TestCase):
         self.assertEqual(chart_payload["dates"][-1], "2099-01-02")
         self.assertTrue(chart_payload["intraday"]["appended"])
         self.assertAlmostEqual(chart_payload["values"][-1], 2.0, places=6)
+
+    def test_position_model_uses_515100_and_solves_f_model(self):
+        for entry in self.bundle["list"]["entries"]:
+            position = entry["latest"].get("position_model")
+            self.assertIsInstance(position, dict, entry["code"])
+            k = float(position["k"])
+            x1 = float(position["x1"])
+            x2 = float(position["x2"])
+            self.assertGreater(k, 0.0)
+            self.assertLessEqual(k, 1.0 / 3.0 + 1e-12)
+            self.assertLess(x1, x2)
+            self.assertGreater(2.0 * x1, x2)
+            derivative = 1.0 / (1.0 + x1) + x1 - 3.0 * k * x1 * x1
+            value = math.log(1.0 + x2) + 0.5 * x2 * x2 - k * x2 ** 3
+            self.assertAlmostEqual(derivative, 0.0, places=7)
+            self.assertAlmostEqual(value, 0.0, places=7)
+
+        entry = next(
+            item for item in self.bundle["list"]["entries"] if item["code"] == "930955"
+        )
+        position = entry["latest"]["position_model"]
+        self.assertIn("515100", position["source"])
+        self.assertEqual(position["date"], self.bundle["list"]["latest_date"])
 
     def test_daily_history_upsert_adds_one_point_per_date(self):
         with tempfile.TemporaryDirectory() as tmp:

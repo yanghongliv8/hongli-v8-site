@@ -331,6 +331,17 @@
       }
     }
   ],
+  "position_model": {
+    "c1": 3.0,
+    "c2": 0.03,
+    "drawdown_penalty_per_5pct": 0.02,
+    "k_cap": 0.3333333333333333,
+    "default_w_pct": 30.0,
+    "default_w0_pct": 30.0,
+    "etf_for_index": {
+      "930955": "kline_515100"
+    }
+  },
   "latest_calibration_date": "2026-12-18",
   "latest_calibration_reference": "reference/author_list_2026-12-18.jpg",
   "latest_calibration_source": "our 2026-12-18 17:00 close snapshot vs blogger 2026-12-18 screenshot"

@@ -145,6 +145,13 @@ def sources_for(config: dict[str, Any]) -> list[Source]:
                 "em_kline",
             ),
             Source(
+                "kline_515100",
+                "em_515100_kline.json",
+                _em_url("1.515100"),
+                "https://quote.eastmoney.com/",
+                "em_kline",
+            ),
+            Source(
                 "kline_usdcnh",
                 "em_usdcnh_kline.json",
                 _em_url("133.USDCNH"),
@@ -805,6 +812,221 @@ def _log_return_on(panel: pd.DataFrame, ref_date: Any) -> float:
     return float(np.log(current / previous))
 
 
+def _position_rows_from_index(
+    raw: dict[str, dict[str, Any]], code: str, cutoff: str
+) -> list[tuple[str, float, float | None]]:
+    payload = raw.get(f"index_{code}", {}).get("data")
+    rows: list[tuple[str, float, float | None]] = []
+    if not isinstance(payload, list):
+        return rows
+    for item in payload:
+        if not isinstance(item, dict) or item.get("intraday"):
+            continue
+        date_text = str(item.get("tradeDate", ""))
+        if len(date_text) != 8 or not date_text.isdigit():
+            continue
+        day = f"{date_text[:4]}-{date_text[4:6]}-{date_text[6:]}"
+        if cutoff and day > cutoff:
+            continue
+        try:
+            close = float(item.get("close"))
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(close) or close <= 0:
+            continue
+        amount: float | None = None
+        for key in ("tradingValue", "tradingVol"):
+            try:
+                candidate = float(item.get(key))
+            except (TypeError, ValueError):
+                candidate = math.nan
+            if math.isfinite(candidate) and candidate > 0:
+                amount = candidate
+                break
+        rows.append((day, close, amount))
+    rows.sort(key=lambda row: row[0])
+    return rows
+
+
+def _position_rows_from_kline(
+    raw: dict[str, dict[str, Any]], key: str, cutoff: str
+) -> list[tuple[str, float, float | None]]:
+    payload = raw.get(key, {}).get("data")
+    lines = payload.get("klines") if isinstance(payload, dict) else None
+    rows: list[tuple[str, float, float | None]] = []
+    if not isinstance(lines, list):
+        return rows
+    for line in lines:
+        parts = str(line).split(",")
+        if len(parts) < 7:
+            continue
+        day = parts[0]
+        if cutoff and day > cutoff:
+            continue
+        try:
+            close = float(parts[2])
+            amount = float(parts[6])
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(close) or close <= 0:
+            continue
+        rows.append(
+            (day, close, amount if math.isfinite(amount) and amount > 0 else None)
+        )
+    rows.sort(key=lambda row: row[0])
+    return rows
+
+
+def _bisect_position_root(fn: Any, low: float, high: float) -> float | None:
+    f_low = float(fn(low))
+    f_high = float(fn(high))
+    if not math.isfinite(f_low) or not math.isfinite(f_high) or f_low * f_high > 0:
+        return None
+    for _ in range(100):
+        mid = (low + high) / 2.0
+        f_mid = float(fn(mid))
+        if not math.isfinite(f_mid):
+            return None
+        if f_low * f_mid <= 0:
+            high = mid
+            f_high = f_mid
+        else:
+            low = mid
+            f_low = f_mid
+    return (low + high) / 2.0
+
+
+def _solve_position_roots(k: float) -> tuple[float, float] | None:
+    """Solve f'(x)=0 and f(x)=0 for f(x)=ln(1+x)+x^2/2-kx^3."""
+    if not (0 < k < 1 / 3 + 1e-12):
+        return None
+
+    def fp(x: float) -> float:
+        return 1.0 / (1.0 + x) + x - 3.0 * k * x * x
+
+    upper = 1.0
+    while fp(upper) > 0 and upper < 1e7:
+        upper *= 2.0
+    x1 = _bisect_position_root(fp, 1e-9, upper)
+    if x1 is None:
+        return None
+
+    def f(x: float) -> float:
+        return math.log1p(x) + 0.5 * x * x - k * x * x * x
+
+    upper = max(x1 * 1.1, 1.0)
+    while f(upper) > 0 and upper < 1e7:
+        upper *= 2.0
+    if f(upper) > 0:
+        return None
+    x2 = _bisect_position_root(f, x1, upper)
+    if x2 is None or x2 <= x1:
+        return None
+    return x1, x2
+
+
+def position_model_for(
+    raw: dict[str, dict[str, Any]],
+    code: str,
+    config: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Daily position-discipline inputs from the supplied strategy guide.
+
+    x is the normalized holding (w / w0); it is not a return percentage.
+    The measurements use completed official daily bars and the latest
+    available index date as the cutoff, so the panel does not mix an intraday
+    synthetic bar into the 20-day statistics.
+    """
+    index_rows = _position_rows_from_index(raw, code, "")
+    if len(index_rows) < 21:
+        return None
+    cutoff = index_rows[-1][0]
+    position_config = config.get("position_model") or {}
+    etf_mapping = position_config.get("etf_for_index") or {}
+    source_key = str(etf_mapping.get(code) or "")
+    rows: list[tuple[str, float, float | None]]
+    source_label = f"{code} 指数日线（代理）"
+    if source_key:
+        rows = _position_rows_from_kline(raw, source_key, cutoff)
+        if len(rows) >= 21:
+            source_label = f"{source_key.replace('kline_', '')} ETF 日线"
+        else:
+            rows = index_rows
+    else:
+        rows = index_rows
+    rows = rows[-21:]
+    closes = [row[1] for row in rows]
+    if len(closes) < 21:
+        return None
+    returns = [
+        closes[index] / closes[index - 1] - 1.0 for index in range(1, len(closes))
+    ]
+    sigma20 = float(np.std(returns, ddof=1) * math.sqrt(252.0))
+    window_closes = closes[-20:]
+    peak = window_closes[0]
+    max_drawdown20 = 0.0
+    for close in window_closes:
+        peak = max(peak, close)
+        max_drawdown20 = min(max_drawdown20, close / peak - 1.0)
+    amounts = [
+        float(row[2])
+        for row in rows[-20:]
+        if row[2] is not None and math.isfinite(float(row[2])) and float(row[2]) > 0
+    ]
+    turnover_amp = math.nan
+    if len(amounts) >= 20:
+        long_average = float(np.mean(amounts[-20:]))
+        short_average = float(np.mean(amounts[-5:]))
+        if long_average > 0:
+            turnover_amp = short_average / long_average
+
+    c1 = float(position_config.get("c1", 3.0))
+    c2 = float(position_config.get("c2", 0.03))
+    dd_penalty = float(position_config.get("drawdown_penalty_per_5pct", 0.02))
+    k_cap = float(position_config.get("k_cap", 1.0 / 3.0))
+    turnover_term = (
+        c2 * max(turnover_amp - 1.0, 0.0)
+        if math.isfinite(turnover_amp)
+        else 0.0
+    )
+    k_raw = (
+        c1 * sigma20
+        + turnover_term
+        + dd_penalty * max(abs(max_drawdown20) / 0.05, 0.0)
+    )
+    k_paused = k_raw >= k_cap - 1e-12
+    k = min(k_raw, k_cap)
+    roots = _solve_position_roots(k)
+    if roots is None:
+        return None
+    x1, x2 = roots
+    return {
+        "date": rows[-1][0],
+        "source": source_label,
+        "source_key": source_key or f"index_{code}",
+        "window_start": rows[0][0],
+        "window_end": rows[-1][0],
+        "sigma20": sigma20,
+        "max_drawdown20": max_drawdown20,
+        "turnover_amp": None if not math.isfinite(turnover_amp) else turnover_amp,
+        "return20": closes[-1] / closes[-21] - 1.0,
+        "k_raw": k_raw,
+        "k": k,
+        "k_paused": bool(k_paused),
+        "x1": x1,
+        "x2": x2,
+        "two_x1": 2.0 * x1,
+        "parameters": {
+            "c1": c1,
+            "c2": c2,
+            "drawdown_penalty_per_5pct": dd_penalty,
+            "k_cap": k_cap,
+        },
+        "default_w_pct": float(position_config.get("default_w_pct", 30.0)),
+        "default_w0_pct": float(position_config.get("default_w0_pct", 30.0)),
+    }
+
+
 def _feature_frame(
     panel: pd.DataFrame,
     ref_date: pd.Timestamp,
@@ -1124,6 +1346,7 @@ def build_list(
         author = meta["author"]
         author_log_return = _log_return_on(panel, anchor_date)
         latest_log_return = _log_return_on(panel, latest_date)
+        position_model = position_model_for(raw, code, config)
         if meta.get("use_detail"):
             detail_snap = build_snapshot(panel, latest_date, config, detail_calibration)
             dimensions = {
@@ -1266,6 +1489,9 @@ def build_list(
             latest_entry["method"] = (
                 str(latest_entry.get("method", "")) + "+fixed-offset"
             )
+
+        if position_model is not None:
+            latest_entry["position_model"] = position_model
 
         entries.append(
             {

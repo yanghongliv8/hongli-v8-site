@@ -47,6 +47,8 @@ DAILY_HISTORY_DIR = ROOT / "data" / "history" / "daily"
 DAILY_CHART_CSS_PATH = ROOT / "daily_chart.css"
 DAILY_CHART_JS_PATH = ROOT / "daily_chart.js"
 LOG_RETURN_CHART_JS_PATH = ROOT / "log_return_chart.js"
+POSITION_MODEL_CSS_PATH = ROOT / "position_model.css"
+POSITION_MODEL_JS_PATH = ROOT / "position_model.js"
 DAILY_CHART_SERIES = (
     ("score", "综合评分", "分", "#172033"),
     ("valuation_pct", "估值面分位", "%", "#6c43d8"),
@@ -471,7 +473,12 @@ def _fetch_note(fetch: dict[str, Any], config: dict[str, Any]) -> str:
 
 
 def _daily_chart_style() -> str:
-    return DAILY_CHART_CSS_PATH.read_text(encoding="utf-8")
+    return "\n".join(
+        (
+            DAILY_CHART_CSS_PATH.read_text(encoding="utf-8"),
+            POSITION_MODEL_CSS_PATH.read_text(encoding="utf-8"),
+        )
+    )
 
 
 def _daily_chart_script() -> str:
@@ -482,6 +489,12 @@ def _daily_chart_script() -> str:
 
 def _log_return_chart_script() -> str:
     return LOG_RETURN_CHART_JS_PATH.read_text(encoding="utf-8").replace(
+        "</script>", "<\\/script>"
+    )
+
+
+def _position_model_script() -> str:
+    return POSITION_MODEL_JS_PATH.read_text(encoding="utf-8").replace(
         "</script>", "<\\/script>"
     )
 
@@ -726,7 +739,8 @@ def _log_return_chart_html(
         "曲线按每个交易日 17:00 收盘点绘制；当日 14:45 有盘中快照时先补在曲线末端，"
         "17:00 收盘后换成收盘点。"
         f"止盈线/风险边界按{window_label}日对数收益率的 95% / 5% 分位绘制，"
-        "仅作研究参考，不是投资建议。"
+        "仅作研究参考，不是投资建议。下方「仓位纪律模型」给出攻略口径的 k、x1、x2；"
+        "那是归一化仓位阈值，不是日收益率百分比。"
     )
     return f"""
       <section class="card daily-chart-card log-return-chart-card" id="log-return-chart" aria-labelledby="log-return-chart-title">
@@ -752,6 +766,186 @@ def _log_return_chart_html(
       <script>
 {_log_return_chart_script()}
       </script>
+    """
+
+
+def _position_band(
+    x: float,
+    position: dict[str, Any],
+) -> tuple[str, str, str]:
+    x1 = float(position["x1"])
+    x2 = float(position["x2"])
+    two_x1 = float(position["two_x1"])
+    if x >= two_x1:
+        return (
+            "forbidden",
+            "禁区 · 2x1 翻倍区",
+            "达到 2x1，禁止加仓、禁止翻倍梭哈；优先减仓。",
+        )
+    if x >= x2:
+        return (
+            "red",
+            "红灯 · 越过盈亏边界 x2",
+            "x ≥ x2：减仓，不加仓。",
+        )
+    if position.get("k_paused"):
+        return (
+            "yellow",
+            "黄灯 · 暂停加仓（k≥1/3）",
+            "今日 k 达到上限，按攻略暂停加仓、只减不加。",
+        )
+    if x > x1 + 0.05:
+        return (
+            "orange",
+            "橙灯 · 只持不加",
+            "x 在 x1 与 x2 之间：只持有不加仓；反弹时减回 x1 附近。",
+        )
+    if x >= x1 - 0.05:
+        return (
+            "yellow",
+            "黄灯 · 最优持有 / 停加",
+            "x ≈ x1：停止加仓，维持当前仓位。",
+        )
+    return (
+        "green",
+        "绿灯 · 可分批加",
+        "x 低于 x1：可按计划分批加，直到 x1 对应的仓位上限。",
+    )
+
+
+def _position_model_html(entry: dict[str, Any]) -> str:
+    position = entry.get("latest", {}).get("position_model")
+    if not isinstance(position, dict):
+        return (
+            '<section class="card position-model-card" id="position-model">'
+            '<span class="position-kicker">POSITION DISCIPLINE · f(x)</span>'
+            '<h2 id="position-title">仓位纪律模型</h2>'
+            '<p class="chart-empty">该指数的20日仓位模型数据尚未生成。</p>'
+            "</section>"
+        )
+    code = str(entry.get("code", ""))
+    x1 = float(position["x1"])
+    x2 = float(position["x2"])
+    two_x1 = float(position["two_x1"])
+    k = float(position["k"])
+    k_raw = float(position["k_raw"])
+    k_paused = bool(position.get("k_paused"))
+    source = html.escape(str(position.get("source", "")))
+    data_date = html.escape(str(position.get("date", "")))
+    default_w = float(position.get("default_w_pct", 30.0))
+    default_w0 = float(position.get("default_w0_pct", 30.0))
+    gauge_max = max(two_x1 * 1.15, x2 * 1.15, 1.0)
+    w_initial = default_w
+    w0_initial = default_w0
+    x_initial = w_initial / w0_initial if w0_initial > 0 else 1.0
+    band, band_title, band_hint = _position_band(x_initial, position)
+    zone_rows = [
+        (
+            "add",
+            "可分批加",
+            x1,
+            f"x < x1（仓位 < {x1 * w0_initial:.2f}%）",
+        ),
+        (
+            "hold",
+            "只持不加",
+            max(0.0, x2 - x1),
+            f"x1 ≤ x < x2（仓位 {x1 * w0_initial:.2f}%–{x2 * w0_initial:.2f}%）",
+        ),
+        (
+            "cut",
+            "减仓",
+            max(0.0, two_x1 - x2),
+            f"x2 ≤ x < 2x1（仓位 {x2 * w0_initial:.2f}%–{two_x1 * w0_initial:.2f}%）",
+        ),
+        (
+            "ban",
+            "禁区",
+            max(0.0, gauge_max - two_x1),
+            f"x ≥ 2x1（仓位 ≥ {two_x1 * w0_initial:.2f}%）",
+        ),
+    ]
+    zone_html = "".join(
+        f'<span class="position-zone position-zone--{kind}" '
+        f'style="width:{max(0.0, width / gauge_max) * 100.0:.3f}%" '
+        f'title="{html.escape(title)}">{html.escape(label)}</span>'
+        for kind, label, width, title in zone_rows
+    )
+    marker_left = max(0.0, min(100.0, x_initial / gauge_max * 100.0))
+    paused_badge = (
+        '<span class="position-badge">k≥1/3 暂停加仓</span>' if k_paused else ""
+    )
+    turnover = position.get("turnover_amp")
+    turnover_text = (
+        f"{float(turnover):.2f}×" if turnover is not None else "—"
+    )
+    sigma = float(position.get("sigma20", 0.0)) * 100.0
+    drawdown = float(position.get("max_drawdown20", 0.0)) * 100.0
+    return_20 = float(position.get("return20", 0.0)) * 100.0
+    threshold_text = (
+        f'x1 最优/停加 <b>{x1 * w0_initial:.1f}%</b>'
+        f' · x2 盈亏/减仓 <b>{x2 * w0_initial:.1f}%</b>'
+        f' · 2x1 禁区 <b>{two_x1 * w0_initial:.1f}%</b>'
+        + ("<br>k 触顶：暂停加仓，只减不加。" if k_paused else "")
+    )
+    data_payload = {
+        "code": code,
+        "x1": x1,
+        "x2": x2,
+        "two_x1": two_x1,
+        "k": k,
+        "k_paused": k_paused,
+        "gauge_max": gauge_max,
+    }
+    data_json = json.dumps(
+        data_payload, ensure_ascii=False, separators=(",", ":")
+    ).replace("</", "<\\/")
+    params = position.get("parameters") or {}
+    coefficients = (
+        f"c1={float(params.get('c1', 3.0)):g}、"
+        f"c2={float(params.get('c2', 0.03)):g}、"
+        f"回撤惩罚={float(params.get('drawdown_penalty_per_5pct', 0.02)):g}"
+        "/5%"
+    )
+    return f"""
+      <section class="card position-model-card" id="position-model" aria-labelledby="position-model-title">
+        <div class="position-head">
+          <div>
+            <span class="position-kicker">POSITION DISCIPLINE · f(x)</span>
+            <h2 id="position-model-title">仓位纪律模型</h2>
+            <p class="position-sub">按攻略：x = 当前仓位 w ÷ 基准仓位 w0（归一化仓位，不是日收益率百分比）。k 由20日波动、回撤、成交额放大估算；x1 = f'(x) 的零点，x2 = f(x) 的零点。当前 30% / 30% 是示例值，改成你的实际仓位后即时重算。</p>
+          </div>
+          <div class="position-inputs">
+            <label class="position-field">当前仓位 w (%)<input id="position-w" type="number" min="0" max="200" step="0.1" value="{w_initial:.1f}" inputmode="decimal"></label>
+            <label class="position-field">基准仓位 w0 (%)<input id="position-w0" type="number" min="0.01" max="200" step="0.1" value="{w0_initial:.1f}" inputmode="decimal"></label>
+          </div>
+        </div>
+        <div class="position-meta">
+          <span>数据日 <b>{data_date}</b></span>
+          <span>来源 <b>{source}</b></span>
+          <span>σ20（年化） <b>{sigma:.2f}%</b></span>
+          <span>20日最大回撤 <b>{drawdown:.2f}%</b></span>
+          <span>成交额放大 5/20 <b>{turnover_text}</b></span>
+          <span>20日涨跌 <b>{return_20:+.2f}%</b></span>
+        </div>
+        <div class="position-stats">
+          <div class="position-stat"><span>x1 最优 / 停加线</span><b>{x1:.4f}</b><small>f'(x)=0 · 归一化仓位</small></div>
+          <div class="position-stat"><span>x2 盈亏 / 减仓线</span><b>{x2:.4f}</b><small>f(x)=0 · 归一化仓位</small></div>
+          <div class="position-stat"><span>2x1 翻倍禁区</span><b>{two_x1:.4f}</b><small>2x1 &gt; x2 · 禁止翻倍</small></div>
+          <div class="position-stat"><span>k 估算 {paused_badge}</span><b>{k:.3f}</b><small>k_raw={k_raw:.3f} · 上限 {float(params.get('k_cap', 1/3)):.4f}</small></div>
+        </div>
+        <div class="position-gauge">
+          <div class="position-gauge-track">{zone_html}</div>
+          <span class="position-marker" id="position-marker" style="left:{marker_left:.3f}%"><span class="position-marker-label" id="position-marker-label">x={x_initial:.2f}</span></span>
+        </div>
+        <div class="position-decision is-{band}" id="position-decision"><span class="position-light"></span><div><b>{band_title}</b><span>{band_hint}</span></div></div>
+        <p class="position-readout" id="position-readout">当前归一化仓位 <b>x = {w_initial:.1f} / {w0_initial:.1f} = {x_initial:.2f}</b>；按 w0 折算：{threshold_text}。</p>
+        <p class="position-foot">攻略口径：x=w/w0；k=min(k_cap, c1×σ20 + c2×max(成交额放大−1,0) + 回撤惩罚×|20日最大回撤|/5%)；{coefficients}；σ20=20日简单收益年化波动。k≥1/3暂停加仓、只减不加。上方日收益率图的两条虚线仍是日收益历史分位参考，不是本卡片的仓位阈值。</p>
+        <script type="application/json" id="position-model-data">{data_json}</script>
+        <script>
+{_position_model_script()}
+        </script>
+      </section>
     """
 
 
@@ -902,6 +1096,7 @@ def _replacements(
             bundle["list"],
             bundle.get("capture_kind") == "intraday",
         ),
+        "%%POSITION_MODEL%%": _position_model_html(board_entry),
     }
     return replacements, all_match
 
@@ -1269,6 +1464,7 @@ def render_proxy_detail_html(
             listing,
             bundle.get("capture_kind") == "intraday",
         ),
+        "%%POSITION_MODEL%%": _position_model_html(entry),
     }
     for key, value in replacements.items():
         template = template.replace(key, value)
