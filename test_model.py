@@ -217,9 +217,7 @@ class AnchorTests(unittest.TestCase):
             self.assertIn('id="position-model-data"', page)
             self.assertIn('id="position-w"', page)
             self.assertIn('id="position-help"', page)
-            self.assertIn('id="market-benchmarks"', page)
             self.assertIn("仓位纪律模型", page)
-            self.assertIn("宽基表现参照", page)
             self.assertIn("满仓填", page)
             self.assertIn("x1 不会等于 1", page)
             self.assertIn("止盈线", page)
@@ -405,42 +403,46 @@ class AnchorTests(unittest.TestCase):
         self.assertIn("515100", position["source"])
         self.assertEqual(position["date"], self.bundle["list"]["latest_date"])
 
-    def test_market_benchmark_performance_and_pages(self):
-        market = self.bundle["market_performance"]
+    def test_broad_indices_have_compare_rows_and_own_detail_pages(self):
+        broad = self.bundle["broad_indices"]
         self.assertEqual(
-            [item["code"] for item in market["benchmarks"]],
+            [item["code"] for item in broad],
             ["000905", "000852", "932000"],
         )
-        self.assertIn("930955", market["performance"])
-        self.assertEqual(market["date"], self.bundle["list"]["latest_date"])
-        for item in market["benchmarks"]:
-            self.assertIsNotNone(item["daily_return"])
-            self.assertIsNotNone(item["return20"])
-            self.assertIsNotNone(item["return60"])
-            self.assertGreater(item["close"], 0)
+        for item in broad:
+            self.assertGreater(len(item["history"]), 200)
+            self.assertIsNotNone(item["log_return"])
+            self.assertIsNotNone(item["position_model"])
+            for field in ("daily_return", "return20", "return60"):
+                self.assertIsNotNone(item["official"][field])
+            self.assertGreater(item["official"]["close"], 0)
 
-        latest_page = build.render_latest_html(self.bundle, self.config)
-        self.assertIn('id="market-benchmarks"', latest_page)
-        self.assertIn("宽基表现参照", latest_page)
-        list_page = build.render_list_html(self.bundle, self.config)
-        self.assertIn('id="market-benchmarks"', list_page)
-        self.assertIn("宽基表现参照", list_page)
         snap1445 = build._slot_snapshot_payload(self.bundle, "1445")
         snap1700 = build._slot_snapshot_payload(self.bundle, "1700")
+        self.assertEqual(len(snap1445["benchmark_entries"]), 3)
+        self.assertEqual(len(snap1700["benchmark_entries"]), 3)
         compare_page = build.render_compare_html(
             self.bundle,
             self.config,
             snapshots={"1445": snap1445, "1700": snap1700},
         )
-        self.assertIn('id="market-benchmarks"', compare_page)
-        self.assertIn("宽基表现参照", compare_page)
-        for name in ("中证500", "中证1000", "中证2000"):
-            self.assertIn(name, latest_page)
+        self.assertIn("九只红利 + 三只宽基 · 两时段对比", compare_page)
+        for item in broad:
+            self.assertIn(f'href="detail-{item["code"]}.html#log-return-chart"', compare_page)
+            page = build.render_benchmark_detail_html(item, self.bundle, self.config)
+            self.assertIn('id="log-return-chart"', page)
+            self.assertIn('id="position-model"', page)
+            self.assertIn("对数收益率曲线", page)
+            self.assertIn("仓位纪律模型", page)
+            self.assertIn("宽基参照", page)
+            self.assertNotIn("%%", page)
+        self.assertEqual(compare_page.count('<td class="index-cell">'), 9)
+        self.assertEqual(compare_page.count('<article class="m-cmp-card">'), 9)
 
-        page, _ = build.render_detail_html(self.bundle, self.config)
-        self.assertIn('id="market-benchmarks"', page)
-        self.assertIn("20日相对本页", page)
-        self.assertIn("本页", page)
+        latest_page = build.render_latest_html(self.bundle, self.config)
+        list_page = build.render_list_html(self.bundle, self.config)
+        self.assertNotIn('id="market-benchmarks"', latest_page)
+        self.assertNotIn('id="market-benchmarks"', list_page)
 
     def test_daily_history_upsert_adds_one_point_per_date(self):
         with tempfile.TemporaryDirectory() as tmp:

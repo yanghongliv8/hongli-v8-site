@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="%%NAME%%（%%SYMBOL%%）的宽基表现、对数收益率曲线与仓位纪律模型。">
+  <meta name="theme-color" content="#f3f5fa">
+  <title>%%PAGE_TITLE%%</title>
+  <style>
+    :root {
+      --page: #f3f5fa;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #6e788c;
+      --faint: #98a1b2;
+      --line: rgba(28, 42, 72, .10);
+      --line-soft: rgba(28, 42, 72, .06);
+      --purple: #6c43d8;
+      --purple-deep: #5630b3;
+      --red: #cf4d47;
+      --green: #248765;
+      --amber: #c4822b;
+      --blue: #3e60b8;
+      --shadow-soft: 0 7px 20px rgba(35, 47, 77, .05);
+      --num: "DIN Alternate", "Bahnschrift", "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --sans: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 400px at 87% -10%, rgba(108, 67, 216, .085), transparent 62%),
+        radial-gradient(720px 380px at 4% 0%, rgba(53, 147, 116, .07), transparent 64%),
+        var(--page);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 22px 0 38px; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 2px 2px 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #3c4659;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(145deg, #7a55e6, #5433b7);
+      font-family: var(--num);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .back-link { color: #5d4b99; font-weight: 650; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .hero { padding: 3px 2px 22px; }
+    .eyebrow {
+      color: var(--purple);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .17em;
+    }
+    .hero h1 {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 9px 0 8px;
+      font-size: clamp(25px, 3.1vw, 35px);
+      line-height: 1.22;
+      letter-spacing: -.035em;
+    }
+    .hero-code {
+      color: #7a8497;
+      font-family: var(--num);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .hero-sub { margin: 0; color: var(--muted); font-size: 13px; }
+    .family-chip {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: var(--purple-deep);
+      background: rgba(108, 67, 216, .085);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .card {
+      border: 1px solid var(--line-soft);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      align-items: start;
+      gap: 16px;
+    }
+
+    .latest-card { padding: 21px 22px 20px; }
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(28, 42, 72, .1);
+    }
+    .panel-head h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .panel-head span { color: #8f98a9; font-family: var(--num); font-size: 11px; }
+
+    .metric-list { display: grid; gap: 10px; padding-top: 15px; }
+    .metric-row {
+      display: grid;
+      grid-template-columns: 134px minmax(60px, 1fr) 84px;
+      align-items: center;
+      gap: 10px;
+      min-height: 25px;
+    }
+    .metric-label { color: #6e788b; font-size: 12px; white-space: nowrap; }
+    .metric-bar { display: block; height: 9px; overflow: hidden; border-radius: 999px; background: #eef0f5; }
+    .metric-bar > span { display: block; height: 100%; border-radius: inherit; }
+    .metric--score .metric-bar > span { background: linear-gradient(90deg, #7141d9 0%, #aa85ed 70%, #d9c9fb 100%); }
+    .metric--valuation .metric-bar > span { background: linear-gradient(90deg, #d54a4a 0%, #e68484 70%, #f3cfcf 100%); }
+    .metric--macro .metric-bar > span { background: linear-gradient(90deg, #25875f 0%, #80bba2 70%, #c9e4d9 100%); }
+    .metric--technical .metric-bar > span { background: linear-gradient(90deg, #c27e2d 0%, #ddb075 70%, #f2dfc5 100%); }
+    .metric--overall .metric-bar > span { background: linear-gradient(90deg, #3c5db6 0%, #849ddd 70%, #c9d5f3 100%); }
+    .metric-value {
+      color: #1e293b;
+      font-family: var(--num);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .metric--score .metric-value { font-size: 19px; }
+    .metric-note { margin: 13px 0 0; color: #9099a9; font-size: 10.5px; line-height: 1.7; }
+
+    .compare-card { padding: 21px 22px 18px; }
+    .compare-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 11.5px; }
+    .compare-table th {
+      padding: 7px 5px;
+      border-bottom: 1px solid var(--line);
+      color: #8b95a6;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .compare-table th:first-child { text-align: left; }
+    .compare-table td {
+      padding: 9px 5px;
+      border-bottom: 1px solid var(--line-soft);
+      color: #586376;
+      text-align: right;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .compare-table tr:last-child td { border-bottom: 0; }
+    .compare-table td:first-child { color: #354055; text-align: left; font-weight: 600; white-space: normal; }
+    .compare-table .num { color: #2a364c; font-family: var(--num); font-size: 12.5px; font-weight: 650; }
+    .compare-table .author-value { color: #7d879a; font-family: var(--num); font-weight: 600; }
+    .delta { font-family: var(--num); font-size: 11px; font-weight: 650; }
+    .delta-up { color: #1d805f; }
+    .delta-down { color: #b65048; }
+    .delta-flat { color: #98a1b2; }
+    .compare-note { margin: 12px 0 0; color: #9099a9; font-size: 10.5px; line-height: 1.7; }
+    .anchor-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #1c7c5e;
+      background: #eaf6f0;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .section-head { margin: 27px 2px 11px; }
+    .section-head h2 { margin: 5px 0 0; font-size: 22px; letter-spacing: -.03em; }
+    .section-head p { margin: 5px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+
+    .factor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 15px; }
+    .factor-card { --factor: var(--purple); padding: 19px 19px 17px; }
+    .factor-card--valuation { --factor: var(--red); }
+    .factor-card--macro { --factor: var(--green); }
+    .factor-card--technical { --factor: var(--amber); }
+    .factor-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .factor-card-head h3 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+    .factor-card-head span { color: #8e97a8; font-size: 10px; white-space: nowrap; }
+    .factor-list { display: grid; gap: 12px; margin-top: 14px; }
+    .factor-row { display: grid; grid-template-columns: minmax(84px, 1fr) minmax(42px, 68px) 41px; align-items: center; gap: 8px; }
+    .factor-name { color: #3d485c; font-size: 11.5px; line-height: 1.35; }
+    .factor-name small { display: block; margin-top: 2px; color: #9aa2b2; font-size: 9.5px; line-height: 1.35; }
+    .factor-bar { height: 6px; overflow: hidden; border-radius: 999px; background: #eef0f5; }
+    .factor-bar span { display: block; height: 100%; border-radius: inherit; background: var(--factor); opacity: .86; }
+    .factor-pct { color: #515d71; font-family: var(--num); font-size: 11.5px; font-weight: 650; text-align: right; white-space: nowrap; }
+
+    .method {
+      margin-top: 17px;
+      padding: 20px 22px 18px;
+    }
+    .method h2 { margin: 4px 0 9px; font-size: 19px; letter-spacing: -.02em; }
+    .method ul { margin: 0; padding-left: 18px; color: #6f798c; font-size: 11.5px; line-height: 1.8; }
+    .method li + li { margin-top: 4px; }
+    .method b { color: #455064; }
+    .method a { color: #6c56ad; text-decoration: none; }
+    .method a:hover { text-decoration: underline; }
+    .sample-line { margin: 11px 0 0; color: #929bab; font-size: 10.5px; line-height: 1.7; }
+
+    .footer {
+      margin-top: 20px;
+      padding: 15px 2px 0;
+      border-top: 1px solid var(--line);
+      color: #8e97a8;
+      font-size: 10.5px;
+      line-height: 1.8;
+    }
+    .footer p { margin: 4px 0; }
+    .footer b { color: #5b6679; }
+    .footer a { color: #6c57aa; text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .factor-grid { grid-template-columns: 1fr; }
+      .factor-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+    }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 24px, 600px); padding-top: 15px; }
+      .topbar { padding-bottom: 17px; font-size: 11px; }
+      .hero { padding-bottom: 17px; }
+      .latest-card, .compare-card { padding: 17px 15px 16px; border-radius: 18px; }
+      .metric-row { grid-template-columns: 116px minmax(44px, 1fr) 70px; gap: 7px; }
+      .metric-label { font-size: 11px; }
+      .metric-value { font-size: 15px; }
+      .metric--score .metric-value { font-size: 16px; }
+      .compare-card { overflow-x: auto; }
+      .compare-table { min-width: 420px; }
+      .factor-list { grid-template-columns: 1fr; }
+      .method { padding: 17px 16px 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+  <style>
+
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .benchmark-summary { padding: 21px 22px 18px; }
+    .benchmark-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .benchmark-stat {
+      padding: 12px 13px;
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      background: rgba(247, 249, 253, .65);
+    }
+    .benchmark-stat span { display: block; color: var(--muted); font-size: 10.5px; line-height: 1.4; }
+    .benchmark-stat b {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-family: var(--num);
+      font-size: 20px;
+      line-height: 1.25;
+    }
+    .benchmark-stat small { display: block; margin-top: 2px; color: var(--faint); font-size: 10px; }
+    .benchmark-up { color: #1d805f !important; }
+    .benchmark-down { color: #b65048 !important; }
+    .benchmark-flat { color: var(--muted) !important; }
+    .benchmark-note { margin: 12px 0 0; color: #9099a9; font-size: 10.5px; line-height: 1.7; }
+    @media (max-width: 680px) {
+      .benchmark-summary { padding: 17px 15px 16px; border-radius: 18px; }
+      .benchmark-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benchmark-stat b { font-size: 18px; }
+    }
+
+  </style>
+  <style>%%DAILY_CHART_STYLE%%</style>
+</head>
+<body>
+  <div class="page">
+    <nav class="topbar" aria-label="站点导航">
+      <a class="brand" href="index.html"><span class="brand-mark">V6</span> 红利V6策略 · 复刻</a>
+      <div class="topbar-links">
+        <a class="back-link" href="compare.html">← 返回两时段对比</a>
+        <a class="back-link" href="latest.html">最新模型</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">BROAD MARKET · LOG RETURN &amp; POSITION DISCIPLINE</div>
+      <h1>%%NAME%% <span class="hero-code">%%SYMBOL%%</span><span class="family-chip">宽基参照</span></h1>
+      <p class="hero-sub">宽基日线表现 · 对数收益率曲线与仓位纪律模型 · 不参与九只红利五因子评分</p>
+    </header>
+
+    <main>
+      <section class="card benchmark-summary" aria-labelledby="benchmark-summary-title">
+        <div class="panel-head">
+          <h2 id="benchmark-summary-title">官方收盘表现</h2>
+          <span>数据日 %%OFFICIAL_DATE%% · 收盘口径</span>
+        </div>
+        <div class="benchmark-stat-grid">
+          <div class="benchmark-stat"><span>最新收盘</span><b>%%CLOSE%%</b><small>%%OFFICIAL_DATE%%</small></div>
+          <div class="benchmark-stat"><span>当日涨跌</span><b class="%%DAILY_CLASS%%">%%DAILY_RETURN%%</b><small>收盘较前收</small></div>
+          <div class="benchmark-stat"><span>近20日</span><b class="%%RETURN20_CLASS%%">%%RETURN20%%</b><small>收盘价涨跌</small></div>
+          <div class="benchmark-stat"><span>近60日</span><b class="%%RETURN60_CLASS%%">%%RETURN60%%</b><small>收盘价涨跌</small></div>
+        </div>
+        <p class="benchmark-note">官方日线收盘为统计口径；若当天 14:45 有盘中快照，只会在下方对数收益率曲线末端临时补点，17:00 收盘后换回收盘点。本页不包含红利五因子评分。</p>
+      </section>
+
+      %%LOG_RETURN_CHART%%
+      %%POSITION_MODEL%%
+
+      <section class="card method">
+        <div class="eyebrow">METHOD &amp; SCOPE</div>
+        <h2>这页怎么用</h2>
+        <ul>
+          <li>本页是中证500 / 中证1000 / 中证2000 的宽基表现参照，和九只红利指数共用同一套「对数收益率曲线 + 仓位纪律模型」页面结构。</li>
+          <li><b>对数收益率</b>：日对数收益率 = 100×ln(当日收盘 / 前一交易日收盘)，可直接跨期相加；下方曲线支持近1月 / 近3月 / 近6月 / 近1年 / 全部。</li>
+          <li><b>仓位纪律</b>：x = 当前仓位 w ÷ 基准仓位 w0；k 由近20日波动、20日最大回撤和近5/20日成交额放大估算，x1、x2 由 f(x) 求解。它只针对该宽基自身的波动，不是红利评分。</li>
+          <li>宽基三只暂无对应作者评分、五因子评分和作者固定偏移校准；因此本页不显示综合评分卡。</li>
+          <li>数据来源：中证指数有限公司日线行情；数据日 %%LATEST_DATE%%，生成于 %%GENERATED_AT%%（Asia/Shanghai）。%%FETCH_NOTE%%</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p><b>个人研究参照，不构成投资建议。</b>宽基指数仅作风格对照，不是九只红利评分模型的组成部分。</p>
+      <p><a href="compare.html">返回 14:45 / 17:00 对比</a> · <a href="latest.html">看九只红利最新模型</a> · <a href="index.html">完整对照版</a></p>
+    </footer>
+  </div>
+</body>
+</html>

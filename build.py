@@ -23,6 +23,7 @@ LIST_TEMPLATE_PATH = ROOT / "list_template.html"
 LATEST_TEMPLATE_PATH = ROOT / "latest_template.html"
 COMPARE_TEMPLATE_PATH = ROOT / "compare_template.html"
 PROXY_DETAIL_TEMPLATE_PATH = ROOT / "detail_proxy_template.html"
+BENCHMARK_DETAIL_TEMPLATE_PATH = ROOT / "benchmark_detail_template.html"
 OUTPUT_LIST = ROOT / "index.html"
 OUTPUT_LATEST = ROOT / "latest.html"
 OUTPUT_COMPARE = ROOT / "compare.html"
@@ -49,7 +50,6 @@ DAILY_CHART_JS_PATH = ROOT / "daily_chart.js"
 LOG_RETURN_CHART_JS_PATH = ROOT / "log_return_chart.js"
 POSITION_MODEL_CSS_PATH = ROOT / "position_model.css"
 POSITION_MODEL_JS_PATH = ROOT / "position_model.js"
-MARKET_BENCHMARK_CSS_PATH = ROOT / "market_benchmarks.css"
 DAILY_CHART_SERIES = (
     ("score", "综合评分", "分", "#172033"),
     ("valuation_pct", "估值面分位", "%", "#6c43d8"),
@@ -478,7 +478,6 @@ def _daily_chart_style() -> str:
         (
             DAILY_CHART_CSS_PATH.read_text(encoding="utf-8"),
             POSITION_MODEL_CSS_PATH.read_text(encoding="utf-8"),
-            MARKET_BENCHMARK_CSS_PATH.read_text(encoding="utf-8"),
         )
     )
 
@@ -499,10 +498,6 @@ def _position_model_script() -> str:
     return POSITION_MODEL_JS_PATH.read_text(encoding="utf-8").replace(
         "</script>", "<\\/script>"
     )
-
-
-def _market_benchmark_style() -> str:
-    return MARKET_BENCHMARK_CSS_PATH.read_text(encoding="utf-8")
 
 
 def _load_daily_history(code: str) -> dict[str, Any] | None:
@@ -613,9 +608,10 @@ def _log_return_chart_html(
     entry: dict[str, Any],
     listing: dict[str, Any],
     intraday_available: bool = False,
+    history_override: dict[str, Any] | None = None,
 ) -> str:
     code = str(entry["code"])
-    history = _load_daily_history(code)
+    history = history_override if history_override is not None else _load_daily_history(code)
     empty = (
         '<section class="card daily-chart-card log-return-chart-card" '
         'id="log-return-chart" aria-label="对数收益率曲线">'
@@ -660,7 +656,9 @@ def _log_return_chart_html(
         snap = _load_slot_snapshots().get("1445")
         data_date = str(snap.get("data_date") or "") if snap else ""
         if data_date == close_dates[-1]:
-            for item in snap.get("entries", []):
+            for item in list(snap.get("entries", [])) + list(
+                snap.get("benchmark_entries", [])
+            ):
                 if str(item.get("code")) != code or item.get("log_return") is None:
                     continue
                 intraday = {
@@ -1246,7 +1244,6 @@ def _replacements(
             bundle.get("capture_kind") == "intraday",
         ),
         "%%POSITION_MODEL%%": _position_model_html(board_entry),
-        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle, board_entry["code"]),
     }
     return replacements, all_match
 
@@ -1444,8 +1441,6 @@ def _list_replacements(
         "%%LATEST_NOTE_HIDDEN%%": "hidden" if author_default else "",
         "%%AUTHOR_BOARD%%": author_cards,
         "%%LATEST_BOARD%%": latest_cards,
-        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle),
-        "%%MARKET_BENCHMARK_STYLE%%": _market_benchmark_style(),
         "%%MERGED_931468%%": _merged_931468_section(bundle, config),
         "%%FAMILY_FILTERS%%": _family_filters(entries),
         "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
@@ -1492,8 +1487,6 @@ def _latest_replacements(
         "%%DETAIL_ANCHOR_DATE%%": html.escape(str(config["anchor_date"])),
         "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
         "%%LATEST_BOARD%%": latest_cards,
-        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle),
-        "%%MARKET_BENCHMARK_STYLE%%": _market_benchmark_style(),
         "%%FAMILY_FILTERS%%": _family_filters(entries),
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
@@ -1619,13 +1612,93 @@ def render_proxy_detail_html(
             bundle.get("capture_kind") == "intraday",
         ),
         "%%POSITION_MODEL%%": _position_model_html(entry),
-        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle, entry["code"]),
     }
     for key, value in replacements.items():
         template = template.replace(key, value)
     unresolved = sorted(set(re.findall(r"%%[A-Z0-9_]+%%", template)))
     if unresolved:
         raise RuntimeError(f"{entry['code']} 详情模板仍有未替换占位符: {', '.join(unresolved)}")
+    return template
+
+
+def _signed_market_pct(value: float | None) -> tuple[str, str]:
+    if value is None:
+        return "—", "benchmark-flat"
+    percent = float(value) * 100.0
+    css = (
+        "benchmark-up"
+        if percent > 0.004
+        else "benchmark-down"
+        if percent < -0.004
+        else "benchmark-flat"
+    )
+    return f"{percent:+.2f}%", css
+
+
+def render_benchmark_detail_html(
+    broad: dict[str, Any],
+    bundle: dict[str, Any],
+    config: dict[str, Any],
+) -> str:
+    template = BENCHMARK_DETAIL_TEMPLATE_PATH.read_text(encoding="utf-8")
+    official = broad.get("official") or {}
+    code = str(broad["code"])
+    name = str(broad["name"])
+    symbol = str(broad["symbol"])
+    latest_entry = {
+        "code": code,
+        "symbol": symbol,
+        "name": name,
+        "latest": {
+            "log_return": broad.get("log_return"),
+            "position_model": broad.get("position_model"),
+        },
+    }
+    chart_html = _log_return_chart_html(
+        latest_entry,
+        bundle["list"],
+        bundle.get("capture_kind") == "intraday",
+        {"points": broad.get("history") or []},
+    )
+    position_html = _position_model_html(latest_entry)
+    daily_return, daily_class = _signed_market_pct(official.get("daily_return"))
+    return20, return20_class = _signed_market_pct(official.get("return20"))
+    return60, return60_class = _signed_market_pct(official.get("return60"))
+    latest_date = str(bundle["list"]["latest_date"])
+    official_date = str(official.get("date") or latest_date)
+    close = (
+        f"{float(official['close']):,.2f}"
+        if official.get("close") is not None
+        else "—"
+    )
+    replacements = {
+        "%%PAGE_TITLE%%": html.escape(
+            f"{name} {symbol} · 对数收益率与仓位纪律 · 宽基参照"
+        ),
+        "%%NAME%%": html.escape(name),
+        "%%SYMBOL%%": html.escape(symbol),
+        "%%LATEST_DATE%%": html.escape(latest_date),
+        "%%OFFICIAL_DATE%%": html.escape(official_date),
+        "%%CLOSE%%": html.escape(close),
+        "%%DAILY_RETURN%%": html.escape(daily_return),
+        "%%DAILY_CLASS%%": daily_class,
+        "%%RETURN20%%": html.escape(return20),
+        "%%RETURN20_CLASS%%": return20_class,
+        "%%RETURN60%%": html.escape(return60),
+        "%%RETURN60_CLASS%%": return60_class,
+        "%%LOG_RETURN_CHART%%": chart_html,
+        "%%POSITION_MODEL%%": position_html,
+        "%%DAILY_CHART_STYLE%%": _daily_chart_style(),
+        "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
+        "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
+    }
+    for key, value in replacements.items():
+        template = template.replace(key, value)
+    unresolved = sorted(set(re.findall(r"%%[A-Z0-9_]+%%", template)))
+    if unresolved:
+        raise RuntimeError(
+            f"{code} 宽基详情模板仍有未替换占位符: {', '.join(unresolved)}"
+        )
     return template
 
 
@@ -1765,6 +1838,15 @@ def _slot_snapshot_payload(
         "capture_time": capture_time,
         "pe_estimated": bool(kind == "intraday" and intraday.get("pe_estimated")),
         "entries": entries,
+        "benchmark_entries": [
+            {
+                "code": str(item.get("code", "")),
+                "symbol": str(item.get("symbol", "")),
+                "name": str(item.get("name", "")),
+                "log_return": item.get("log_return"),
+            }
+            for item in bundle.get("broad_indices", [])
+        ],
     }
 
 
@@ -1946,7 +2028,10 @@ def _delta_cell(value: float, suffix: str = "") -> str:
     return f'<td class="num {cls}">{sign}{value:.2f}{suffix}</td>'
 
 
-def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
+def _compare_table_html(
+    active: dict[str, dict[str, Any]],
+    broad_indices: list[dict[str, Any]] | None = None,
+) -> str:
     slots = [slot for slot in SLOT_ORDER if slot in active]
     if not slots:
         return '<div class="empty-compare">还没有可对比的数据。</div>'
@@ -1963,7 +2048,16 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
         }
         for slot in slots
     }
+    broad_indices = broad_indices or []
+    benchmark_by_slot = {
+        slot: {
+            str(item.get("code")): item
+            for item in active[slot].get("benchmark_entries", [])
+        }
+        for slot in slots
+    }
     both = len(slots) == 2
+    table_columns = 1 + 6 * len(slots) + (3 if both else 0)
     groups = []
     for slot in slots:
         snap = active[slot]
@@ -2051,6 +2145,55 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
             '<small class="curve-link">看17:00曲线 →</small>'
             f"</a></td>{''.join(cells)}</tr>"
         )
+    if broad_indices:
+        body_rows.append(
+            f'<tr class="compare-divider"><td colspan="{table_columns}">'
+            "宽基参照 · 只含对数收益率，不含红利五因子评分；点击指数查看对数收益率曲线与仓位纪律模型"
+            "</td></tr>"
+        )
+        for broad in broad_indices:
+            code = str(broad.get("code", ""))
+            cells = []
+            for slot in slots:
+                value = benchmark_by_slot.get(slot, {}).get(code) or {}
+                log_return = value.get("log_return")
+                cells.append(
+                    '<td class="num compare-na" colspan="5">—</td>'
+                )
+                if log_return is None:
+                    cells.append('<td class="num compare-na">—</td>')
+                else:
+                    cells.append(
+                        f'<td class="num">{float(log_return) * 100:+.2f}%</td>'
+                    )
+            if both:
+                old = benchmark_by_slot.get("1445", {}).get(code) or {}
+                new = benchmark_by_slot.get("1700", {}).get(code) or {}
+                old_value = old.get("log_return")
+                new_value = new.get("log_return")
+                cells.append(
+                    '<td class="num compare-na" colspan="2">—</td>'
+                )
+                if old_value is None or new_value is None:
+                    cells.append('<td class="num compare-na">—</td>')
+                else:
+                    cells.append(
+                        _delta_cell(
+                            (float(new_value) - float(old_value)) * 100.0,
+                            " pp",
+                        )
+                    )
+            name = html.escape(str(broad.get("name", code)))
+            symbol = html.escape(str(broad.get("symbol", "")))
+            href = f"detail-{code}.html#log-return-chart"
+            body_rows.append(
+                '<tr><td class="index-cell index-cell--benchmark">'
+                f'<a class="index-link" href="{html.escape(href, quote=True)}" '
+                f'title="查看{name}的对数收益率曲线与仓位纪律模型">'
+                f"<b>{name}</b><span>{symbol} · 宽基</span>"
+                '<small class="curve-link">看对数收益率/仓位 →</small>'
+                f"</a></td>{''.join(cells)}</tr>"
+            )
     columns = len(slots) + 1 + (1 if both else 0)
     mobile_cards = []
     for item in rows:
@@ -2126,10 +2269,77 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
             f'<div class="m-cmp-grid m-cmp-grid--{columns}">{"".join(cells)}</div>'
             "</article>"
         )
+    if broad_indices:
+        mobile_cards.append(
+            '<div class="m-compare-divider">'
+            "宽基参照 · 只含对数收益率，不含红利五因子评分"
+            "</div>"
+        )
+        for broad in broad_indices:
+            code = str(broad.get("code", ""))
+            cells = ['<div class="m-cell m-head">指标</div>']
+            for slot in slots:
+                cells.append(
+                    f'<div class="m-cell m-head m-h{slot}">'
+                    f"{html.escape(SLOT_TIMES[slot])}</div>"
+                )
+            if both:
+                cells.append(
+                    '<div class="m-cell m-head m-delta-head">变化</div>'
+                )
+            for label, field, _is_pct in (
+                ("综合分", "score", False),
+                ("综合分位", "overall_pct", True),
+                ("估值分位", "valuation_pct", True),
+                ("宏观分位", "macro_pct", True),
+                ("技术分位", "technical_pct", True),
+                ("对数收益率", "log_return", True),
+            ):
+                cells.append(f'<div class="m-cell m-label">{label}</div>')
+                values: dict[str, float] = {}
+                for slot in slots:
+                    value_item = benchmark_by_slot.get(slot, {}).get(code) or {}
+                    raw_value = value_item.get("log_return")
+                    if field == "log_return" and raw_value is not None:
+                        value = float(raw_value)
+                        values[slot] = value
+                        cells.append(
+                            f'<div class="m-cell m-val">{value * 100:+.2f}%</div>'
+                        )
+                    else:
+                        cells.append('<div class="m-cell m-val">—</div>')
+                if both:
+                    if field == "log_return" and len(values) == 2:
+                        delta = (values["1700"] - values["1445"]) * 100.0
+                        if abs(delta) < 0.005:
+                            delta_class, sign = "delta-zero", ""
+                        elif delta > 0:
+                            delta_class, sign = "delta-up", "+"
+                        else:
+                            delta_class, sign = "delta-down", ""
+                        cells.append(
+                            f'<div class="m-cell m-val {delta_class}">'
+                            f"{sign}{delta:.2f} pp</div>"
+                        )
+                    else:
+                        cells.append('<div class="m-cell m-val">—</div>')
+            href = f"detail-{code}.html#log-return-chart"
+            mobile_cards.append(
+                '<article class="m-cmp-card m-cmp-card--benchmark">'
+                '<div class="m-cmp-head">'
+                f'<a class="m-cmp-link" href="{html.escape(href, quote=True)}" '
+                f'title="查看{html.escape(str(broad.get("name", "")), quote=True)}的对数收益率曲线与仓位纪律模型">'
+                f'<b>{html.escape(str(broad.get("name", "")))}</b>'
+                f"<span>{html.escape(str(broad.get('symbol', '')))} · 宽基</span>"
+                '<small class="curve-link">看对数收益率/仓位 →</small>'
+                "</a></div>"
+                f'<div class="m-cmp-grid m-cmp-grid--{columns}">{"".join(cells)}</div>'
+                "</article>"
+            )
     return (
         '<div class="desktop-compare">'
         '<div class="table-wrap">'
-        f'<table class="compare-table" aria-label="{SLOT_TIMES["1445"]} 与 {SLOT_TIMES["1700"]} 九只指数对比">'
+        f'<table class="compare-table" aria-label="{SLOT_TIMES["1445"]} 与 {SLOT_TIMES["1700"]} 九只红利指数与三只宽基参照对比">'
         "<thead>"
         '<tr><th rowspan="2" class="col-index">指数</th>'
         f"{''.join(groups)}{delta_head}</tr>"
@@ -2139,6 +2349,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
         "</table></div>"
         f'<div class="table-foot">综合分变化 = {SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}；综合分位变化单位为百分点（pp）。'
         " 对数收益率 = 100×ln(指数/前一交易日收盘)，14:45 用盘中价、17:00 用收盘价；其变化单位为百分点（pp），等于下午时段的对数收益率。"
+        "宽基三只只展示对数收益率，没有红利五因子评分；点击名称可查看各自的对数收益率曲线和仓位纪律模型。"
         "只有同一天两个时段都有快照时才显示两列和变化。</div>"
         "</div>"
         f'<div class="mobile-compare">{"".join(mobile_cards)}</div>'
@@ -2155,7 +2366,7 @@ def render_compare_html(
     compare_date, active = _compare_context(snapshots)
     template = COMPARE_TEMPLATE_PATH.read_text(encoding="utf-8")
     replacements = {
-        "%%PAGE_TITLE%%": "14:45 盘中 / 17:00 收盘对比 · 红利V6九指数最新模型",
+        "%%PAGE_TITLE%%": "14:45 盘中 / 17:00 收盘对比 · 九只红利 + 三只宽基",
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%COMPARE_DATE%%": html.escape(compare_date or "—"),
         "%%LATEST_ANCHOR_DATE%%": html.escape(
@@ -2167,9 +2378,9 @@ def render_compare_html(
         "%%DAMPING_TEXT%%": f"{float(bundle['list']['damping']):g}",
         "%%COMPARE_NOTICES%%": _compare_notices_html(active),
         "%%SLOT_SUMMARY%%": _slot_summary_html(snapshots, active),
-        "%%COMPARE_TABLE%%": _compare_table_html(active),
-        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle),
-        "%%MARKET_BENCHMARK_STYLE%%": _market_benchmark_style(),
+        "%%COMPARE_TABLE%%": _compare_table_html(
+            active, bundle.get("broad_indices") or []
+        ),
         "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
         "%%RATING_STYLE%%": _rating_style_html(),
         "%%RATING_LEGEND%%": _rating_legend_html(),
@@ -2252,6 +2463,12 @@ def main() -> int:
             for entry in bundle["list"]["entries"]
             if not entry["use_detail"]
         }
+        benchmark_pages = {
+            f"detail-{broad['code']}.html": render_benchmark_detail_html(
+                broad, bundle, config
+            )
+            for broad in bundle.get("broad_indices", [])
+        }
         if args.init_slots:
             for slot in SLOT_ORDER:
                 _write_slot_snapshot(bundle, slot, init=True)
@@ -2299,6 +2516,8 @@ def main() -> int:
     OUTPUT_DETAIL_931468.write_text(detail_page, encoding="utf-8")
     for name, page in proxy_pages.items():
         (ROOT / name).write_text(page, encoding="utf-8")
+    for name, page in benchmark_pages.items():
+        (ROOT / name).write_text(page, encoding="utf-8")
     OUTPUT_REPORT.write_text(build_report(bundle, config), encoding="utf-8")
     _sync_site(
         {
@@ -2307,6 +2526,7 @@ def main() -> int:
             "compare.html": compare_page,
             "detail-931468.html": detail_page,
             **proxy_pages,
+            **benchmark_pages,
         }
     )
     snapshot = {
@@ -2351,7 +2571,7 @@ def main() -> int:
         f"{OUTPUT_COMPARE.name} ({OUTPUT_COMPARE.stat().st_size} bytes), "
         f"{OUTPUT_DETAIL_931468.name} ({OUTPUT_DETAIL_931468.stat().st_size} bytes), "
         f"{len(proxy_pages)} 个单指数详情, {OUTPUT_REPORT.name}, "
-        f"{SITE_DIR.name}/ 发布目录"
+        f"{len(benchmark_pages)} 个宽基详情, {SITE_DIR.name}/ 发布目录"
     )
     listing = bundle["list"]
     print(

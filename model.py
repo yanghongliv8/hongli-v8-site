@@ -57,6 +57,9 @@ INTRADAY_SECIDS = {
     "000015": "1.000015",
     "000922": "1.000922",
     "000300": "1.000300",
+    "000852": "1.000852",
+    "000905": "1.000905",
+    "932000": "2.932000",
     "930955": "2.930955",
     "931446": "2.931446",
     "931468": "2.931468",
@@ -544,15 +547,26 @@ def apply_intraday_snapshot(
     benchmark = str((config.get("benchmark") or {}).get("code") or "000300")
     if benchmark not in codes:
         codes.append(benchmark)
+    reference_codes: list[str] = []
+    for meta in config.get("market_benchmarks", []):
+        code = str(meta.get("code", ""))
+        if code and code not in codes and code not in reference_codes:
+            reference_codes.append(code)
     missing_mapping = [code for code in codes if code not in INTRADAY_SECIDS]
     if missing_mapping:
         return _intraday_unavailable(
             f"没有盘中行情代码映射：{', '.join(missing_mapping)}", target_time
         )
+    reference_codes = [
+        code for code in reference_codes if code in INTRADAY_SECIDS
+    ]
 
     jobs: dict[str, str] = {
         f"index_{code}": INTRADAY_SECIDS[code] for code in codes
     }
+    jobs.update(
+        {f"index_{code}": INTRADAY_SECIDS[code] for code in reference_codes}
+    )
     jobs.update(INTRADAY_KLINE_SECIDS)
 
     def fetch_one(
@@ -571,7 +585,7 @@ def apply_intraday_snapshot(
         return key, None, str(last_error)[:180]
 
     closes: dict[str, tuple[float, str]] = {}
-    errors: list[str] = []
+    errors: list[tuple[str, str]] = []
     failed_jobs: list[tuple[str, str]] = []
     with ThreadPoolExecutor(max_workers=2) as executor:
         for key, result, error in executor.map(fetch_one, jobs.items()):
@@ -593,13 +607,18 @@ def apply_intraday_snapshot(
             except Exception as exc:  # noqa: BLE001 - surfaced in the build log
                 last_error = str(exc)[:180]
         if last_error is not None:
-            errors.append(f"{key}: {last_error}")
-    if errors:
+            errors.append((key, last_error))
+    reference_keys = {f"index_{code}" for code in reference_codes}
+    core_errors = [(key, error) for key, error in errors if key not in reference_keys]
+    if core_errors:
         return _intraday_unavailable(
-            "当日分钟行情不完整：" + "；".join(errors[:3]), target_time
+            "当日分钟行情不完整："
+            + "；".join(f"{key}: {error}" for key, error in core_errors[:3]),
+            target_time,
         )
 
     index_plans: list[dict[str, Any]] = []
+    reference_plans: list[dict[str, Any]] = []
     for code in codes:
         index_key = f"index_{code}"
         pe_key = f"pe_{code}"
@@ -632,6 +651,30 @@ def apply_intraday_snapshot(
                 "minute_time": minute_time,
                 "prev_close": prev_close,
                 "prev_pe": prev_pe,
+            }
+        )
+
+    for code in reference_codes:
+        index_key = f"index_{code}"
+        if index_key not in closes:
+            continue
+        try:
+            index_payload = raw[index_key].get("data")
+            if not isinstance(index_payload, list):
+                continue
+            index_before = _rows_before_day(index_payload, day_compact)
+            price, minute_time = closes[index_key]
+            if not math.isfinite(price) or price <= 0:
+                continue
+        except Exception:
+            continue
+        reference_plans.append(
+            {
+                "code": code,
+                "index_key": index_key,
+                "index_before": index_before,
+                "price": price,
+                "minute_time": minute_time,
             }
         )
 
@@ -678,6 +721,17 @@ def apply_intraday_snapshot(
                 "intraday": True,
             }
         ]
+    for plan in reference_plans:
+        raw[plan["index_key"]]["data"] = plan["index_before"] + [
+            {
+                "tradeDate": day_compact,
+                "close": plan["price"],
+                "open": plan["price"],
+                "high": plan["price"],
+                "low": plan["price"],
+                "intraday": True,
+            }
+        ]
     for key, lines in kline_plans:
         raw[key]["data"]["klines"] = lines
 
@@ -690,6 +744,9 @@ def apply_intraday_snapshot(
         "valuation_source": "中证日频PE（上一交易日）按盘中涨跌估算",
         "minute_times": {
             plan["code"]: plan["minute_time"] for plan in index_plans
+        },
+        "reference_minute_times": {
+            plan["code"]: plan["minute_time"] for plan in reference_plans
         },
         "estimated_pe": {
             plan["code"]: round(plan["estimated_pe"], 4) for plan in index_plans
@@ -827,14 +884,20 @@ def _log_return_on(panel: pd.DataFrame, ref_date: Any) -> float:
 
 
 def _position_rows_from_index(
-    raw: dict[str, dict[str, Any]], code: str, cutoff: str
+    raw: dict[str, dict[str, Any]],
+    code: str,
+    cutoff: str,
+    *,
+    include_intraday: bool = False,
 ) -> list[tuple[str, float, float | None]]:
     payload = raw.get(f"index_{code}", {}).get("data")
     rows: list[tuple[str, float, float | None]] = []
     if not isinstance(payload, list):
         return rows
     for item in payload:
-        if not isinstance(item, dict) or item.get("intraday"):
+        if not isinstance(item, dict) or (
+            item.get("intraday") and not include_intraday
+        ):
             continue
         date_text = str(item.get("tradeDate", ""))
         if len(date_text) != 8 or not date_text.isdigit():
@@ -1117,6 +1180,78 @@ def market_performance_snapshot(
         "benchmarks": benchmark_rows,
         "performance": performance,
     }
+
+
+def _log_return_history_from_rows(
+    rows: list[tuple[str, float, float | None]],
+) -> list[dict[str, Any]]:
+    points: list[dict[str, Any]] = []
+    previous: float | None = None
+    for day, close, _amount in rows:
+        if previous is not None and previous > 0 and close > 0:
+            points.append(
+                {
+                    "date": day,
+                    "log_return": round(math.log(close / previous) * 100.0, 4),
+                }
+            )
+        previous = close
+    return points
+
+
+def _latest_log_return_including_intraday(
+    raw: dict[str, dict[str, Any]], code: str
+) -> float | None:
+    rows = _position_rows_from_index(raw, code, "", include_intraday=True)
+    if len(rows) < 2:
+        return None
+    previous = rows[-2][1]
+    current = rows[-1][1]
+    if previous <= 0 or current <= 0:
+        return None
+    return math.log(current / previous)
+
+
+def market_benchmark_details(
+    raw: dict[str, dict[str, Any]], config: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Per-page data for the three broad market reference indices.
+
+    Returns official-close summary metrics, a full official daily log-return
+    series for the chart, the current (possibly intraday) log return for the
+    compare page/time-slot marker, and the same position-discipline model used
+    by the nine dividend indices.  These indices intentionally have no
+    five-factor dividend score.
+    """
+    details: list[dict[str, Any]] = []
+    for meta in config.get("market_benchmarks", []):
+        code = str(meta.get("code", ""))
+        if not code:
+            continue
+        official_rows = _position_rows_from_index(raw, code, "")
+        if len(official_rows) < 2:
+            continue
+        closes = [row[1] for row in official_rows]
+        position = position_model_for(raw, code, config)
+        history = _log_return_history_from_rows(official_rows)
+        details.append(
+            {
+                "code": code,
+                "symbol": str(meta.get("symbol", "")),
+                "name": str(meta.get("name", code)),
+                "official": {
+                    "date": official_rows[-1][0],
+                    "close": closes[-1],
+                    "daily_return": _period_return(closes, 1),
+                    "return20": _period_return(closes, 20),
+                    "return60": _period_return(closes, 60),
+                },
+                "log_return": _latest_log_return_including_intraday(raw, code),
+                "history": history,
+                "position_model": position,
+            }
+        )
+    return details
 
 
 def _feature_frame(
@@ -1953,11 +2088,13 @@ def prepare_model(
     anchor = build_snapshot(panel, anchor_date, config, calibration)
     listing = build_list(raw, config, calibration)
     market_performance = market_performance_snapshot(raw, config)
+    broad_indices = market_benchmark_details(raw, config)
     return {
         "latest": latest,
         "anchor": anchor,
         "list": listing,
         "market_performance": market_performance,
+        "broad_indices": broad_indices,
         "calibration": calibration,
         "fetch": fetch_info,
         "panel_start": panel.index[0].date().isoformat(),
