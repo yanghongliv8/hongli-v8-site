@@ -105,7 +105,7 @@ def _csi_index_url(code: str) -> str:
 
 
 def sources_for(config: dict[str, Any]) -> list[Source]:
-    """All CSI index/PE sources plus the two Eastmoney macro proxies."""
+    """All CSI index/PE sources plus the Eastmoney macro proxies and 515100 ETF."""
     codes: list[str] = []
     for item in config.get("list_indices", []):
         code = str(item["code"])
@@ -133,6 +133,20 @@ def sources_for(config: dict[str, Any]) -> list[Source]:
                 _csi_pe_url(code),
                 "https://www.csindex.com.cn/",
                 "csi_pe",
+            )
+        )
+    for item in config.get("market_benchmarks", []):
+        code = str((item or {}).get("code") or "")
+        if not code or code in codes:
+            continue
+        codes.append(code)
+        specifications.append(
+            Source(
+                f"index_{code}",
+                f"csi_{code}_index.json",
+                _csi_index_url(code),
+                "https://www.csindex.com.cn/",
+                "csi_index",
             )
         )
     specifications.extend(
@@ -1027,6 +1041,84 @@ def position_model_for(
     }
 
 
+def _period_return(closes: list[float], periods: int) -> float | None:
+    if periods <= 0 or len(closes) <= periods:
+        return None
+    previous = closes[-1 - periods]
+    if previous <= 0:
+        return None
+    return closes[-1] / previous - 1.0
+
+
+def _market_performance_row(
+    raw: dict[str, dict[str, Any]],
+    code: str,
+    name: str,
+    symbol: str,
+    cutoff: str | None,
+) -> dict[str, Any] | None:
+    rows = _position_rows_from_index(raw, code, cutoff or "")
+    if not rows:
+        return None
+    closes = [row[1] for row in rows]
+    return {
+        "code": code,
+        "name": name,
+        "symbol": symbol,
+        "date": rows[-1][0],
+        "close": closes[-1],
+        "daily_return": _period_return(closes, 1),
+        "return20": _period_return(closes, 20),
+        "return60": _period_return(closes, 60),
+    }
+
+
+def market_performance_snapshot(
+    raw: dict[str, dict[str, Any]], config: dict[str, Any]
+) -> dict[str, Any]:
+    """Official-close performance for the nine dividends and three market benchmarks.
+
+    The common cutoff is the earliest latest-official day among the included
+    series, so every row in the panel is compared on the same date.  Only
+    completed daily bars are used; intraday synthetic rows are ignored.
+    """
+    list_indices = list(config.get("list_indices", []))
+    benchmarks = list(config.get("market_benchmarks", []))
+    metas = [
+        {
+            "code": str(item.get("code", "")),
+            "name": str(item.get("name", item.get("code", ""))),
+            "symbol": str(item.get("symbol", "")),
+        }
+        for item in list_indices + benchmarks
+        if str(item.get("code", ""))
+    ]
+    dates: list[str] = []
+    for meta in metas:
+        rows = _position_rows_from_index(raw, meta["code"], "")
+        if rows:
+            dates.append(rows[-1][0])
+    cutoff = min(dates) if dates else None
+    performance: dict[str, dict[str, Any]] = {}
+    for meta in metas:
+        row = _market_performance_row(
+            raw, meta["code"], meta["name"], meta["symbol"], cutoff
+        )
+        if row is not None:
+            performance[meta["code"]] = row
+    benchmark_codes = {str(item.get("code", "")) for item in benchmarks}
+    benchmark_rows = [
+        performance[meta["code"]]
+        for meta in metas
+        if meta["code"] in benchmark_codes and meta["code"] in performance
+    ]
+    return {
+        "date": cutoff,
+        "benchmarks": benchmark_rows,
+        "performance": performance,
+    }
+
+
 def _feature_frame(
     panel: pd.DataFrame,
     ref_date: pd.Timestamp,
@@ -1860,10 +1952,12 @@ def prepare_model(
     latest = build_snapshot(panel, latest_date, config, calibration)
     anchor = build_snapshot(panel, anchor_date, config, calibration)
     listing = build_list(raw, config, calibration)
+    market_performance = market_performance_snapshot(raw, config)
     return {
         "latest": latest,
         "anchor": anchor,
         "list": listing,
+        "market_performance": market_performance,
         "calibration": calibration,
         "fetch": fetch_info,
         "panel_start": panel.index[0].date().isoformat(),

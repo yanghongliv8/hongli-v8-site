@@ -49,6 +49,7 @@ DAILY_CHART_JS_PATH = ROOT / "daily_chart.js"
 LOG_RETURN_CHART_JS_PATH = ROOT / "log_return_chart.js"
 POSITION_MODEL_CSS_PATH = ROOT / "position_model.css"
 POSITION_MODEL_JS_PATH = ROOT / "position_model.js"
+MARKET_BENCHMARK_CSS_PATH = ROOT / "market_benchmarks.css"
 DAILY_CHART_SERIES = (
     ("score", "综合评分", "分", "#172033"),
     ("valuation_pct", "估值面分位", "%", "#6c43d8"),
@@ -477,6 +478,7 @@ def _daily_chart_style() -> str:
         (
             DAILY_CHART_CSS_PATH.read_text(encoding="utf-8"),
             POSITION_MODEL_CSS_PATH.read_text(encoding="utf-8"),
+            MARKET_BENCHMARK_CSS_PATH.read_text(encoding="utf-8"),
         )
     )
 
@@ -497,6 +499,10 @@ def _position_model_script() -> str:
     return POSITION_MODEL_JS_PATH.read_text(encoding="utf-8").replace(
         "</script>", "<\\/script>"
     )
+
+
+def _market_benchmark_style() -> str:
+    return MARKET_BENCHMARK_CSS_PATH.read_text(encoding="utf-8")
 
 
 def _load_daily_history(code: str) -> dict[str, Any] | None:
@@ -983,6 +989,115 @@ def _position_model_html(entry: dict[str, Any]) -> str:
     """
 
 
+def _market_change_cell(value: float | None) -> str:
+    if value is None:
+        return '<td class="market-return--flat">—</td>'
+    percent = float(value) * 100.0
+    css = (
+        "market-return--up"
+        if percent > 0.004
+        else "market-return--down"
+        if percent < -0.004
+        else "market-return--flat"
+    )
+    return f'<td class="{css}">{percent:+.2f}%</td>'
+
+
+def _market_relative_cell(value: float | None) -> str:
+    if value is None:
+        return '<td class="market-return--flat">—</td>'
+    points = float(value) * 100.0
+    css = (
+        "market-return--up"
+        if points > 0.004
+        else "market-return--down"
+        if points < -0.004
+        else "market-return--flat"
+    )
+    return f'<td class="{css}">{points:+.2f}pp</td>'
+
+
+def _market_close_cell(value: float | None) -> str:
+    if value is None:
+        return '<td class="market-return--flat">—</td>'
+    return f'<td>{float(value):,.2f}</td>'
+
+
+def _market_benchmarks_html(
+    bundle: dict[str, Any],
+    current_code: str | None = None,
+) -> str:
+    snapshot = bundle.get("market_performance") or {}
+    benchmarks = snapshot.get("benchmarks") or []
+    if not benchmarks:
+        return ""
+    performance = snapshot.get("performance") or {}
+    current = performance.get(current_code) if current_code else None
+    current_return20 = current.get("return20") if current else None
+    data_date = html.escape(str(snapshot.get("date") or ""))
+    rows = []
+    if current:
+        name = html.escape(str(current.get("name", current_code or "")))
+        symbol = html.escape(str(current.get("symbol", "")))
+        rows.append(
+            '<tr class="is-current">'
+            f'<td><div class="market-benchmarks-name"><b>{name}</b>'
+            f'<small>{symbol}</small><span class="market-benchmarks-tag">本页</span></div></td>'
+            f"{_market_close_cell(current.get('close'))}"
+            f"{_market_change_cell(current.get('daily_return'))}"
+            f"{_market_change_cell(current.get('return20'))}"
+            f"{_market_change_cell(current.get('return60'))}"
+            '<td class="market-return--flat">—</td>'
+            "</tr>"
+        )
+    for item in benchmarks:
+        name = html.escape(str(item.get("name", item.get("code", ""))))
+        symbol = html.escape(str(item.get("symbol", "")))
+        relative = (
+            float(item["return20"]) - float(current_return20)
+            if item.get("return20") is not None and current_return20 is not None
+            else None
+        )
+        rows.append(
+            "<tr>"
+            f'<td><div class="market-benchmarks-name"><b>{name}</b><small>{symbol}</small></div></td>'
+            f"{_market_close_cell(item.get('close'))}"
+            f"{_market_change_cell(item.get('daily_return'))}"
+            f"{_market_change_cell(item.get('return20'))}"
+            f"{_market_change_cell(item.get('return60'))}"
+            f"{_market_relative_cell(relative)}"
+            "</tr>"
+        )
+    if not rows:
+        return ""
+    relative_head = (
+        "<th>20日相对本页</th>" if current else ""
+    )
+    return f"""
+      <section class="market-benchmarks-card" id="market-benchmarks" aria-labelledby="market-benchmarks-title">
+        <div class="market-benchmarks-head">
+          <div>
+            <span class="market-benchmarks-kicker">BROAD MARKET · 收盘表现</span>
+            <h2 id="market-benchmarks-title">宽基表现参照</h2>
+            <p class="market-benchmarks-sub">中证500 / 中证1000 / 中证2000 的官方日线收盘表现，用来对照红利风格；不参与九只红利的五因子评分，也不改变模型的评分或仓位结论。</p>
+          </div>
+          <div class="market-benchmarks-date">官方收盘口径<br>数据日 <b>{data_date}</b></div>
+        </div>
+        <div class="market-benchmarks-wrap">
+          <table class="market-benchmarks-table" aria-label="中证500、中证1000、中证2000 宽基表现参照">
+            <thead>
+              <tr><th>指数</th><th>收盘</th><th>当日涨跌</th><th>近20日</th><th>近60日</th>{relative_head}</tr>
+            </thead>
+            <tbody>
+              {''.join(rows)}
+            </tbody>
+          </table>
+        </div>
+        <p class="market-benchmarks-foot">涨跌幅按官方日线收盘价计算；这里只做市场风格参照，不进入九只红利的五因子评分。中证500、中证1000、中证2000 暂不提供同款评分卡。</p>
+      </section>
+    """
+
+
 def _daily_history_point_from_entry(
     entry: dict[str, Any], latest_date: str
 ) -> dict[str, Any]:
@@ -1131,6 +1246,7 @@ def _replacements(
             bundle.get("capture_kind") == "intraday",
         ),
         "%%POSITION_MODEL%%": _position_model_html(board_entry),
+        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle, board_entry["code"]),
     }
     return replacements, all_match
 
@@ -1328,6 +1444,8 @@ def _list_replacements(
         "%%LATEST_NOTE_HIDDEN%%": "hidden" if author_default else "",
         "%%AUTHOR_BOARD%%": author_cards,
         "%%LATEST_BOARD%%": latest_cards,
+        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle),
+        "%%MARKET_BENCHMARK_STYLE%%": _market_benchmark_style(),
         "%%MERGED_931468%%": _merged_931468_section(bundle, config),
         "%%FAMILY_FILTERS%%": _family_filters(entries),
         "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
@@ -1374,6 +1492,8 @@ def _latest_replacements(
         "%%DETAIL_ANCHOR_DATE%%": html.escape(str(config["anchor_date"])),
         "%%DAMPING_TEXT%%": f"{float(listing['damping']):g}",
         "%%LATEST_BOARD%%": latest_cards,
+        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle),
+        "%%MARKET_BENCHMARK_STYLE%%": _market_benchmark_style(),
         "%%FAMILY_FILTERS%%": _family_filters(entries),
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
@@ -1499,6 +1619,7 @@ def render_proxy_detail_html(
             bundle.get("capture_kind") == "intraday",
         ),
         "%%POSITION_MODEL%%": _position_model_html(entry),
+        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle, entry["code"]),
     }
     for key, value in replacements.items():
         template = template.replace(key, value)
@@ -2047,6 +2168,8 @@ def render_compare_html(
         "%%COMPARE_NOTICES%%": _compare_notices_html(active),
         "%%SLOT_SUMMARY%%": _slot_summary_html(snapshots, active),
         "%%COMPARE_TABLE%%": _compare_table_html(active),
+        "%%MARKET_BENCHMARKS%%": _market_benchmarks_html(bundle),
+        "%%MARKET_BENCHMARK_STYLE%%": _market_benchmark_style(),
         "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),
         "%%RATING_STYLE%%": _rating_style_html(),
         "%%RATING_LEGEND%%": _rating_legend_html(),

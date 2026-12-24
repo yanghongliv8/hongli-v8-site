@@ -44,6 +44,23 @@
     "symbol": "000300.SH",
     "name": "沪深300"
   },
+  "market_benchmarks": [
+    {
+      "code": "000905",
+      "symbol": "000905.SH",
+      "name": "中证500"
+    },
+    {
+      "code": "000852",
+      "symbol": "000852.SH",
+      "name": "中证1000"
+    },
+    {
+      "code": "932000",
+      "symbol": "932000.CSI",
+      "name": "中证2000"
+    }
+  ],
   "list_indices": [
     {
       "code": "932315",

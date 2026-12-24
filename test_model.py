@@ -147,7 +147,7 @@ class AnchorTests(unittest.TestCase):
         self.assertRegex(listing["latest_date"], r"^\d{4}-\d{2}-\d{2}$")
         self.assertGreaterEqual(listing["latest_date"], "2026-12-16")
         self.assertEqual(len(listing["entries"]), 9)
-        self.assertEqual(len(model.sources_for(self.config)), 23)
+        self.assertEqual(len(model.sources_for(self.config)), 26)
         order = [
             entry["code"] for entry in build._sorted_entries(listing["entries"], "author")
         ]
@@ -217,7 +217,9 @@ class AnchorTests(unittest.TestCase):
             self.assertIn('id="position-model-data"', page)
             self.assertIn('id="position-w"', page)
             self.assertIn('id="position-help"', page)
+            self.assertIn('id="market-benchmarks"', page)
             self.assertIn("仓位纪律模型", page)
+            self.assertIn("宽基表现参照", page)
             self.assertIn("满仓填", page)
             self.assertIn("x1 不会等于 1", page)
             self.assertIn("止盈线", page)
@@ -402,6 +404,43 @@ class AnchorTests(unittest.TestCase):
         position = entry["latest"]["position_model"]
         self.assertIn("515100", position["source"])
         self.assertEqual(position["date"], self.bundle["list"]["latest_date"])
+
+    def test_market_benchmark_performance_and_pages(self):
+        market = self.bundle["market_performance"]
+        self.assertEqual(
+            [item["code"] for item in market["benchmarks"]],
+            ["000905", "000852", "932000"],
+        )
+        self.assertIn("930955", market["performance"])
+        self.assertEqual(market["date"], self.bundle["list"]["latest_date"])
+        for item in market["benchmarks"]:
+            self.assertIsNotNone(item["daily_return"])
+            self.assertIsNotNone(item["return20"])
+            self.assertIsNotNone(item["return60"])
+            self.assertGreater(item["close"], 0)
+
+        latest_page = build.render_latest_html(self.bundle, self.config)
+        self.assertIn('id="market-benchmarks"', latest_page)
+        self.assertIn("宽基表现参照", latest_page)
+        list_page = build.render_list_html(self.bundle, self.config)
+        self.assertIn('id="market-benchmarks"', list_page)
+        self.assertIn("宽基表现参照", list_page)
+        snap1445 = build._slot_snapshot_payload(self.bundle, "1445")
+        snap1700 = build._slot_snapshot_payload(self.bundle, "1700")
+        compare_page = build.render_compare_html(
+            self.bundle,
+            self.config,
+            snapshots={"1445": snap1445, "1700": snap1700},
+        )
+        self.assertIn('id="market-benchmarks"', compare_page)
+        self.assertIn("宽基表现参照", compare_page)
+        for name in ("中证500", "中证1000", "中证2000"):
+            self.assertIn(name, latest_page)
+
+        page, _ = build.render_detail_html(self.bundle, self.config)
+        self.assertIn('id="market-benchmarks"', page)
+        self.assertIn("20日相对本页", page)
+        self.assertIn("本页", page)
 
     def test_daily_history_upsert_adds_one_point_per_date(self):
         with tempfile.TemporaryDirectory() as tmp:
