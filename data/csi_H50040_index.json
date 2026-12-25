@@ -52417,6 +52417,24 @@
       "tradingValue": 270.14,
       "consNumber": 50.0,
       "peg": 8.8
+    },
+    {
+      "tradeDate": "20261225",
+      "indexCode": "H50040",
+      "indexNameCnAll": "上证红利低波动指数",
+      "indexNameCn": "上红低波",
+      "indexNameEnAll": "SSE Dividend Low Volatility Index",
+      "indexNameEn": "SSE Dividend Low Volatility",
+      "open": 11288.61,
+      "high": 11391.16,
+      "low": 11288.61,
+      "close": 11367.16,
+      "change": 72.63,
+      "changePct": 0.64,
+      "tradingVol": 2422588544.0,
+      "tradingValue": 287.33,
+      "consNumber": 50.0,
+      "peg": 8.9
     }
   ],
   "success": true

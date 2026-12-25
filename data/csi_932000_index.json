@@ -52399,6 +52399,24 @@
       "tradingValue": 2623.28,
       "consNumber": 2000.0,
       "peg": 33.75
+    },
+    {
+      "tradeDate": "20261225",
+      "indexCode": "932000",
+      "indexNameCnAll": "中证2000指数",
+      "indexNameCn": "中证2000",
+      "indexNameEnAll": "CSI 2000 Index",
+      "indexNameEn": "CSI 2000",
+      "open": 2570.03,
+      "high": 2571.16,
+      "low": 2479.33,
+      "close": 2479.69,
+      "change": -91.29,
+      "changePct": -3.55,
+      "tradingVol": 23906195818.0,
+      "tradingValue": 2676.34,
+      "consNumber": 2000.0,
+      "peg": 32.63
     }
   ],
   "success": true

@@ -52417,6 +52417,24 @@
       "tradingValue": 238.39,
       "consNumber": 50.0,
       "peg": 9.33
+    },
+    {
+      "tradeDate": "20261225",
+      "indexCode": "000015",
+      "indexNameCnAll": "上证红利指数",
+      "indexNameCn": "红利指数",
+      "indexNameEnAll": "SSE Dividend Index",
+      "indexNameEn": "SSE Dividend",
+      "open": 3349.58,
+      "high": 3367.24,
+      "low": 3346.8,
+      "close": 3356.84,
+      "change": 8.15,
+      "changePct": 0.24,
+      "tradingVol": 2439078700.0,
+      "tradingValue": 243.2,
+      "consNumber": 50.0,
+      "peg": 9.41
     }
   ],
   "success": true
