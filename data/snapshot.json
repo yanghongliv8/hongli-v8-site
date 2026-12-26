@@ -75,7 +75,7 @@
         "title": "技术面",
         "percentile_title": "技术面历史百分位",
         "max": 40.0,
-        "raw": 28.82400553467575,
+        "raw": 28.824005534675745,
         "percentile": 0.7289469592493434,
         "percentile_raw": 0.17641843971631205,
         "factors": [
@@ -2629,7 +2629,7 @@
           "macro_pct": 0.6910921985815603,
           "technical_pct": 0.3569304964539007,
           "overall_pct": 0.29016241134751775,
-          "log_return": 0.0037993242696855354,
+          "log_return": 0.003799324269685536,
           "sample_count": 1128,
           "sample_start": "2022-05-09",
           "sample_end": "2026-12-25",
@@ -2947,7 +2947,7 @@
     "total": 26,
     "used_cache": [],
     "live": 26,
-    "fetched_at": "2026-12-26 17:27"
+    "fetched_at": "2026-12-26 18:57"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -2968,5 +2968,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-26 17:27"
+  "generated_at": "2026-12-26 18:57"
 }
