@@ -426,7 +426,9 @@ class AnchorTests(unittest.TestCase):
             self.config,
             snapshots={"1445": snap1445, "1700": snap1700},
         )
-        self.assertIn("九只红利 + 三只宽基 · 两时段对比", compare_page)
+        self.assertIn("九只红利指数两时段对比", compare_page)
+        self.assertIn('id="broad-compare"', compare_page)
+        self.assertIn("宽基参照 · 两时段对数收益率", compare_page)
         for item in broad:
             self.assertIn(f'href="detail-{item["code"]}.html#log-return-chart"', compare_page)
             page = build.render_benchmark_detail_html(item, self.bundle, self.config)
@@ -438,6 +440,10 @@ class AnchorTests(unittest.TestCase):
             self.assertNotIn("%%", page)
         self.assertEqual(compare_page.count('<td class="index-cell">'), 9)
         self.assertEqual(compare_page.count('<article class="m-cmp-card">'), 9)
+        broad_section = compare_page.split('id="broad-compare"', 1)[1].split(
+            "</section>", 1
+        )[0]
+        self.assertNotIn("综合分", broad_section)
 
         latest_page = build.render_latest_html(self.bundle, self.config)
         list_page = build.render_list_html(self.bundle, self.config)

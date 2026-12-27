@@ -2028,10 +2028,7 @@ def _delta_cell(value: float, suffix: str = "") -> str:
     return f'<td class="num {cls}">{sign}{value:.2f}{suffix}</td>'
 
 
-def _compare_table_html(
-    active: dict[str, dict[str, Any]],
-    broad_indices: list[dict[str, Any]] | None = None,
-) -> str:
+def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
     slots = [slot for slot in SLOT_ORDER if slot in active]
     if not slots:
         return '<div class="empty-compare">还没有可对比的数据。</div>'
@@ -2048,16 +2045,7 @@ def _compare_table_html(
         }
         for slot in slots
     }
-    broad_indices = broad_indices or []
-    benchmark_by_slot = {
-        slot: {
-            str(item.get("code")): item
-            for item in active[slot].get("benchmark_entries", [])
-        }
-        for slot in slots
-    }
     both = len(slots) == 2
-    table_columns = 1 + 6 * len(slots) + (3 if both else 0)
     groups = []
     for slot in slots:
         snap = active[slot]
@@ -2145,55 +2133,6 @@ def _compare_table_html(
             '<small class="curve-link">看17:00曲线 →</small>'
             f"</a></td>{''.join(cells)}</tr>"
         )
-    if broad_indices:
-        body_rows.append(
-            f'<tr class="compare-divider"><td colspan="{table_columns}">'
-            "宽基参照 · 只含对数收益率，不含红利五因子评分；点击指数查看对数收益率曲线与仓位纪律模型"
-            "</td></tr>"
-        )
-        for broad in broad_indices:
-            code = str(broad.get("code", ""))
-            cells = []
-            for slot in slots:
-                value = benchmark_by_slot.get(slot, {}).get(code) or {}
-                log_return = value.get("log_return")
-                cells.append(
-                    '<td class="num compare-na" colspan="5">—</td>'
-                )
-                if log_return is None:
-                    cells.append('<td class="num compare-na">—</td>')
-                else:
-                    cells.append(
-                        f'<td class="num">{float(log_return) * 100:+.2f}%</td>'
-                    )
-            if both:
-                old = benchmark_by_slot.get("1445", {}).get(code) or {}
-                new = benchmark_by_slot.get("1700", {}).get(code) or {}
-                old_value = old.get("log_return")
-                new_value = new.get("log_return")
-                cells.append(
-                    '<td class="num compare-na" colspan="2">—</td>'
-                )
-                if old_value is None or new_value is None:
-                    cells.append('<td class="num compare-na">—</td>')
-                else:
-                    cells.append(
-                        _delta_cell(
-                            (float(new_value) - float(old_value)) * 100.0,
-                            " pp",
-                        )
-                    )
-            name = html.escape(str(broad.get("name", code)))
-            symbol = html.escape(str(broad.get("symbol", "")))
-            href = f"detail-{code}.html#log-return-chart"
-            body_rows.append(
-                '<tr><td class="index-cell index-cell--benchmark">'
-                f'<a class="index-link" href="{html.escape(href, quote=True)}" '
-                f'title="查看{name}的对数收益率曲线与仓位纪律模型">'
-                f"<b>{name}</b><span>{symbol} · 宽基</span>"
-                '<small class="curve-link">看对数收益率/仓位 →</small>'
-                f"</a></td>{''.join(cells)}</tr>"
-            )
     columns = len(slots) + 1 + (1 if both else 0)
     mobile_cards = []
     for item in rows:
@@ -2269,77 +2208,10 @@ def _compare_table_html(
             f'<div class="m-cmp-grid m-cmp-grid--{columns}">{"".join(cells)}</div>'
             "</article>"
         )
-    if broad_indices:
-        mobile_cards.append(
-            '<div class="m-compare-divider">'
-            "宽基参照 · 只含对数收益率，不含红利五因子评分"
-            "</div>"
-        )
-        for broad in broad_indices:
-            code = str(broad.get("code", ""))
-            cells = ['<div class="m-cell m-head">指标</div>']
-            for slot in slots:
-                cells.append(
-                    f'<div class="m-cell m-head m-h{slot}">'
-                    f"{html.escape(SLOT_TIMES[slot])}</div>"
-                )
-            if both:
-                cells.append(
-                    '<div class="m-cell m-head m-delta-head">变化</div>'
-                )
-            for label, field, _is_pct in (
-                ("综合分", "score", False),
-                ("综合分位", "overall_pct", True),
-                ("估值分位", "valuation_pct", True),
-                ("宏观分位", "macro_pct", True),
-                ("技术分位", "technical_pct", True),
-                ("对数收益率", "log_return", True),
-            ):
-                cells.append(f'<div class="m-cell m-label">{label}</div>')
-                values: dict[str, float] = {}
-                for slot in slots:
-                    value_item = benchmark_by_slot.get(slot, {}).get(code) or {}
-                    raw_value = value_item.get("log_return")
-                    if field == "log_return" and raw_value is not None:
-                        value = float(raw_value)
-                        values[slot] = value
-                        cells.append(
-                            f'<div class="m-cell m-val">{value * 100:+.2f}%</div>'
-                        )
-                    else:
-                        cells.append('<div class="m-cell m-val">—</div>')
-                if both:
-                    if field == "log_return" and len(values) == 2:
-                        delta = (values["1700"] - values["1445"]) * 100.0
-                        if abs(delta) < 0.005:
-                            delta_class, sign = "delta-zero", ""
-                        elif delta > 0:
-                            delta_class, sign = "delta-up", "+"
-                        else:
-                            delta_class, sign = "delta-down", ""
-                        cells.append(
-                            f'<div class="m-cell m-val {delta_class}">'
-                            f"{sign}{delta:.2f} pp</div>"
-                        )
-                    else:
-                        cells.append('<div class="m-cell m-val">—</div>')
-            href = f"detail-{code}.html#log-return-chart"
-            mobile_cards.append(
-                '<article class="m-cmp-card m-cmp-card--benchmark">'
-                '<div class="m-cmp-head">'
-                f'<a class="m-cmp-link" href="{html.escape(href, quote=True)}" '
-                f'title="查看{html.escape(str(broad.get("name", "")), quote=True)}的对数收益率曲线与仓位纪律模型">'
-                f'<b>{html.escape(str(broad.get("name", "")))}</b>'
-                f"<span>{html.escape(str(broad.get('symbol', '')))} · 宽基</span>"
-                '<small class="curve-link">看对数收益率/仓位 →</small>'
-                "</a></div>"
-                f'<div class="m-cmp-grid m-cmp-grid--{columns}">{"".join(cells)}</div>'
-                "</article>"
-            )
     return (
         '<div class="desktop-compare">'
         '<div class="table-wrap">'
-        f'<table class="compare-table" aria-label="{SLOT_TIMES["1445"]} 与 {SLOT_TIMES["1700"]} 九只红利指数与三只宽基参照对比">'
+        f'<table class="compare-table" aria-label="{SLOT_TIMES["1445"]} 与 {SLOT_TIMES["1700"]} 九只红利指数对比">'
         "<thead>"
         '<tr><th rowspan="2" class="col-index">指数</th>'
         f"{''.join(groups)}{delta_head}</tr>"
@@ -2349,10 +2221,160 @@ def _compare_table_html(
         "</table></div>"
         f'<div class="table-foot">综合分变化 = {SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}；综合分位变化单位为百分点（pp）。'
         " 对数收益率 = 100×ln(指数/前一交易日收盘)，14:45 用盘中价、17:00 用收盘价；其变化单位为百分点（pp），等于下午时段的对数收益率。"
-        "宽基三只只展示对数收益率，没有红利五因子评分；点击名称可查看各自的对数收益率曲线和仓位纪律模型。"
         "只有同一天两个时段都有快照时才显示两列和变化。</div>"
         "</div>"
         f'<div class="mobile-compare">{"".join(mobile_cards)}</div>'
+    )
+
+
+def _broad_compare_html(
+    active: dict[str, dict[str, Any]],
+    broad_indices: list[dict[str, Any]] | None,
+) -> str:
+    """Wide-index reference block for the compare page.
+
+    Broad indices do not have the nine-dividend author scores, so they are
+    deliberately kept out of the score table and only show time-slot log
+    returns plus links to their own log-return/position pages.
+    """
+    if not broad_indices:
+        return ""
+    slots = [slot for slot in SLOT_ORDER if slot in active]
+    if not slots:
+        return ""
+    both = len(slots) == 2
+    benchmark_by_slot = {
+        slot: {
+            str(item.get("code")): item
+            for item in active[slot].get("benchmark_entries", [])
+        }
+        for slot in slots
+    }
+    group_headers = []
+    for slot in slots:
+        snap = active[slot]
+        kind_label = _slot_kind_label(snap, short=True)
+        kind_prefix = f"{html.escape(kind_label)} · " if kind_label else ""
+        group_headers.append(
+            f'<th class="slot-head slot-head--{slot}">'
+            f"{html.escape(SLOT_TIMES[slot])} 更新"
+            f"<span>{kind_prefix}更新 "
+            f"{html.escape(str(snap.get('generated_at', '')))}"
+            f" · 数据 {html.escape(str(snap.get('data_date', '')))}</span></th>"
+        )
+    delta_head = (
+        f'<th rowspan="2" class="delta-head">{SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}'
+        "<span>对数收益率</span></th>"
+        if both
+        else ""
+    )
+    body_rows = []
+    mobile_cards = []
+    for broad in broad_indices:
+        code = str(broad.get("code", ""))
+        name = html.escape(str(broad.get("name", code)))
+        symbol = html.escape(str(broad.get("symbol", "")))
+        href = f"detail-{code}.html#log-return-chart"
+        cells = []
+        values: dict[str, float] = {}
+        for slot in slots:
+            value = benchmark_by_slot.get(slot, {}).get(code) or {}
+            log_return = value.get("log_return")
+            if log_return is None:
+                cells.append('<td class="num">—</td>')
+            else:
+                values[slot] = float(log_return)
+                cells.append(
+                    f'<td class="num">{float(log_return) * 100:+.2f}%</td>'
+                )
+        if both:
+            if len(values) == 2:
+                cells.append(
+                    _delta_cell(
+                        (values["1700"] - values["1445"]) * 100.0,
+                        " pp",
+                    )
+                )
+            else:
+                cells.append('<td class="num">—</td>')
+        body_rows.append(
+            '<tr><td class="index-cell index-cell--benchmark">'
+            f'<a class="index-link" href="{html.escape(href, quote=True)}" '
+            f'title="查看{name}的对数收益率曲线与仓位纪律模型">'
+            f"<b>{name}</b><span>{symbol} · 宽基</span>"
+            '<small class="curve-link">看对数收益率/仓位 →</small>'
+            f"</a></td>{''.join(cells)}</tr>"
+        )
+        mobile_cells = ['<div class="m-cell m-head">指标</div>']
+        for slot in slots:
+            mobile_cells.append(
+                f'<div class="m-cell m-head m-h{slot}">'
+                f"{html.escape(SLOT_TIMES[slot])}</div>"
+            )
+        if both:
+            mobile_cells.append(
+                '<div class="m-cell m-head m-delta-head">变化</div>'
+            )
+        mobile_cells.append('<div class="m-cell m-label">对数收益率</div>')
+        for slot in slots:
+            value = values.get(slot)
+            mobile_cells.append(
+                '<div class="m-cell m-val">'
+                + ("—" if value is None else f"{value * 100:+.2f}%")
+                + "</div>"
+            )
+        if both:
+            if len(values) == 2:
+                delta = (values["1700"] - values["1445"]) * 100.0
+                if abs(delta) < 0.005:
+                    delta_class, sign = "delta-zero", ""
+                elif delta > 0:
+                    delta_class, sign = "delta-up", "+"
+                else:
+                    delta_class, sign = "delta-down", ""
+                mobile_cells.append(
+                    f'<div class="m-cell m-val {delta_class}">'
+                    f"{sign}{delta:.2f} pp</div>"
+                )
+            else:
+                mobile_cells.append('<div class="m-cell m-val">—</div>')
+        mobile_columns = 1 + len(slots) + (1 if both else 0)
+        mobile_cards.append(
+            '<article class="m-cmp-card m-cmp-card--benchmark">'
+            '<div class="m-cmp-head">'
+            f'<a class="m-cmp-link" href="{html.escape(href, quote=True)}" '
+            f'title="查看{name}的对数收益率曲线与仓位纪律模型">'
+            f"<b>{name}</b><span>{symbol} · 宽基</span>"
+            '<small class="curve-link">看对数收益率/仓位 →</small>'
+            "</a></div>"
+            f'<div class="m-cmp-grid m-cmp-grid--{mobile_columns}">'
+            f'{"".join(mobile_cells)}</div>'
+            "</article>"
+        )
+    return (
+        '<section class="broad-compare-section" id="broad-compare" '
+        'aria-labelledby="broad-compare-title">'
+        '<div class="section-head"><div>'
+        '<span class="kicker">BROAD MARKET · TIME-SLOT RETURNS</span>'
+        '<h2 id="broad-compare-title">宽基参照 · 两时段对数收益率</h2>'
+        "</div><p>中证500 / 中证1000 / 中证2000 没有红利五因子评分，"
+        "因此单独成表，只看 14:45 与 17:00 的对数收益率；点击名称进入各自的对数收益率曲线和仓位纪律模型。</p></div>"
+        '<div class="desktop-compare">'
+        '<div class="table-wrap">'
+        '<table class="compare-table compare-table--broad" '
+        'aria-label="中证500、中证1000、中证2000 宽基两时段对数收益率">'
+        "<thead>"
+        '<tr><th rowspan="2" class="col-index">指数</th>'
+        f"{''.join(group_headers)}{delta_head}</tr>"
+        f"<tr>{'<th>对数收益率</th>' * len(slots)}</tr>"
+        "</thead>"
+        f"<tbody>{''.join(body_rows)}</tbody>"
+        "</table></div>"
+        '<div class="table-foot">宽基三只只有对数收益率，没有红利五因子综合评分；'
+        "点击名称可查看各自的对数收益率曲线与仓位纪律模型。</div>"
+        "</div>"
+        f'<div class="mobile-compare">{"".join(mobile_cards)}</div>'
+        "</section>"
     )
 
 
@@ -2378,7 +2400,8 @@ def render_compare_html(
         "%%DAMPING_TEXT%%": f"{float(bundle['list']['damping']):g}",
         "%%COMPARE_NOTICES%%": _compare_notices_html(active),
         "%%SLOT_SUMMARY%%": _slot_summary_html(snapshots, active),
-        "%%COMPARE_TABLE%%": _compare_table_html(
+        "%%COMPARE_TABLE%%": _compare_table_html(active),
+        "%%BROAD_COMPARE%%": _broad_compare_html(
             active, bundle.get("broad_indices") or []
         ),
         "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),

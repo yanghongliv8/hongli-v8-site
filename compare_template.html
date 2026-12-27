@@ -463,16 +463,12 @@
     .compare-table .delta-up { color: var(--green); font-weight: 750; }
     .compare-table .delta-down { color: var(--red); font-weight: 750; }
     .compare-table .delta-zero { color: #8e98a9; font-weight: 600; }
-    .compare-table .compare-na { color: #a4adbb; font-weight: 500; }
-    .compare-table .compare-divider td {
-      padding: 9px 14px;
-      border-top: 1px solid var(--line);
-      background: #f4f7fc !important;
-      color: #6f7d92;
-      font-size: 10.5px;
-      font-weight: 650;
-      text-align: left;
-    }
+    .broad-compare-section { margin-top: 27px; }
+    .compare-table--broad { min-width: 560px; }
+    .compare-table--broad .col-index,
+    .compare-table--broad .index-cell { width: 238px; }
+    .compare-table--broad .slot-head,
+    .compare-table--broad .delta-head { padding-right: 20px; padding-left: 20px; }
 
     .table-foot {
       margin: 10px 3px 0;
@@ -482,14 +478,6 @@
     }
 
     .mobile-compare { display: none; }
-
-    .m-compare-divider {
-      grid-column: 1 / -1;
-      padding: 8px 2px 0;
-      color: #6f7d92;
-      font-size: 11px;
-      font-weight: 650;
-    }
 
     .m-cmp-card {
       padding: 14px 14px 10px;
@@ -681,7 +669,7 @@
         <span>更新日 <time>%%COMPARE_DATE%%</time></span>
         <span class="mode-chip">自建模型 · 同一页看两次更新</span>
       </div>
-      <p class="hero-sub">每天 14:45 取盘中快照，17:00 取当天官方收盘数据。14:45 会和最近一次 17:00 收盘并排：若当天 17:00 数据尚未发布，就保留并对比上一交易日 17:00 收盘；当天收盘发布后再更新。14:45 的行情来自当日分钟数据，PE 由上一交易日官方 PE 按盘中涨跌估算。实际更新时间与数据日期以各时段标注为准。中证500/中证1000/中证2000 作为宽基参照也放进同一张表，点击可进入各自的对数收益率和仓位纪律详情页。</p>
+      <p class="hero-sub">每天 14:45 取盘中快照，17:00 取当天官方收盘数据。14:45 会和最近一次 17:00 收盘并排：若当天 17:00 数据尚未发布，就保留并对比上一交易日 17:00 收盘；当天收盘发布后再更新。14:45 的行情来自当日分钟数据，PE 由上一交易日官方 PE 按盘中涨跌估算。实际更新时间与数据日期以各时段标注为准。中证500/中证1000/中证2000 作为宽基参照单独列在下方宽基表，点击可进入各自的对数收益率和仓位纪律详情页。</p>
     </header>
 
     %%COMPARE_NOTICES%%
@@ -696,12 +684,14 @@
       <div class="section-head">
         <div>
           <span class="kicker">SIDE-BY-SIDE</span>
-          <h2 id="compare-title">九只红利 + 三只宽基 · 两时段对比</h2>
+          <h2 id="compare-title">九只红利指数两时段对比</h2>
         </div>
-        <p>综合分为 0–100 分，四个分位为历史百分位；对数收益率 = 100×ln(时点指数 / 前一交易日收盘)，14:45 用盘中价、17:00 用收盘价。默认按最近可用时段的综合评分历史百分位排序；综合分变化 = 17:00 − 14:45。点击指数名称或「看17:00曲线」可跳到该指数的单指数页：每日 5 个分数曲线只含每个交易日的 17:00 收盘点，对数收益率曲线另含 14:45 盘中补点。宽基三只只显示对数收益率（没有红利五因子评分），点击名称可进入各自的对数收益率与仓位纪律详情页。</p>
+        <p>综合分为 0–100 分，四个分位为历史百分位；对数收益率 = 100×ln(时点指数 / 前一交易日收盘)，14:45 用盘中价、17:00 用收盘价。默认按最近可用时段的综合评分历史百分位排序；综合分变化 = 17:00 − 14:45。点击指数名称或「看17:00曲线」可跳到该指数的单指数页：每日 5 个分数曲线只含每个交易日的 17:00 收盘点，对数收益率曲线另含 14:45 盘中补点。</p>
       </div>
       %%COMPARE_TABLE%%
     </section>
+
+    %%BROAD_COMPARE%%
 
     <section class="notes">
       <article class="note-card">
