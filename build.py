@@ -843,19 +843,12 @@ def _position_model_html(entry: dict[str, Any]) -> str:
     w0_initial = default_w0
     x_initial = w_initial / w0_initial if w0_initial > 0 else 1.0
     band, band_title, band_hint = _position_band(x_initial, position)
-    add_kind = "paused" if k_paused else "add"
-    add_label = "暂停加仓" if k_paused else "可分批加"
-    add_title = (
-        "k≥1/3：暂停加仓（即使 x < x1）"
-        if k_paused
-        else f"x < x1（仓位 < {x1 * w0_initial:.2f}%）"
-    )
     zone_rows = [
         (
-            add_kind,
-            add_label,
+            "add",
+            "可分批加",
             x1,
-            add_title,
+            f"x < x1（仓位 < {x1 * w0_initial:.2f}%）",
         ),
         (
             "hold",
