@@ -2974,7 +2974,7 @@
       "kline_usdcnh"
     ],
     "live": 0,
-    "fetched_at": "2026-12-27 22:57"
+    "fetched_at": "2026-12-27 23:09"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -2995,5 +2995,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-27 22:57"
+  "generated_at": "2026-12-27 23:09"
 }
