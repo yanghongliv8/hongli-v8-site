@@ -402,6 +402,10 @@ class AnchorTests(unittest.TestCase):
         position = entry["latest"]["position_model"]
         self.assertIn("515100", position["source"])
         self.assertEqual(position["date"], self.bundle["list"]["latest_date"])
+        if position.get("k_paused"):
+            page = build.render_proxy_detail_html(entry, self.bundle, self.config)
+            self.assertIn("position-zone--paused", page)
+            self.assertIn("改小 w/w0 只会改变 x，不会解除这个暂停", page)
 
     def test_broad_indices_have_compare_rows_and_own_detail_pages(self):
         broad = self.bundle["broad_indices"]

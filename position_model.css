@@ -160,6 +160,16 @@
 }
 
 .position-zone--add { background: #dcefe7; color: #1c6f53; }
+.position-zone--paused {
+  background: repeating-linear-gradient(
+    135deg,
+    #f7e7c2,
+    #f7e7c2 7px,
+    #fdf3dd 7px,
+    #fdf3dd 14px
+  );
+  color: #866000;
+}
 .position-zone--hold { background: #f7e7c2; color: #916000; }
 .position-zone--cut { background: #f3d2cb; color: #ab2f25; }
 .position-zone--ban { background: #e2c7c2; color: #722416; }

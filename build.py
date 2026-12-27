@@ -796,7 +796,7 @@ def _position_band(
         return (
             "yellow",
             "黄灯 · 暂停加仓（k≥1/3）",
-            "今日 k 达到上限，按攻略暂停加仓、只减不加。",
+            "今日 k≥1/3 触发暂停加仓、只减不加；改小 w/w0 只会改变 x，不会解除这个暂停。",
         )
     if x > x1 + 0.05:
         return (
@@ -843,12 +843,19 @@ def _position_model_html(entry: dict[str, Any]) -> str:
     w0_initial = default_w0
     x_initial = w_initial / w0_initial if w0_initial > 0 else 1.0
     band, band_title, band_hint = _position_band(x_initial, position)
+    add_kind = "paused" if k_paused else "add"
+    add_label = "暂停加仓" if k_paused else "可分批加"
+    add_title = (
+        "k≥1/3：暂停加仓（即使 x < x1）"
+        if k_paused
+        else f"x < x1（仓位 < {x1 * w0_initial:.2f}%）"
+    )
     zone_rows = [
         (
-            "add",
-            "可分批加",
+            add_kind,
+            add_label,
             x1,
-            f"x < x1（仓位 < {x1 * w0_initial:.2f}%）",
+            add_title,
         ),
         (
             "hold",
@@ -925,7 +932,7 @@ def _position_model_html(entry: dict[str, Any]) -> str:
             <label class="position-field">基准仓位 w0（%，核心仓位）<input id="position-w0" type="number" min="0.01" max="200" step="0.1" value="{w0_initial:.1f}" inputmode="decimal"></label>
           </div>
         </div>
-        <p class="position-unit-hint"><b>w</b> = 当前仓位，<b>w0</b> = 基准/核心仓位；都按“占总资金 %”填写，<b>满仓填 100</b>。x=w/w0 是相对基准的倍数，不是满仓比例，也不是日收益率百分比。不是每天要改模型参数，只有这两个输入随你的实际仓位改。</p>
+        <p class="position-unit-hint"><b>w</b> = 当前仓位，<b>w0</b> = 基准/核心仓位；都按“占总资金 %”填写，<b>满仓填 100</b>。x=w/w0 是相对基准的倍数，不是满仓比例，也不是日收益率百分比。改 w/w0 只会改变 x 和对应的区间结果；<b>k、x1、x2 是按当天行情算的，改 w/w0 不会改变它们</b>。当前 k≥1/3 时，无论 x 多小都会暂停加仓。</p>
         <div class="position-meta">
           <span>数据日 <b>{data_date}</b></span>
           <span>来源 <b>{source}</b></span>
@@ -966,8 +973,9 @@ def _position_model_html(entry: dict[str, Any]) -> str:
             </div>
             <div class="position-help-block">
               <h3>3. 红绿灯怎么执行</h3>
-              <p><b>绿</b>：可分批加；<b>黄</b>：停止加仓（x≈x1 或 k≥1/3）；<b>橙</b>：只持不加；<b>红</b>：减仓；<b>深色</b>：翻倍禁区。</p>
+              <p><b>绿</b>：可分批加（仅 k&lt;1/3 且 x&lt;x1）；<b>黄</b>：停止加仓（x≈x1 或 k≥1/3）；<b>橙</b>：只持不加；<b>红</b>：减仓；<b>深色</b>：翻倍禁区。</p>
               <p class="position-help-note">日常先看颜色框就够了：绿色才加；黄色/橙色不加；红色/禁区减仓不加。k 和 x1/x2 是解释和算阈值的，不用每天重算一遍。</p>
+              <p class="position-help-note">注意：k 是按当天行情估算的，改 w/w0 只会移动 x 的刻度，不会改变 k 或解除 k≥1/3 的暂停；只有当行情让 k 回落到 1/3 以下，才可能重新出现绿区可加。</p>
             </div>
             <div class="position-help-block">
               <h3>4. 哪些参数能改</h3>
