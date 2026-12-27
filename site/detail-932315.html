@@ -763,16 +763,6 @@
 }
 
 .position-zone--add { background: #dcefe7; color: #1c6f53; }
-.position-zone--paused {
-  background: repeating-linear-gradient(
-    135deg,
-    #f7e7c2,
-    #f7e7c2 7px,
-    #fdf3dd 7px,
-    #fdf3dd 14px
-  );
-  color: #866000;
-}
 .position-zone--hold { background: #f7e7c2; color: #916000; }
 .position-zone--cut { background: #f3d2cb; color: #ab2f25; }
 .position-zone--ban { background: #e2c7c2; color: #722416; }
@@ -1596,7 +1586,7 @@
           <div class="position-stat"><span>k 估算 <span class="position-badge">k≥1/3 暂停加仓</span></span><b>0.333</b><small>k_raw=0.339 · 上限 0.3333</small></div>
         </div>
         <div class="position-gauge">
-          <div class="position-gauge-track"><span class="position-zone position-zone--paused" style="width:43.478%" title="k≥1/3：暂停加仓（即使 x &lt; x1）">暂停加仓</span><span class="position-zone position-zone--hold" style="width:29.199%" title="x1 ≤ x &lt; x2（仓位 39.74%–66.43%）">只持不加</span><span class="position-zone position-zone--cut" style="width:14.279%" title="x2 ≤ x &lt; 2x1（仓位 66.43%–79.48%）">减仓</span><span class="position-zone position-zone--ban" style="width:13.043%" title="x ≥ 2x1（仓位 ≥ 79.48%）">禁区</span></div>
+          <div class="position-gauge-track"><span class="position-zone position-zone--add" style="width:43.478%" title="x &lt; x1（仓位 &lt; 39.74%）">可分批加</span><span class="position-zone position-zone--hold" style="width:29.199%" title="x1 ≤ x &lt; x2（仓位 39.74%–66.43%）">只持不加</span><span class="position-zone position-zone--cut" style="width:14.279%" title="x2 ≤ x &lt; 2x1（仓位 66.43%–79.48%）">减仓</span><span class="position-zone position-zone--ban" style="width:13.043%" title="x ≥ 2x1（仓位 ≥ 79.48%）">禁区</span></div>
           <span class="position-marker" id="position-marker" style="left:32.821%"><span class="position-marker-label" id="position-marker-label">x=1.00</span></span>
         </div>
         <div class="position-decision is-yellow" id="position-decision"><span class="position-light"></span><div><b>黄灯 · 暂停加仓（k≥1/3）</b><span>今日 k≥1/3 触发暂停加仓、只减不加；改小 w/w0 只会改变 x，不会解除这个暂停。</span></div></div>
@@ -2323,7 +2313,7 @@
           <li>最新值 = 原模型值 + 固定偏移；原模型按 0.5 × 自建因子变化并保持短历史指数的阻尼。偏移用“博主 12-18 值 − 我们 12-18 值”得到。</li>
           <li>数据来源：中证指数有限公司（指数行情与 PE 历史）、东方财富（十年国债 ETF、USD/CNH）。</li>
         </ul>
-        <p class="sample-line">样本窗口：2025-07-14 → 2026-12-25 · 355 条完整观测 · 生成于 2026-12-27 23:09（Asia/Shanghai） · 数据源：实时 0/26；缓存回退 26 项（中证全指红利质量指数 行情、中证全指红利质量指数 PE、中证红利质量指数 行情 等）</p>
+        <p class="sample-line">样本窗口：2025-07-14 → 2026-12-25 · 355 条完整观测 · 生成于 2026-12-27 23:20（Asia/Shanghai） · 数据源：实时 0/26；缓存回退 26 项（中证全指红利质量指数 行情、中证全指红利质量指数 PE、中证红利质量指数 行情 等）</p>
       </section>
     </main>
 
