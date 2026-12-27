@@ -48,6 +48,7 @@ DAILY_HISTORY_DIR = ROOT / "data" / "history" / "daily"
 DAILY_CHART_CSS_PATH = ROOT / "daily_chart.css"
 DAILY_CHART_JS_PATH = ROOT / "daily_chart.js"
 LOG_RETURN_CHART_JS_PATH = ROOT / "log_return_chart.js"
+K_HISTORY_CHART_JS_PATH = ROOT / "k_history_chart.js"
 POSITION_MODEL_CSS_PATH = ROOT / "position_model.css"
 POSITION_MODEL_JS_PATH = ROOT / "position_model.js"
 DAILY_CHART_SERIES = (
@@ -490,6 +491,12 @@ def _daily_chart_script() -> str:
 
 def _log_return_chart_script() -> str:
     return LOG_RETURN_CHART_JS_PATH.read_text(encoding="utf-8").replace(
+        "</script>", "<\\/script>"
+    )
+
+
+def _k_history_chart_script() -> str:
+    return K_HISTORY_CHART_JS_PATH.read_text(encoding="utf-8").replace(
         "</script>", "<\\/script>"
     )
 
@@ -988,6 +995,133 @@ def _position_model_html(entry: dict[str, Any]) -> str:
     """
 
 
+def _k_history_chart_html(entry: dict[str, Any]) -> str:
+    history = entry.get("latest", {}).get("k_history")
+    empty = (
+        '<section class="card daily-chart-card k-history-chart-card" '
+        'id="k-history-chart" aria-label="K 值历史">'
+        "<h2>K 值历史</h2>"
+        '<p class="chart-empty">该指数的每日 K 值历史尚未生成。</p>'
+        "</section>"
+    )
+    if not isinstance(history, dict):
+        return empty
+    points = [
+        point
+        for point in history.get("points", [])
+        if point.get("date")
+        and point.get("k_raw") is not None
+        and point.get("k") is not None
+    ]
+    if not points:
+        return empty
+    position = entry.get("latest", {}).get("position_model") or {}
+    parameters = position.get("parameters") or {}
+    k_cap = float(history.get("k_cap", parameters.get("k_cap", 1.0 / 3.0)))
+    source = html.escape(str(history.get("source") or position.get("source") or ""))
+    dates = [str(point["date"]) for point in points]
+    first_date = date.fromisoformat(dates[0])
+    last_date = date.fromisoformat(dates[-1])
+    span_days = (last_date - first_date).days
+    default_range = "all" if span_days < 180 else "1y"
+    series = [
+        {
+            "key": "k_raw",
+            "label": "k_raw（未封顶估算）",
+            "unit": "x",
+            "color": "#7c3aed",
+            "values": [round(float(point["k_raw"]), 6) for point in points],
+        },
+        {
+            "key": "k",
+            "label": "实际 k（封顶后）",
+            "unit": "x",
+            "color": "#0e7490",
+            "values": [round(float(point["k"]), 6) for point in points],
+        },
+    ]
+    guides = [
+        {
+            "key": "k_cap",
+            "label": "1/3 暂停线",
+            "value": round(k_cap, 6),
+            "color": "rgba(180, 83, 9, .76)",
+        }
+    ]
+    payload = {
+        "dates": dates,
+        "series": series,
+        "guides": guides,
+        "default_range": default_range,
+    }
+    data_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace(
+        "</", "<\\/"
+    )
+    latest = points[-1]
+    latest_date = html.escape(str(latest["date"]))
+    latest_raw = float(latest["k_raw"])
+    latest_k = float(latest["k"])
+    paused = bool(latest.get("k_paused"))
+    summary = (
+        f'最新 17:00 <span class="chart-summary-date">{latest_date}</span>：'
+        f'k_raw <b>{latest_raw:.3f}</b> / 实际 k <b>{latest_k:.3f}</b>'
+        + (
+            "（封顶，k≥1/3 暂停加仓）"
+            if paused
+            else "（未触发暂停）"
+        )
+    )
+    legend_html = (
+        '<span class="chart-legend-item">'
+        '<span class="chart-legend-dot" style="background:#7c3aed"></span>'
+        "k_raw（未封顶估算）</span>"
+        '<span class="chart-legend-item">'
+        '<span class="chart-legend-dot" style="background:#0e7490"></span>'
+        "实际 k（封顶后）</span>"
+        '<span class="chart-legend-item">'
+        '<span class="chart-legend-dot" style="background:rgba(180,83,9,.76)"></span>'
+        "1/3 暂停线</span>"
+    )
+    buttons_html = "".join(
+        f'<button type="button" class="chart-range'
+        f'{" is-active" if key == default_range else ""}" '
+        f'data-k-chart-range="{key}" aria-pressed="'
+        f'{"true" if key == default_range else "false"}">{html.escape(label)}</button>'
+        for key, label in DAILY_CHART_RANGES
+    )
+    footnote = (
+        "K 值按每个交易日 17:00 官方收盘数据重算；14:45 盘中估算不写入。"
+        "k_raw 使用滚动 20 日年化波动、20 日最大回撤和近5/20日成交额放大；"
+        f"实际 k = min({k_cap:.4f}, k_raw)。数据源：{source}。"
+        "K、x1、x2 与 w/w0 无关；20日窗口的起点为各序列可用样本起点。"
+    )
+    return f"""
+      <section class="card daily-chart-card k-history-chart-card" id="k-history-chart" aria-labelledby="k-history-chart-title">
+        <div class="chart-head">
+          <div>
+            <span class="chart-kicker">POSITION FRICTION · DAILY K</span>
+            <h2 id="k-history-chart-title">K 值历史 · 每日估算</h2>
+            <p class="chart-sub">每日 17:00 后按滚动 20 日窗口重算；曲线同时显示 k_raw 和封顶后的实际 k，虚线为 1/3 暂停线。移动鼠标或点按曲线查看当天数值。</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="K 值时间范围">
+            {buttons_html}
+          </div>
+        </div>
+        <div class="chart-summary">{summary}</div>
+        <div class="chart-legend" aria-label="K 值图例">{legend_html}</div>
+        <div class="chart-wrap">
+          <canvas class="chart-canvas" id="k-history-chart-canvas" role="img" aria-label="每日 K 值与封顶后实际 K 的曲线"></canvas>
+          <div class="chart-tooltip" id="k-history-chart-tooltip" hidden></div>
+        </div>
+        <p class="chart-foot">{footnote}</p>
+        <script type="application/json" id="k-history-chart-data">{data_json}</script>
+      </section>
+      <script>
+{_k_history_chart_script()}
+      </script>
+    """
+
+
 def _market_change_cell(value: float | None) -> str:
     if value is None:
         return '<td class="market-return--flat">—</td>'
@@ -1245,6 +1379,7 @@ def _replacements(
             bundle.get("capture_kind") == "intraday",
         ),
         "%%POSITION_MODEL%%": _position_model_html(board_entry),
+        "%%K_HISTORY_CHART%%": _k_history_chart_html(board_entry),
     }
     return replacements, all_match
 
@@ -1613,6 +1748,7 @@ def render_proxy_detail_html(
             bundle.get("capture_kind") == "intraday",
         ),
         "%%POSITION_MODEL%%": _position_model_html(entry),
+        "%%K_HISTORY_CHART%%": _k_history_chart_html(entry),
     }
     for key, value in replacements.items():
         template = template.replace(key, value)
@@ -1653,6 +1789,7 @@ def render_benchmark_detail_html(
         "latest": {
             "log_return": broad.get("log_return"),
             "position_model": broad.get("position_model"),
+            "k_history": broad.get("k_history"),
         },
     }
     chart_html = _log_return_chart_html(
@@ -1689,6 +1826,7 @@ def render_benchmark_detail_html(
         "%%RETURN60_CLASS%%": return60_class,
         "%%LOG_RETURN_CHART%%": chart_html,
         "%%POSITION_MODEL%%": position_html,
+        "%%K_HISTORY_CHART%%": _k_history_chart_html(latest_entry),
         "%%DAILY_CHART_STYLE%%": _daily_chart_style(),
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),

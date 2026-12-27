@@ -1104,6 +1104,109 @@ def position_model_for(
     }
 
 
+def position_k_history_for(
+    raw: dict[str, dict[str, Any]],
+    code: str,
+    config: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Official-close daily k_raw / capped k history for one index.
+
+    Each point uses the same 20-day rolling inputs as position_model_for:
+    20-day annualised volatility, 20-day max drawdown and the 5/20-day
+    turnover ratio.  Intraday synthetic rows are excluded so the value on a
+    date does not change between the 14:45 and 17:00 captures.
+    """
+    index_rows = _position_rows_from_index(raw, code, "")
+    if len(index_rows) < 21:
+        return None
+    cutoff = index_rows[-1][0]
+    position_config = config.get("position_model") or {}
+    etf_mapping = position_config.get("etf_for_index") or {}
+    source_key = str(etf_mapping.get(code) or "")
+    source_label = f"{code} 指数日线（代理）"
+    rows = index_rows
+    if source_key:
+        etf_rows = _position_rows_from_kline(raw, source_key, cutoff)
+        if len(etf_rows) >= 21:
+            rows = etf_rows
+            source_label = f"{source_key.replace('kline_', '')} ETF 日线"
+
+    c1 = float(position_config.get("c1", 3.0))
+    c2 = float(position_config.get("c2", 0.03))
+    dd_penalty = float(position_config.get("drawdown_penalty_per_5pct", 0.02))
+    k_cap = float(position_config.get("k_cap", 1.0 / 3.0))
+    points: list[dict[str, Any]] = []
+    for end in range(20, len(rows)):
+        window = rows[end - 20 : end + 1]
+        closes = [row[1] for row in window]
+        returns = [
+            closes[index] / closes[index - 1] - 1.0
+            for index in range(1, len(closes))
+        ]
+        mean = sum(returns) / len(returns)
+        variance = sum((value - mean) ** 2 for value in returns) / (
+            len(returns) - 1
+        )
+        sigma20 = math.sqrt(max(variance, 0.0) * 252.0)
+
+        window_closes = closes[-20:]
+        peak = window_closes[0]
+        max_drawdown20 = 0.0
+        for close in window_closes:
+            peak = max(peak, close)
+            max_drawdown20 = min(max_drawdown20, close / peak - 1.0)
+
+        amounts = [
+            float(row[2])
+            for row in window[-20:]
+            if row[2] is not None
+            and math.isfinite(float(row[2]))
+            and float(row[2]) > 0
+        ]
+        turnover_amp = math.nan
+        if len(amounts) >= 20:
+            long_average = sum(amounts[-20:]) / 20.0
+            short_average = sum(amounts[-5:]) / 5.0
+            if long_average > 0:
+                turnover_amp = short_average / long_average
+        turnover_term = (
+            c2 * max(turnover_amp - 1.0, 0.0)
+            if math.isfinite(turnover_amp)
+            else 0.0
+        )
+        k_raw = (
+            c1 * sigma20
+            + turnover_term
+            + dd_penalty * max(abs(max_drawdown20) / 0.05, 0.0)
+        )
+        points.append(
+            {
+                "date": rows[end][0],
+                "k_raw": round(k_raw, 6),
+                "k": round(min(k_raw, k_cap), 6),
+                "k_paused": bool(k_raw >= k_cap - 1e-12),
+                "sigma20": round(sigma20, 8),
+                "max_drawdown20": round(max_drawdown20, 8),
+                "turnover_amp": (
+                    round(turnover_amp, 8)
+                    if math.isfinite(turnover_amp)
+                    else None
+                ),
+            }
+        )
+    if not points:
+        return None
+    return {
+        "code": code,
+        "source": source_label,
+        "source_key": source_key or f"index_{code}",
+        "window_start": rows[0][0],
+        "window_end": points[-1]["date"],
+        "k_cap": k_cap,
+        "points": points,
+    }
+
+
 def _period_return(closes: list[float], periods: int) -> float | None:
     if periods <= 0 or len(closes) <= periods:
         return None
@@ -1249,6 +1352,7 @@ def market_benchmark_details(
                 "log_return": _latest_log_return_including_intraday(raw, code),
                 "history": history,
                 "position_model": position,
+                "k_history": position_k_history_for(raw, code, config),
             }
         )
     return details
@@ -1719,6 +1823,7 @@ def build_list(
 
         if position_model is not None:
             latest_entry["position_model"] = position_model
+            latest_entry["k_history"] = position_k_history_for(raw, code, config)
 
         entries.append(
             {

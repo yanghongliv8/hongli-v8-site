@@ -213,6 +213,10 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("对数收益率曲线", page)
             self.assertIn('id="log-return-chart"', page)
             self.assertIn('id="log-return-chart-data"', page)
+            self.assertIn('id="k-history-chart"', page)
+            self.assertIn('id="k-history-chart-data"', page)
+            self.assertIn("K 值历史 · 每日估算", page)
+            self.assertIn("1/3 暂停线", page)
             self.assertIn('id="position-model"', page)
             self.assertIn('id="position-model-data"', page)
             self.assertIn('id="position-w"', page)
@@ -402,6 +406,15 @@ class AnchorTests(unittest.TestCase):
         position = entry["latest"]["position_model"]
         self.assertIn("515100", position["source"])
         self.assertEqual(position["date"], self.bundle["list"]["latest_date"])
+        k_history = entry["latest"].get("k_history")
+        self.assertIsNotNone(k_history)
+        self.assertGreater(len(k_history["points"]), 1000)
+        self.assertEqual(k_history["source"], "515100 ETF 日线")
+        latest_k = k_history["points"][-1]
+        self.assertEqual(latest_k["date"], position["date"])
+        self.assertAlmostEqual(latest_k["k_raw"], position["k_raw"], places=5)
+        self.assertAlmostEqual(latest_k["k"], position["k"], places=5)
+        self.assertEqual(latest_k["k_paused"], position["k_paused"])
         if position.get("k_paused"):
             page = build.render_proxy_detail_html(entry, self.bundle, self.config)
             self.assertIn("改小 w/w0 只会改变 x，不会解除这个暂停", page)
@@ -416,6 +429,8 @@ class AnchorTests(unittest.TestCase):
             self.assertGreater(len(item["history"]), 200)
             self.assertIsNotNone(item["log_return"])
             self.assertIsNotNone(item["position_model"])
+            self.assertIsNotNone(item["k_history"])
+            self.assertGreater(len(item["k_history"]["points"]), 200)
             for field in ("daily_return", "return20", "return60"):
                 self.assertIsNotNone(item["official"][field])
             self.assertGreater(item["official"]["close"], 0)
@@ -436,6 +451,7 @@ class AnchorTests(unittest.TestCase):
             self.assertIn(f'href="detail-{item["code"]}.html#log-return-chart"', compare_page)
             page = build.render_benchmark_detail_html(item, self.bundle, self.config)
             self.assertIn('id="log-return-chart"', page)
+            self.assertIn('id="k-history-chart"', page)
             self.assertIn('id="position-model"', page)
             self.assertIn("对数收益率曲线", page)
             self.assertIn("仓位纪律模型", page)
