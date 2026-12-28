@@ -34,6 +34,7 @@ SNAPSHOT_FILE = ROOT / "data" / "snapshot.json"
 LOG_DIR = ROOT / "logs"
 LOG_FILE = LOG_DIR / "local-update.log"
 DEPLOY_WORKFLOW_PATH = ".github/workflows/deploy-pages.yml"
+UPDATE_WORKFLOW_PATH = ".github/workflows/update-dashboard.yml"
 CN_TZ = timezone(timedelta(hours=8))
 SLOT_TIMES = {"1445": "14:45", "1700": "17:00"}
 SLOT_KINDS = {"1445": "intraday", "1700": "close"}
@@ -283,13 +284,31 @@ def upload_files(
     raise RuntimeError(f"GitHub 提交连续失败：{last_error}")
 
 
-def find_workflow_id(client: gh.GitHubClient) -> int:
+def find_workflow_id(
+    client: gh.GitHubClient, workflow_path: str = DEPLOY_WORKFLOW_PATH
+) -> int:
     repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
     workflows = client.request("GET", f"{repo_path}/actions/workflows")
     for item in workflows.get("workflows", []):
-        if item.get("path") == DEPLOY_WORKFLOW_PATH:
+        if item.get("path") == workflow_path:
             return int(item["id"])
-    raise RuntimeError(f"找不到发布工作流：{DEPLOY_WORKFLOW_PATH}")
+    raise RuntimeError(f"找不到工作流：{workflow_path}")
+
+
+def dispatch_cloud_intraday_fallback() -> None:
+    """Ask GitHub Actions to rebuild 14:45 from its own network path."""
+    token = gh.load_token()
+    client = gh.GitHubClient(token)
+    repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
+    workflow_id = find_workflow_id(client, UPDATE_WORKFLOW_PATH)
+    client.request(
+        "POST",
+        f"{repo_path}/actions/workflows/{workflow_id}/dispatches",
+        {
+            "ref": gh.BRANCH,
+            "inputs": {"slot": "1445", "initialize": False},
+        },
+    )
 
 
 def dispatch_and_wait_deploy(
@@ -387,6 +406,11 @@ def main() -> int:
         action="store_true",
         help="强制重写已存在的当天 14:45 / 17:00 快照（回填时使用）",
     )
+    parser.add_argument(
+        "--no-cloud-fallback",
+        action="store_true",
+        help="14:45 本机失败时不自动请求云端补跑（手动调试用）",
+    )
     args = parser.parse_args()
     slot = args.slot
     started = time.monotonic()
@@ -458,6 +482,34 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001 - logged for scheduled runs
         total = time.monotonic() - started
         log(f"[ERROR] 本地快速更新失败（{total:.1f} 秒）：{exc}")
+        if (
+            slot == "1445"
+            and not args.no_cloud_fallback
+            and "14:46" <= now_cn().strftime("%H:%M") <= "15:15"
+        ):
+            marker = LOG_DIR / f"cloud-fallback-{now_cn().date().isoformat()}-1445.json"
+            if marker.is_file():
+                log("今天已经自动请求过云端 14:45 兜底，本次不重复请求")
+            else:
+                try:
+                    dispatch_cloud_intraday_fallback()
+                    marker.write_text(
+                        json.dumps(
+                            {
+                                "slot": "1445",
+                                "requested_at": now_cn().isoformat(),
+                                "error": str(exc),
+                            },
+                            ensure_ascii=False,
+                        ),
+                        encoding="utf-8",
+                    )
+                    log(
+                        "已自动请求云端 14:45 兜底（GitHub Actions）；"
+                        "云端会用历史分钟线取 14:45 价格，完成后自动发布"
+                    )
+                except Exception as fallback_exc:  # noqa: BLE001
+                    log(f"自动请求云端 14:45 兜底失败：{fallback_exc}")
         return 1
 
 
