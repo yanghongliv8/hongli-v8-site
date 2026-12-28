@@ -385,7 +385,7 @@ def main() -> int:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="强制重写已存在的当天 17:00 快照（校准回填使用）",
+        help="强制重写已存在的当天 14:45 / 17:00 快照（回填时使用）",
     )
     args = parser.parse_args()
     slot = args.slot
@@ -398,14 +398,15 @@ def main() -> int:
         sync_remote_slots(token)
         slot_file = ROOT / "data" / "slots" / f"{slot}.json"
         today = now_cn().date().isoformat()
-        if slot == "1700" and slot_file.is_file() and not args.force:
+        if slot_file.is_file() and not args.force:
             current = json.loads(slot_file.read_text(encoding="utf-8"))
             if (
-                current.get("snapshot_kind") == "close"
+                current.get("snapshot_kind") == SLOT_KINDS[slot]
                 and current.get("data_date") == today
                 and not current.get("initialized")
             ):
-                log("远端 17:00 收盘快照已是今天的官方数据，本次无需重跑")
+                label = "收盘快照" if slot == "1700" else "盘中快照"
+                log(f"远端 {SLOT_TIMES[slot]} {label}已是今天的数据，本次无需重跑")
                 return 0
         remote_close_date = ""
         close_file = ROOT / "data" / "slots" / "1700.json"
