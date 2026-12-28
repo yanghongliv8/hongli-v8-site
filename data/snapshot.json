@@ -275,7 +275,7 @@
           "log_return": -0.002059063841562078
         },
         "latest": {
-          "score": 82.95960933427008,
+          "score": 82.9596093342701,
           "valuation_pct": 0.9829,
           "macro_pct": 1.0,
           "technical_pct": 0.6000263242375602,
@@ -385,7 +385,7 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 90.47211173881541,
+          "model_total_raw": 90.47211173881543,
           "model_p_raw": {
             "valuation": 0.976123595505618,
             "macro": 0.8918539325842697,
@@ -393,7 +393,7 @@
             "overall": 0.9367977528089888
           },
           "baseline_values": {
-            "score": 74.96317250439519,
+            "score": 74.9631725043952,
             "valuation_pct": 1.0,
             "macro_pct": 0.9127494152717266,
             "technical_pct": 0.6285589772987847,
@@ -131950,7 +131950,7 @@
           "log_return": -0.004289626154795035
         },
         "latest": {
-          "score": 45.61759852617249,
+          "score": 45.6175985261725,
           "valuation_pct": 0.1182840425531915,
           "macro_pct": 0.6095035460992908,
           "technical_pct": 0.3951507092198581,
@@ -132060,7 +132060,7 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 83.31025032206978,
+          "model_total_raw": 83.31025032206979,
           "model_p_raw": {
             "valuation": 0.05540780141843971,
             "macro": 0.49069148936170215,
@@ -132068,7 +132068,7 @@
             "overall": 0.3355496453900709
           },
           "baseline_values": {
-            "score": 42.15144271866947,
+            "score": 42.15144271866948,
             "valuation_pct": 0.05959078014184395,
             "macro_pct": 0.3636163120567376,
             "technical_pct": 0.47681347517730494,
@@ -225364,7 +225364,7 @@
     "total": 26,
     "used_cache": [],
     "live": 26,
-    "fetched_at": "2026-12-28 19:15"
+    "fetched_at": "2026-12-28 20:46"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -225385,5 +225385,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-28 19:15"
+  "generated_at": "2026-12-28 20:46"
 }
