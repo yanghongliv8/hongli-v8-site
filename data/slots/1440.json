@@ -1,0 +1,149 @@
+{
+  "slot": "1440",
+  "slot_time": "14:40",
+  "generated_at": "2026-12-28 22:55",
+  "data_date": "2026-12-28",
+  "initialized": false,
+  "snapshot_kind": "intraday",
+  "capture_time": "14:40",
+  "pe_estimated": true,
+  "entries": [
+    {
+      "code": "932315",
+      "symbol": "932315.CSI",
+      "name": "中证全指红利质量指数",
+      "family": "quality",
+      "family_label": "红利质量",
+      "score": 82.96746934825049,
+      "valuation_pct": 0.9829,
+      "macro_pct": 1.0,
+      "technical_pct": 0.6000263242375602,
+      "overall_pct": 0.9769192419825072,
+      "log_return": 0.00048434859658557516
+    },
+    {
+      "code": "931468",
+      "symbol": "931468.CSI",
+      "name": "中证红利质量指数",
+      "family": "quality",
+      "family_label": "红利质量",
+      "score": 72.20143772976571,
+      "valuation_pct": 0.24902621147258597,
+      "macro_pct": 0.4191786323179391,
+      "technical_pct": 0.6839932860124833,
+      "overall_pct": 0.471811139399812,
+      "log_return": 0.00019130090620472805
+    },
+    {
+      "code": "932422",
+      "symbol": "932422.CSI",
+      "name": "中证A500红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 39.17940198427374,
+      "valuation_pct": 0.7028078051988509,
+      "macro_pct": 0.9161631753833375,
+      "technical_pct": 0.5146561108995881,
+      "overall_pct": 0.7317441521581116,
+      "log_return": 0.005003446864315261
+    },
+    {
+      "code": "000922",
+      "symbol": "000922.SH",
+      "name": "中证红利指数",
+      "family": "dividend",
+      "family_label": "红利",
+      "score": 51.7606962587041,
+      "valuation_pct": 0.0,
+      "macro_pct": 0.4076765957446809,
+      "technical_pct": 0.5494531914893618,
+      "overall_pct": 0.19571205673758862,
+      "log_return": 0.0032659426923567756
+    },
+    {
+      "code": "H30269",
+      "symbol": "H30269.CSI",
+      "name": "中证红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 50.23603503525047,
+      "valuation_pct": 0.27032198581560285,
+      "macro_pct": 0.5931765957446808,
+      "technical_pct": 0.4443205673758865,
+      "overall_pct": 0.3125595744680851,
+      "log_return": 0.0034948861132704815
+    },
+    {
+      "code": "H50040",
+      "symbol": "H50040.CSI",
+      "name": "上证红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 45.504828382319296,
+      "valuation_pct": 0.11606773049645391,
+      "macro_pct": 0.6112765957446809,
+      "technical_pct": 0.3942641843971631,
+      "overall_pct": 0.15108865248226952,
+      "log_return": 0.005475360362532162
+    },
+    {
+      "code": "000015",
+      "symbol": "000015.SH",
+      "name": "上证红利指数",
+      "family": "dividend",
+      "family_label": "红利",
+      "score": 42.89542950050913,
+      "valuation_pct": 0.09016666666666667,
+      "macro_pct": 0.4490765957446809,
+      "technical_pct": 0.24453404255319153,
+      "overall_pct": 0.14932056737588653,
+      "log_return": 0.006523521238036695
+    },
+    {
+      "code": "931446",
+      "symbol": "931446.CSI",
+      "name": "中证东方红红利低波动指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 35.03924974307912,
+      "valuation_pct": 0.008916312056737586,
+      "macro_pct": 0.25527659574468087,
+      "technical_pct": 0.42362907801418437,
+      "overall_pct": 0.09759432624113479,
+      "log_return": 0.004252125765157269
+    },
+    {
+      "code": "930955",
+      "symbol": "930955.CSI",
+      "name": "中证红利低波动100指数",
+      "family": "lowvol",
+      "family_label": "红利低波",
+      "score": 55.543160119330466,
+      "valuation_pct": 0.2536744680851064,
+      "macro_pct": 0.7052765957446809,
+      "technical_pct": 0.3595900709219858,
+      "overall_pct": 0.29060567375886526,
+      "log_return": 0.0027839021573193828
+    }
+  ],
+  "benchmark_entries": [
+    {
+      "code": "000905",
+      "symbol": "000905.SH",
+      "name": "中证500",
+      "log_return": -0.0016554341214971222
+    },
+    {
+      "code": "000852",
+      "symbol": "000852.SH",
+      "name": "中证1000",
+      "log_return": -0.00685085421539095
+    },
+    {
+      "code": "932000",
+      "symbol": "932000.CSI",
+      "name": "中证2000",
+      "log_return": -0.007439823832896482
+    }
+  ]
+}
