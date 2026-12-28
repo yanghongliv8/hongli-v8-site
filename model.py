@@ -510,7 +510,7 @@ def _intraday_unavailable(reason: str, target_time: str) -> dict[str, Any]:
 def apply_intraday_snapshot(
     raw: dict[str, dict[str, Any]],
     config: dict[str, Any],
-    target_time: str = "14:45",
+    target_time: str = "14:40",
 ) -> dict[str, Any]:
     """Append a synthetic intraday day to daily raw data.
 
@@ -1114,7 +1114,7 @@ def position_k_history_for(
     Each point uses the same 20-day rolling inputs as position_model_for:
     20-day annualised volatility, 20-day max drawdown and the 5/20-day
     turnover ratio.  Intraday synthetic rows are excluded so the value on a
-    date does not change between the 14:45 and 17:00 captures.
+    date does not change between the 14:40 and 17:00 captures.
     """
     index_rows = _position_rows_from_index(raw, code, "")
     if len(index_rows) < 21:

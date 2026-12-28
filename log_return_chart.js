@@ -166,7 +166,7 @@
     if (appended) {
       rows.push(
         '<div class="chart-tooltip-row">' +
-          '<span><i style="background:' + curveColor + '"></i>14:45 盘中</span>' +
+          '<span><i style="background:' + curveColor + '"></i>14:40 盘中</span>' +
           '<span>' + numberText(number) + '</span></div>'
       );
     } else {
@@ -179,7 +179,7 @@
     if (intraday && !appended && index === intraday.index) {
       rows.push(
         '<div class="chart-tooltip-row">' +
-          '<span><i style="background:#b45309"></i>14:45 盘中</span>' +
+          '<span><i style="background:#b45309"></i>14:40 盘中</span>' +
           '<span>' + numberText(intraday.value) + '</span></div>'
       );
     }
@@ -268,7 +268,7 @@
     ticks.forEach(function (local) {
       var globalIndex = currentStart + local;
       var label = spanDays > 400 ? dates[globalIndex].slice(0, 7) : dates[globalIndex].slice(5);
-      if (intraday && intraday.appended && globalIndex === intraday.index) label = '14:45';
+      if (intraday && intraday.appended && globalIndex === intraday.index) label = '14:40';
       ctx.fillText(label, xFor(local, count), layout.top + layout.plotH + 9);
     });
     ctx.restore();

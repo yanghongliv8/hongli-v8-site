@@ -40,10 +40,10 @@ SITE_REFERENCE_FILES = (
     "author_list_2026-12-09_top.jpg",
 )
 SLOT_TIMES = {
-    "1445": "14:45",
+    "1440": "14:40",
     "1700": "17:00",
 }
-SLOT_ORDER = ("1445", "1700")
+SLOT_ORDER = ("1440", "1700")
 DAILY_HISTORY_DIR = ROOT / "data" / "history" / "daily"
 DAILY_CHART_CSS_PATH = ROOT / "daily_chart.css"
 DAILY_CHART_JS_PATH = ROOT / "daily_chart.js"
@@ -580,7 +580,7 @@ def _daily_chart_html(
         f'综合分位 <b>{float(latest["overall_pct"]):.2f}%</b>'
     )
     footnote = (
-        "每个交易日只保留 17:00 收盘后的一个点，14:45 盘中不写入曲线。"
+        "每个交易日只保留 17:00 收盘后的一个点，14:40 盘中不写入曲线。"
         f"曲线为先按原模型计算、再套用 {calibrated} 固定偏移校准的自建结果；"
         "12-18 点采用校准后的历史存档。起点为各指数可用的样本起点。"
     )
@@ -590,7 +590,7 @@ def _daily_chart_html(
           <div>
             <span class="chart-kicker">DAILY 5 SCORES</span>
             <h2 id="daily-chart-title">每日 5 个分数 · 17:00 收盘</h2>
-            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:45 盘中数据不进入曲线；虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个数值。</p>
+            <p class="chart-sub">每个交易日只留 17:00 收盘后的一个点，14:40 盘中数据不进入曲线；虚线为研究阈值：≥70 买点区、&lt;45 卖点区。移动鼠标或点按曲线查看当天 5 个数值。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="时间范围">
             {buttons_html}
@@ -660,7 +660,7 @@ def _log_return_chart_html(
                 "appended": True,
             }
     elif latest_data_date == close_dates[-1]:
-        snap = _load_slot_snapshots().get("1445")
+        snap = _load_slot_snapshots().get("1440")
         data_date = str(snap.get("data_date") or "") if snap else ""
         if data_date == close_dates[-1]:
             for item in list(snap.get("entries", [])) + list(
@@ -722,12 +722,12 @@ def _log_return_chart_html(
         intraday_value = float(intraday["value"])
         if intraday["date"] == close_dates[-1]:
             summary += (
-                f' / 14:45（{intraday_date}）：'
+                f' / 14:40（{intraday_date}）：'
                 f'<b>{intraday_value:+.2f}%</b>'
             )
         else:
             summary += (
-                f' / 14:45（{intraday_date}）：'
+                f' / 14:40（{intraday_date}）：'
                 f'<b>{intraday_value:+.2f}%</b> / 17:00 待更新'
             )
     summary += (
@@ -747,7 +747,7 @@ def _log_return_chart_html(
     )
     footnote = (
         "日对数收益率 = 100×ln(当日指数/前一日收盘)，跨期可直接相加。"
-        "曲线按每个交易日 17:00 收盘点绘制；当日 14:45 有盘中快照时先补在曲线末端，"
+        "曲线按每个交易日 17:00 收盘点绘制；当日 14:40 有盘中快照时先补在曲线末端，"
         "17:00 收盘后换成收盘点。"
         f"止盈线/风险边界按{window_label}日对数收益率的 95% / 5% 分位绘制，"
         "仅作研究参考，不是投资建议。下方「仓位纪律模型」给出攻略口径的 k、x1、x2；"
@@ -759,7 +759,7 @@ def _log_return_chart_html(
           <div>
             <span class="chart-kicker">DAILY LOG RETURN</span>
             <h2 id="log-return-chart-title">对数收益率曲线</h2>
-            <p class="chart-sub">日对数收益率；曲线按 17:00 收盘，14:45 盘中快照会提前补在末端。虚线为{window_label} 95% / 5% 分位的止盈线和风险边界。</p>
+            <p class="chart-sub">日对数收益率；曲线按 17:00 收盘，14:40 盘中快照会提前补在末端。虚线为{window_label} 95% / 5% 分位的止盈线和风险边界。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="对数收益率时间范围">
             {buttons_html}
@@ -1090,7 +1090,7 @@ def _k_history_chart_html(entry: dict[str, Any]) -> str:
         for key, label in DAILY_CHART_RANGES
     )
     footnote = (
-        "K 值按每个交易日 17:00 官方收盘数据重算；14:45 盘中估算不写入。"
+        "K 值按每个交易日 17:00 官方收盘数据重算；14:40 盘中估算不写入。"
         "k_raw 使用滚动 20 日年化波动、20 日最大回撤和近5/20日成交额放大；"
         f"实际 k = min({k_cap:.4f}, k_raw)。数据源：{source}。"
         "K、x1、x2 与 w/w0 无关；20日窗口的起点为各序列可用样本起点。"
@@ -2027,8 +2027,8 @@ def _compare_context(
     compare_date = max(
         str(item.get("generated_at", "")) for item in snapshots.values()
     )[:10]
-    # Keep the latest 14:45 and the latest 17:00 even when the 17:00 close is
-    # still from the previous trading day.  This is what lets the 14:45 update
+    # Keep the latest 14:40 and the latest 17:00 even when the 17:00 close is
+    # still from the previous trading day.  This is what lets the 14:40 update
     # be compared against yesterday's close until today's close is published.
     active = {
         slot: item
@@ -2056,9 +2056,9 @@ def _slot_summary_html(
             status = "已更新"
             if (
                 slot == "1700"
-                and "1445" in active
+                and "1440" in active
                 and str(snap.get("data_date", ""))
-                < str(active["1445"].get("data_date", ""))
+                < str(active["1440"].get("data_date", ""))
             ):
                 status = "上一交易日收盘"
             meta = (
@@ -2112,17 +2112,17 @@ def _compare_notices_html(
     if not active:
         notices.append(
             '<div class="notice notice--warn"><strong>暂无数据：</strong>'
-            "还没有可用的时间点快照；任务会在每天 14:45 和 17:00 生成。</div>"
+            "还没有可用的时间点快照；任务会在每天 14:40 和 17:00 生成。</div>"
         )
         return "\n".join(notices)
     if any(item.get("initialized") for item in active.values()):
         notices.append(
             '<div class="notice"><strong>初始化快照：</strong>'
-            "当前包含首次正式定时更新前的预览数据；之后每天 14:45 / 17:00 会自动替换。</div>"
+            "当前包含首次正式定时更新前的预览数据；之后每天 14:40 / 17:00 会自动替换。</div>"
         )
-    missing_1445 = "1445" not in active
+    missing_1440 = "1440" not in active
     missing_1700 = "1700" not in active
-    if missing_1445 and missing_1700:
+    if missing_1440 and missing_1700:
         pass
     elif missing_1700:
         notices.append(
@@ -2130,25 +2130,25 @@ def _compare_notices_html(
             "今日 17:00 官方收盘数据尚未发布或快照还没生成；数据发布后晚间会自动重试，"
             "补齐后本页会同时显示两个时段的对比。</div>"
         )
-    elif missing_1445:
+    elif missing_1440:
         notices.append(
-            '<div class="notice notice--warn"><strong>14:45 无记录：</strong>'
-            "今日 14:45 没有可用快照（可能非交易日或分钟行情不可用）；当前只显示 17:00 结果。</div>"
+            '<div class="notice notice--warn"><strong>14:40 无记录：</strong>'
+            "今日 14:40 没有可用快照（可能非交易日或分钟行情不可用）；当前只显示 17:00 结果。</div>"
         )
-    if not missing_1445 and not missing_1700:
-        date_1445 = str(active["1445"].get("data_date", ""))
+    if not missing_1440 and not missing_1700:
+        date_1440 = str(active["1440"].get("data_date", ""))
         date_1700 = str(active["1700"].get("data_date", ""))
-        if date_1445 != date_1700:
-            if date_1700 < date_1445:
+        if date_1440 != date_1700:
+            if date_1700 < date_1440:
                 detail = (
-                    "17:00 仍为上一交易日收盘，先与今天的 14:45 快照对比；"
+                    "17:00 仍为上一交易日收盘，先与今天的 14:40 快照对比；"
                     "今天 17:00 收盘数据发布后会替换。"
                 )
             else:
                 detail = "两个时点来自不同日期，请以各自标注为准。"
             notices.append(
                 '<div class="notice"><strong>跨日对比：</strong>'
-                f"14:45 为 {html.escape(date_1445)}，17:00 为 {html.escape(date_1700)}；"
+                f"14:40 为 {html.escape(date_1440)}，17:00 为 {html.escape(date_1700)}；"
                 f"{detail}</div>"
             )
     return "\n".join(notices)
@@ -2197,7 +2197,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
             f" · 数据 {html.escape(str(snap.get('data_date', '')))}</span></th>"
         )
     delta_head = (
-        f'<th colspan="3" rowspan="2" class="delta-head">{SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}'
+        f'<th colspan="3" rowspan="2" class="delta-head">{SLOT_TIMES["1700"]} − {SLOT_TIMES["1440"]}'
         "<span>综合分 / 综合分位 / 对数收益率</span></th>"
         if both
         else ""
@@ -2237,7 +2237,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
                 ]
             )
         if both:
-            old = by_slot["1445"].get(code)
+            old = by_slot["1440"].get(code)
             new = by_slot["1700"].get(code)
             if old and new:
                 cells.append(
@@ -2316,7 +2316,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
                     cells.append(f'<div class="m-cell m-val">{text}</div>')
             if both:
                 if len(values) == 2:
-                    delta = values["1700"] - values["1445"]
+                    delta = values["1700"] - values["1440"]
                     suffix = ""
                     if is_pct:
                         delta *= 100.0
@@ -2350,7 +2350,7 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
     return (
         '<div class="desktop-compare">'
         '<div class="table-wrap">'
-        f'<table class="compare-table" aria-label="{SLOT_TIMES["1445"]} 与 {SLOT_TIMES["1700"]} 九只红利指数对比">'
+        f'<table class="compare-table" aria-label="{SLOT_TIMES["1440"]} 与 {SLOT_TIMES["1700"]} 九只红利指数对比">'
         "<thead>"
         '<tr><th rowspan="2" class="col-index">指数</th>'
         f"{''.join(groups)}{delta_head}</tr>"
@@ -2358,8 +2358,8 @@ def _compare_table_html(active: dict[str, dict[str, Any]]) -> str:
         "</thead>"
         f"<tbody>{''.join(body_rows)}</tbody>"
         "</table></div>"
-        f'<div class="table-foot">综合分变化 = {SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}；综合分位变化单位为百分点（pp）。'
-        " 对数收益率 = 100×ln(指数/前一交易日收盘)，14:45 用盘中价、17:00 用收盘价；其变化单位为百分点（pp），等于下午时段的对数收益率。"
+        f'<div class="table-foot">综合分变化 = {SLOT_TIMES["1700"]} − {SLOT_TIMES["1440"]}；综合分位变化单位为百分点（pp）。'
+        " 对数收益率 = 100×ln(指数/前一交易日收盘)，14:40 用盘中价、17:00 用收盘价；其变化单位为百分点（pp），等于下午时段的对数收益率。"
         "只有同一天两个时段都有快照时才显示两列和变化。</div>"
         "</div>"
         f'<div class="mobile-compare">{"".join(mobile_cards)}</div>'
@@ -2402,7 +2402,7 @@ def _broad_compare_html(
             f" · 数据 {html.escape(str(snap.get('data_date', '')))}</span></th>"
         )
     delta_head = (
-        f'<th rowspan="2" class="delta-head">{SLOT_TIMES["1700"]} − {SLOT_TIMES["1445"]}'
+        f'<th rowspan="2" class="delta-head">{SLOT_TIMES["1700"]} − {SLOT_TIMES["1440"]}'
         "<span>对数收益率</span></th>"
         if both
         else ""
@@ -2430,7 +2430,7 @@ def _broad_compare_html(
             if len(values) == 2:
                 cells.append(
                     _delta_cell(
-                        (values["1700"] - values["1445"]) * 100.0,
+                        (values["1700"] - values["1440"]) * 100.0,
                         " pp",
                     )
                 )
@@ -2464,7 +2464,7 @@ def _broad_compare_html(
             )
         if both:
             if len(values) == 2:
-                delta = (values["1700"] - values["1445"]) * 100.0
+                delta = (values["1700"] - values["1440"]) * 100.0
                 if abs(delta) < 0.005:
                     delta_class, sign = "delta-zero", ""
                 elif delta > 0:
@@ -2497,7 +2497,7 @@ def _broad_compare_html(
         '<span class="kicker">BROAD MARKET · TIME-SLOT RETURNS</span>'
         '<h2 id="broad-compare-title">宽基参照 · 两时段对数收益率</h2>'
         "</div><p>中证500 / 中证1000 / 中证2000 没有红利五因子评分，"
-        "因此单独成表，只看 14:45 与 17:00 的对数收益率；点击名称进入各自的对数收益率曲线和仓位纪律模型。</p></div>"
+        "因此单独成表，只看 14:40 与 17:00 的对数收益率；点击名称进入各自的对数收益率曲线和仓位纪律模型。</p></div>"
         '<div class="desktop-compare">'
         '<div class="table-wrap">'
         '<table class="compare-table compare-table--broad" '
@@ -2527,7 +2527,7 @@ def render_compare_html(
     compare_date, active = _compare_context(snapshots)
     template = COMPARE_TEMPLATE_PATH.read_text(encoding="utf-8")
     replacements = {
-        "%%PAGE_TITLE%%": "14:45 盘中 / 17:00 收盘对比 · 九只红利 + 三只宽基",
+        "%%PAGE_TITLE%%": "14:40 盘中 / 17:00 收盘对比 · 九只红利 + 三只宽基",
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%COMPARE_DATE%%": html.escape(compare_date or "—"),
         "%%LATEST_ANCHOR_DATE%%": html.escape(
@@ -2584,7 +2584,7 @@ def main() -> int:
     parser.add_argument(
         "--slot",
         choices=tuple(SLOT_TIMES),
-        help="把本次构建保存为该定时时间点的快照（14:45 盘中估算或 17:00 收盘数据）。",
+        help="把本次构建保存为该定时时间点的快照（14:40 盘中估算或 17:00 收盘数据）。",
     )
     parser.add_argument(
         "--init-slots",
@@ -2602,11 +2602,11 @@ def main() -> int:
     slot_skip_reason = ""
     try:
         config = model.load_config()
-        intraday_requested = args.slot == "1445" and not args.init_slots
+        intraday_requested = args.slot == "1440" and not args.init_slots
         bundle = model.prepare_model(
             config,
             offline=args.offline,
-            intraday_at="14:45" if intraday_requested else None,
+            intraday_at="14:40" if intraday_requested else None,
         )
         if args.slot == "1700" and not args.init_slots:
             try:
@@ -2636,14 +2636,14 @@ def main() -> int:
                 _write_slot_snapshot(bundle, slot, init=True)
         elif args.slot:
             today = model.now_cn().date().isoformat()
-            if args.slot == "1445":
+            if args.slot == "1440":
                 intraday = bundle.get("intraday") or {}
                 if intraday.get("available"):
-                    _write_slot_snapshot(bundle, "1445", init=False)
+                    _write_slot_snapshot(bundle, "1440", init=False)
                     slot_written = True
                 else:
                     slot_skip_reason = (
-                        "今日 14:45 分钟行情不可用："
+                        "今日 14:40 分钟行情不可用："
                         f"{intraday.get('reason', '未知原因')}"
                     )
             elif args.slot == "1700":
@@ -2745,7 +2745,7 @@ def main() -> int:
     if args.offline:
         print("[MODE] offline")
     if args.init_slots:
-        print("[OK] 时间点快照：已初始化 14:45 与 17:00")
+        print("[OK] 时间点快照：已初始化 14:40 与 17:00")
     elif args.slot:
         if slot_written:
             print(f"[OK] 时间点快照：已更新 {args.slot}（{SLOT_TIMES[args.slot]}）")

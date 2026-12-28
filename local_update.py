@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fast local update for the 14:45 and 17:00 snapshots.
+"""Fast local update for the 14:40 and 17:00 snapshots.
 
 This script is meant to run on the laptop:
 1. Build the selected snapshot locally (same model as build.py).
@@ -36,8 +36,8 @@ LOG_FILE = LOG_DIR / "local-update.log"
 DEPLOY_WORKFLOW_PATH = ".github/workflows/deploy-pages.yml"
 UPDATE_WORKFLOW_PATH = ".github/workflows/update-dashboard.yml"
 CN_TZ = timezone(timedelta(hours=8))
-SLOT_TIMES = {"1445": "14:45", "1700": "17:00"}
-SLOT_KINDS = {"1445": "intraday", "1700": "close"}
+SLOT_TIMES = {"1440": "14:40", "1700": "17:00"}
+SLOT_KINDS = {"1440": "intraday", "1700": "close"}
 
 
 def now_cn() -> datetime:
@@ -85,7 +85,7 @@ def run_local_build(
         if slot == "1700":
             log("官方收盘数据尚未发布或 17:00 快照已存在，本次不写入")
             return elapsed, None, True
-        raise RuntimeError("本地构建未写入 14:45 快照（非交易日或分钟行情不可用）")
+        raise RuntimeError("本地构建未写入 14:40 快照（非交易日或分钟行情不可用）")
     if not slot_file.is_file():
         raise RuntimeError(f"没有生成 {slot} 快照文件")
     payload = json.loads(slot_file.read_text(encoding="utf-8"))
@@ -109,7 +109,7 @@ def sync_remote_slots(token: str) -> None:
     """Make the local compare page use the latest remote 17:00 close slot."""
     client = gh.GitHubClient(token)
     repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
-    for slot in ("1445", "1700"):
+    for slot in ("1440", "1700"):
         try:
             content = client.request(
                 "GET",
@@ -296,7 +296,7 @@ def find_workflow_id(
 
 
 def dispatch_cloud_intraday_fallback() -> None:
-    """Ask GitHub Actions to rebuild 14:45 from its own network path."""
+    """Ask GitHub Actions to rebuild 14:40 from its own network path."""
     token = gh.load_token()
     client = gh.GitHubClient(token)
     repo_path = f"/repos/{gh.OWNER}/{gh.REPO}"
@@ -306,7 +306,7 @@ def dispatch_cloud_intraday_fallback() -> None:
         f"{repo_path}/actions/workflows/{workflow_id}/dispatches",
         {
             "ref": gh.BRANCH,
-            "inputs": {"slot": "1445", "initialize": False},
+            "inputs": {"slot": "1440", "initialize": False},
         },
     )
 
@@ -393,8 +393,8 @@ def main() -> int:
     parser.add_argument(
         "--slot",
         choices=tuple(SLOT_TIMES),
-        default="1445",
-        help="要计算发布的快照时段（默认 1445）",
+        default="1440",
+        help="要计算发布的快照时段（默认 1440）",
     )
     parser.add_argument(
         "--skip-weekend",
@@ -404,12 +404,12 @@ def main() -> int:
     parser.add_argument(
         "--force",
         action="store_true",
-        help="强制重写已存在的当天 14:45 / 17:00 快照（回填时使用）",
+        help="强制重写已存在的当天 14:40 / 17:00 快照（回填时使用）",
     )
     parser.add_argument(
         "--no-cloud-fallback",
         action="store_true",
-        help="14:45 本机失败时不自动请求云端补跑（手动调试用）",
+        help="14:40 本机失败时不自动请求云端补跑（手动调试用）",
     )
     args = parser.parse_args()
     slot = args.slot
@@ -444,7 +444,7 @@ def main() -> int:
             if slot == "1700":
                 log("17:00 官方收盘数据尚未发布，等待后续重试")
                 return 0
-            raise RuntimeError("14:45 分钟快照未写入")
+            raise RuntimeError("14:40 分钟快照未写入")
         if payload is None:
             raise RuntimeError(f"{slot} 构建没有返回快照数据")
         generated_at = str(payload.get("generated_at", ""))
@@ -483,20 +483,20 @@ def main() -> int:
         total = time.monotonic() - started
         log(f"[ERROR] 本地快速更新失败（{total:.1f} 秒）：{exc}")
         if (
-            slot == "1445"
+            slot == "1440"
             and not args.no_cloud_fallback
-            and "14:46" <= now_cn().strftime("%H:%M") <= "15:15"
+            and "14:41" <= now_cn().strftime("%H:%M") <= "15:35"
         ):
-            marker = LOG_DIR / f"cloud-fallback-{now_cn().date().isoformat()}-1445.json"
+            marker = LOG_DIR / f"cloud-fallback-{now_cn().date().isoformat()}-1440.json"
             if marker.is_file():
-                log("今天已经自动请求过云端 14:45 兜底，本次不重复请求")
+                log("今天已经自动请求过云端 14:40 兜底，本次不重复请求")
             else:
                 try:
                     dispatch_cloud_intraday_fallback()
                     marker.write_text(
                         json.dumps(
                             {
-                                "slot": "1445",
+                                "slot": "1440",
                                 "requested_at": now_cn().isoformat(),
                                 "error": str(exc),
                             },
@@ -505,11 +505,11 @@ def main() -> int:
                         encoding="utf-8",
                     )
                     log(
-                        "已自动请求云端 14:45 兜底（GitHub Actions）；"
-                        "云端会用历史分钟线取 14:45 价格，完成后自动发布"
+                        "已自动请求云端 14:40 兜底（GitHub Actions）；"
+                        "云端会用历史分钟线取 14:40 价格，完成后自动发布"
                     )
                 except Exception as fallback_exc:  # noqa: BLE001
-                    log(f"自动请求云端 14:45 兜底失败：{fallback_exc}")
+                    log(f"自动请求云端 14:40 兜底失败：{fallback_exc}")
         return 1
 
 
