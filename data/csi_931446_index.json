@@ -52417,6 +52417,24 @@
       "tradingValue": 496.34,
       "consNumber": 100.0,
       "peg": 9.25
+    },
+    {
+      "tradeDate": "20261228",
+      "indexCode": "931446",
+      "indexNameCnAll": "中证东方红红利低波动指数",
+      "indexNameCn": "东证红利低波",
+      "indexNameEnAll": "CSI Dongfanghong Dividend Low Volatility Index",
+      "indexNameEn": "DFH Dividend Low Volatility",
+      "open": 3533.95,
+      "high": 3555.39,
+      "low": 3530.36,
+      "close": 3553.15,
+      "change": 16.57,
+      "changePct": 0.47,
+      "tradingVol": 5440947169.0,
+      "tradingValue": 499.35,
+      "consNumber": 100.0,
+      "peg": 9.26
     }
   ],
   "success": true

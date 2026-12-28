@@ -52435,6 +52435,24 @@
       "tradingValue": 333.0,
       "consNumber": 100.0,
       "peg": 9.1
+    },
+    {
+      "tradeDate": "20261228",
+      "indexCode": "930955",
+      "indexNameCnAll": "中证红利低波动100指数",
+      "indexNameCn": "红利低波100",
+      "indexNameEnAll": "CSI Dividend Low Volatility 100 Index",
+      "indexNameEn": "Dividend Low Volatility100",
+      "open": 11974.2,
+      "high": 12035.12,
+      "low": 11945.08,
+      "close": 12022.76,
+      "change": 34.73,
+      "changePct": 0.29,
+      "tradingVol": 3740212010.0,
+      "tradingValue": 375.47,
+      "consNumber": 100.0,
+      "peg": 9.13
     }
   ],
   "success": true
