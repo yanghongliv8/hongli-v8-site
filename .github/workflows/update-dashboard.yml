@@ -66,6 +66,11 @@ jobs:
           echo "slot=$slot" >> "$GITHUB_OUTPUT"
           echo "本次时间点：$slot"
 
+      - name: Backfill missing 14:45 snapshot
+        if: ${{ steps.slot.outputs.slot == '1700' && inputs.initialize != true }}
+        shell: bash
+        run: python backfill_1445.py
+
       - name: Build dashboard
         shell: bash
         env:
