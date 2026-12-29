@@ -426,7 +426,7 @@ class AnchorTests(unittest.TestCase):
             ["000905", "000852", "932000"],
         )
         for item in broad:
-            expected_configured_cap = {"000905": 0.30, "000852": 0.30, "932000": 0.30}[
+            expected_configured_cap = {"000905": 0.65, "000852": 0.45, "932000": 0.70}[
                 item["code"]
             ]
             self.assertGreater(len(item["history"]), 200)
@@ -443,6 +443,7 @@ class AnchorTests(unittest.TestCase):
             self.assertIsNotNone(item["backtest"])
             self.assertEqual(item["backtest"]["max_position_mode"], "rolling")
             self.assertEqual(item["backtest"]["trend_ma_days"], 40)
+            self.assertEqual(item["backtest"]["trend_action"], "block_buy")
             self.assertAlmostEqual(
                 item["backtest"]["configured_max_position"], expected_configured_cap
             )
@@ -450,15 +451,19 @@ class AnchorTests(unittest.TestCase):
             self.assertAlmostEqual(
                 item["backtest"]["max_position"], dynamic_cap["current_cap"]
             )
-            self.assertEqual(
-                dynamic_cap["candidates_pct"],
-                [30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0],
-            )
+            expected_candidates = {
+                "000905": [30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0],
+                "000852": [30.0, 35.0, 40.0, 45.0],
+                "932000": [30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0],
+            }[item["code"]]
+            self.assertEqual(dynamic_cap["candidates_pct"], expected_candidates)
             self.assertEqual(dynamic_cap["lookback_days"], 40)
             self.assertAlmostEqual(dynamic_cap["hysteresis_pct"], 3.0)
             self.assertIsNotNone(dynamic_cap["latest_window_start"])
             self.assertEqual(len(dynamic_cap["history"]), 10)
-            self.assertEqual(len(dynamic_cap["candidate_returns"]), 9)
+            self.assertEqual(
+                len(dynamic_cap["candidate_returns"]), len(expected_candidates)
+            )
             self.assertIn("above_trend_ma", item["backtest"])
             self.assertIsNotNone(item["backtest"]["trend_ma_latest"])
             self.assertIn("strategy_return", item["backtest"])
@@ -467,14 +472,8 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("two_month_return", item["backtest"])
             self.assertIn("two_month_max_drawdown", item["backtest"])
             self.assertAlmostEqual(item["backtest"]["sell_profit_target"], 0.10)
-            self.assertEqual(
-                item["backtest"]["loss_sell_count"],
-                item["backtest"]["trend_loss_sell_count"],
-            )
-            self.assertEqual(
-                item["backtest"]["full_loss_sell_count"],
-                item["backtest"]["full_trend_loss_sell_count"],
-            )
+            self.assertEqual(item["backtest"]["loss_sell_count"], 0)
+            self.assertEqual(item["backtest"]["full_loss_sell_count"], 0)
             self.assertGreater(item["backtest"]["sell_count"], 0)
             self.assertGreater(item["backtest"]["full_sell_count"], 0)
             for field in ("daily_return", "return20", "return60"):
@@ -510,6 +509,7 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("当前重选依据", page)
             self.assertIn("最近 10 个交易日的两月窗口", page)
             self.assertIn("最近 40 个交易日", page)
+            self.assertIn("不强制卖出", page)
             self.assertIn("x2 不单独触发卖出", page)
             self.assertIn("历史滚动一年", page)
             self.assertIn("对数收益率曲线", page)
@@ -526,9 +526,10 @@ class AnchorTests(unittest.TestCase):
         )
         self.assertEqual(
             self.config["position_model"]["max_position_pct_by_code"],
-            {"000905": 30.0, "000852": 30.0, "932000": 30.0},
+            {"000905": 65.0, "000852": 45.0, "932000": 70.0},
         )
         self.assertEqual(self.config["position_model"]["trend_ma_days"], 40)
+        self.assertEqual(self.config["position_model"]["trend_action"], "block_buy")
         self.assertEqual(
             self.config["position_model"]["dynamic_max_position"],
             {
@@ -545,6 +546,21 @@ class AnchorTests(unittest.TestCase):
                     65.0,
                     70.0,
                 ],
+                "candidates_pct_by_code": {
+                    "000905": [30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0],
+                    "000852": [30.0, 35.0, 40.0, 45.0],
+                    "932000": [
+                        30.0,
+                        35.0,
+                        40.0,
+                        45.0,
+                        50.0,
+                        55.0,
+                        60.0,
+                        65.0,
+                        70.0,
+                    ],
+                },
                 "hysteresis_pct": 3.0,
             },
         )

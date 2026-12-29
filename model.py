@@ -1236,6 +1236,7 @@ def _simulate_position_strategy(
     max_weight: float | None = None,
     cap_by_date: dict[str, float] | None = None,
     trend_ma: dict[str, float] | None = None,
+    trend_action: str = "exit",
 ) -> dict[str, Any] | None:
     """Daily long-only simulation with a separate profit-taking sell rule.
 
@@ -1301,11 +1302,23 @@ def _simulate_position_strategy(
             cap = cap_by_date[day]
         if cap is not None and base_weight > 0:
             x1 = min(x1, cap / base_weight)
+        above_trend = True
         if trend_ma is not None:
             moving_average = trend_ma.get(day)
             if moving_average is not None and price <= moving_average:
-                return ("SELL", 0.0, "trend")
-        if x < x1 and not point.get("k_paused"):
+                above_trend = False
+                if trend_action == "exit":
+                    return ("SELL", 0.0, "trend")
+                if (
+                    trend_action == "profit_exit"
+                    and net_profit(price) >= sell_profit_target
+                ):
+                    return ("SELL", 0.0, "profit")
+        if (
+            x < x1
+            and not point.get("k_paused")
+            and (trend_action not in {"block_buy", "profit_exit"} or above_trend)
+        ):
             return ("BUY", min(1.0, base_weight * x1), "buy")
         if x > x1 * (1.0 + 1e-6) and net_profit(price) >= sell_profit_target:
             return ("SELL", min(1.0, base_weight * x1), "profit")
@@ -1415,6 +1428,7 @@ def _select_dynamic_caps(
     fee: float,
     sell_profit_target: float,
     trend_ma: dict[str, float] | None,
+    trend_action: str,
     candidates: list[float],
     lookback: int,
     hysteresis: float,
@@ -1446,6 +1460,7 @@ def _select_dynamic_caps(
             sell_profit_target=sell_profit_target,
             max_weight=candidate,
             trend_ma=trend_ma,
+            trend_action=trend_action,
         )
         if not result:
             return None, None
@@ -1556,6 +1571,7 @@ def position_strategy_backtest_for(
     )
     configured_max_weight = _position_max_weight_for(code, position_config)
     trend_ma_days = int(position_config.get("trend_ma_days", 0) or 0)
+    trend_action = str(position_config.get("trend_action", "exit"))
     trend_ma = (
         _moving_average_by_date(rows, trend_ma_days) if trend_ma_days > 0 else None
     )
@@ -1563,10 +1579,13 @@ def position_strategy_backtest_for(
     dynamic_meta: dict[str, Any] | None = None
     cap_by_date: dict[str, float] | None = None
     max_weight = configured_max_weight
-    if bool(dynamic_config.get("enabled", False)) and trend_ma is not None:
-        candidates_pct = dynamic_config.get("candidates_pct") or [
-            configured_max_weight * 100.0
-        ]
+    if bool(dynamic_config.get("enabled", False)):
+        candidates_by_code = dynamic_config.get("candidates_pct_by_code") or {}
+        candidates_pct = (
+            candidates_by_code.get(code)
+            or dynamic_config.get("candidates_pct")
+            or [configured_max_weight * 100.0]
+        )
         default_pct = dynamic_config.get("default_pct")
         if default_pct is None:
             default_pct = configured_max_weight * 100.0
@@ -1578,6 +1597,7 @@ def position_strategy_backtest_for(
             fee=fee,
             sell_profit_target=sell_profit_target,
             trend_ma=trend_ma,
+            trend_action=trend_action,
             candidates=[float(value) / 100.0 for value in candidates_pct],
             lookback=int(dynamic_config.get("lookback_days", 40)),
             hysteresis=float(dynamic_config.get("hysteresis_pct", 0.0)) / 100.0,
@@ -1597,6 +1617,7 @@ def position_strategy_backtest_for(
         max_weight=max_weight,
         cap_by_date=cap_by_date,
         trend_ma=trend_ma,
+        trend_action=trend_action,
     )
     if not last:
         return None
@@ -1610,6 +1631,7 @@ def position_strategy_backtest_for(
         max_weight=max_weight,
         cap_by_date=cap_by_date,
         trend_ma=trend_ma,
+        trend_action=trend_action,
     )
     if not full:
         return None
@@ -1694,6 +1716,7 @@ def position_strategy_backtest_for(
             "rolling" if dynamic_meta is not None else "fixed"
         ),
         "dynamic_max_position": dynamic_meta,
+        "trend_action": trend_action,
         "trend_ma_days": trend_ma_days,
         "trend_ma_latest": (
             trend_ma.get(last["end_date"]) if trend_ma is not None else None
@@ -1745,6 +1768,7 @@ def position_strategy_backtest_for(
         "two_month_start_date": two_month_start_date,
         "two_month_return": two_month_return,
         "two_month_max_drawdown": two_month_mdd,
+        "latest_exposure": full["curve"][-1][2],
     }
 
 
