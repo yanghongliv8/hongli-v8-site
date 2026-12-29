@@ -225454,7 +225454,7 @@
     "total": 26,
     "used_cache": [],
     "live": 26,
-    "fetched_at": "2026-12-29 21:50"
+    "fetched_at": "2026-12-29 22:34"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -225475,5 +225475,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-29 21:50"
+  "generated_at": "2026-12-29 22:34"
 }
