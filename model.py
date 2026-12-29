@@ -1009,6 +1009,16 @@ def _position_c1_for(code: str, position_config: dict[str, Any]) -> float:
     return float(position_config.get("c1", 3.0))
 
 
+def _position_max_weight_for(
+    code: str, position_config: dict[str, Any]
+) -> float:
+    overrides = position_config.get("max_position_pct_by_code") or {}
+    pct = float(
+        overrides.get(code, position_config.get("max_position_pct", 100.0))
+    )
+    return max(0.0, min(1.0, pct / 100.0))
+
+
 def position_model_for(
     raw: dict[str, dict[str, Any]],
     code: str,
@@ -1223,14 +1233,17 @@ def _simulate_position_strategy(
     base_weight: float,
     fee: float = 0.001,
     sell_profit_target: float = 0.10,
+    max_weight: float | None = None,
 ) -> dict[str, Any] | None:
     """Daily long-only simulation with a separate profit-taking sell rule.
 
-    Buying uses the page's x1 gate.  Selling is deliberately not driven by x2:
+    Buying uses the page's x1 gate, capped by the configured maximum total
+    position when present.  Selling is deliberately not driven by x2:
     only a position whose net unrealized profit reaches ``sell_profit_target``
-    may be trimmed, and only the part above x1 * base_weight is sold.  Orders
-    are generated at the close and executed at the next close only if the same
-    side condition still holds; a loss-making sell is cancelled.
+    may be trimmed, and only the part above the effective x1 * base_weight is
+    sold.  Orders are generated at the close and executed at the next close
+    only if the same side condition still holds; a loss-making sell is
+    cancelled.
     """
     usable = [
         point
@@ -1277,6 +1290,8 @@ def _simulate_position_strategy(
         if roots is None:
             return None
         x1, _x2 = roots
+        if max_weight is not None and base_weight > 0:
+            x1 = min(x1, max_weight / base_weight)
         if x < x1 and not point.get("k_paused"):
             return ("BUY", min(1.0, base_weight * x1))
         if x > x1 * (1.0 + 1e-6) and net_profit(price) >= sell_profit_target:
@@ -1384,6 +1399,7 @@ def position_strategy_backtest_for(
     sell_profit_target = (
         float(position_config.get("sell_profit_target_pct", 10.0)) / 100.0
     )
+    max_weight = _position_max_weight_for(code, position_config)
     last_points = points[-min(lookback, len(points)) :]
     last = _simulate_position_strategy(
         last_points,
@@ -1392,6 +1408,7 @@ def position_strategy_backtest_for(
         base_weight=base_weight,
         fee=fee,
         sell_profit_target=sell_profit_target,
+        max_weight=max_weight,
     )
     if not last:
         return None
@@ -1402,6 +1419,7 @@ def position_strategy_backtest_for(
         base_weight=base_weight,
         fee=fee,
         sell_profit_target=sell_profit_target,
+        max_weight=max_weight,
     )
     if not full:
         return None
@@ -1464,10 +1482,12 @@ def position_strategy_backtest_for(
         "lookback_days": len(last_points),
         "initial_weight": initial_weight,
         "base_weight": base_weight,
+        "max_position": max_weight,
         "fee": fee,
         "sell_profit_target": sell_profit_target,
         "c1": k_override,
         "baseline_c1": baseline_c1,
+        "k_cap": float(history.get("k_cap", 1.0 / 3.0)),
         "strategy_return": last["return"],
         "index_return": last["index_return"],
         "static_return": initial_weight * last["index_return"],

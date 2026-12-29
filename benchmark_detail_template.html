@@ -315,6 +315,32 @@
     .benchmark-flat { color: var(--muted) !important; }
     .benchmark-note { margin: 12px 0 0; color: #9099a9; font-size: 10.5px; line-height: 1.7; }
     .backtest-card { padding: 21px 22px 18px; }
+    .strategy-param-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .strategy-param-strip span {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 5px 9px;
+      border: 1px solid var(--line-soft);
+      border-radius: 999px;
+      background: rgba(247, 249, 253, .72);
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .strategy-param-strip b { color: var(--ink); font-family: var(--num); font-size: 12px; }
+    .strategy-cap-note {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(14, 116, 144, .16);
+      border-radius: 16px;
+      background: rgba(240, 249, 250, .72);
+      color: #526171;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+    .strategy-cap-note p { margin: 0; }
+    .strategy-cap-note p + p { margin-top: 3px; }
+    .strategy-cap-note b { color: #155e75; }
     .backtest-line { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
     .backtest-details { margin-top: 12px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
     .backtest-details summary { cursor: pointer; color: #5d687a; font-size: 11px; font-weight: 700; }
@@ -372,6 +398,7 @@
 
 %%LOG_RETURN_CHART%%
 %%POSITION_MODEL%%
+%%STRATEGY_CAP_NOTE%%
 %%K_HISTORY_CHART%%
 %%BACKTEST%%
 
@@ -381,7 +408,7 @@
         <ul>
           <li>本页是中证500 / 中证1000 / 中证2000 的宽基表现参照，和九只红利指数共用同一套「对数收益率曲线 + 仓位纪律模型」页面结构。</li>
           <li><b>对数收益率</b>：日对数收益率 = 100×ln(当日收盘 / 前一交易日收盘)，可直接跨期相加；下方曲线支持近1月 / 近3月 / 近6月 / 近1年 / 全部。</li>
-          <li><b>仓位纪律</b>：x = 当前仓位 w ÷ 基准仓位 w0；k 由近20日波动、20日最大回撤和近5/20日成交额放大估算，x1、x2 由 f(x) 求解。宽基三页单独使用 c1=1.0 的 K 校准，避免高波动下全年都卡在暂停加仓；九只红利页仍用 c1=3.0。下方回测采用独立的盈利减仓规则：净盈利达到 10% 且 x&gt;x1 才减回 x1×w0，不再把 x2 当卖点。该模型不是红利评分。</li>
+          <li><b>仓位纪律</b>：x = 当前仓位 w ÷ 基准仓位 w0；k 由近20日波动、20日最大回撤和近5/20日成交额放大估算，x1、x2 由 f(x) 求解。宽基三页单独使用 c1=1.0 的 K 校准，避免高波动下全年都卡在暂停加仓；九只红利页仍用 c1=3.0。下方回测采用独立的盈利减仓规则：净盈利达到 10% 且当前仓位高于有效上限（min(x1×w0, 本页最大仓位上限)）才减回有效上限，不再把 x2 当卖点。该模型不是红利评分。</li>
           <li>宽基三只暂无对应作者评分、五因子评分和作者固定偏移校准；因此本页不显示综合评分卡。</li>
           <li>数据来源：中证指数有限公司日线行情；数据日 %%LATEST_DATE%%，生成于 %%GENERATED_AT%%（Asia/Shanghai）。%%FETCH_NOTE%%</li>
         </ul>

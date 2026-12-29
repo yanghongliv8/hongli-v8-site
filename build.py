@@ -1811,6 +1811,9 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
     baseline_c1 = float(bt.get("baseline_c1", 3.0))
     fee = float(bt.get("fee", 0.001)) * 100.0
     sell_profit_target = float(bt.get("sell_profit_target", 0.10)) * 100.0
+    max_position = float(bt.get("max_position", 1.0)) * 100.0
+    k_cap = float(bt.get("k_cap", 1.0 / 3.0))
+    k_cap_text = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.3f}"
     buy_count = int(bt.get("buy_count", 0))
     sell_count = int(bt.get("sell_count", 0))
     loss_sell_count = int(bt.get("loss_sell_count", 0))
@@ -1857,18 +1860,23 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
           <h2 id="backtest-title">仓位纪律回测 · 盈利减仓规则</h2>
           <span>{start_date} → {end_date}</span>
         </div>
-        <p class="benchmark-note">以 <b>10 万元总资金</b>、起始 <b>{initial_weight:g}%</b> 仓位（{base_weight:g}% 为 w0）计算。<b>卖出规则已独立：不再按 x2 直接卖出；只有当持仓相对平均成本净盈利达到 {sell_profit_target:g}% 且 x&gt;x1 时，才把超过 x1×w0 的部分减掉。</b>K 只决定是否允许加仓和 x1 上限，不单独触发卖单。加仓金额没有作者给出的原始值，见下方假设。</p>
+        <div class="strategy-param-strip">
+          <span>最大仓位上限 <b>{max_position:g}%</b></span>
+          <span>净盈利卖出阈值 <b>{sell_profit_target:g}%</b></span>
+          <span>加仓暂停线 <b>k ≥ {k_cap_text}</b></span>
+        </div>
+        <p class="benchmark-note">以 <b>10 万元总资金</b>、起始 <b>{initial_weight:g}%</b> 仓位（{base_weight:g}% 为 w0）计算。本页策略的有效仓位上限 = <b>min(x1×w0, {max_position:g}%)</b>。卖出规则已独立：不再按 x2 直接卖出；只有持仓相对平均成本的净盈利达到 {sell_profit_target:g}% 且当前仓位高于有效上限时，才把超过部分减回有效上限。K 只决定是否允许加仓和 x1 上限，不单独触发卖单。加仓金额没有作者给出的原始值，见下方假设。</p>
         <div class="benchmark-stat-grid">
           <div class="benchmark-stat"><span>近一年策略账户盈亏</span><b class="{strategy_class}">{strategy_text}</b><small>最近 {lookback} 个交易日</small></div>
           <div class="benchmark-stat"><span>10 万元账户盈亏</span><b class="{profit_class}">{profit_text}</b><small>起始 {initial_weight:g}% 指数 + {100 - initial_weight:g}% 现金</small></div>
           <div class="benchmark-stat"><span>最大回撤</span><b class="{mdd_class}">{mdd_text}</b><small>平均仓位 {avg_exposure:.1f}% · 买入 {buy_count} / 卖出 {sell_count}</small></div>
-          <div class="benchmark-stat"><span>K≥1/3 暂停天数</span><b class="benchmark-flat">{pause_new}/{lookback}</b><small>调整前 {pause_old}/{lookback} · 宽基 c1={c1:.1f}</small></div>
+          <div class="benchmark-stat"><span>K≥{k_cap_text} 暂停天数</span><b class="benchmark-flat">{pause_new}/{lookback}</b><small>调整前 {pause_old}/{lookback} · 宽基 c1={c1:.1f}</small></div>
         </div>
         <p class="backtest-line">同期指数 <b class="{index_class}">{index_text}</b>；30% 静态持仓 <b class="{static_class}">{static_text}</b>。最近一年亏损卖出 <b>{loss_sell_count}</b> 次；全历史买入 {full_buy_count} 次、卖出 {full_sell_count} 次，其中亏损卖出 <b>{full_loss_sell_count}</b> 次。历史结果不构成未来收益承诺。</p>
         <details class="backtest-details">
           <summary>回测规则、年度收益和滚动一年分布（点开）</summary>
           <div class="backtest-body">
-            <p><b>策略规则：</b>初始仓位 {initial_weight:g}%、w0={base_weight:g}%；x=w/w0。若 k&lt;1/3 且 x&lt;x1，按信号买入至 x1×w0。卖出不再使用 x2：只有持仓相对平均成本（含买入费用）的净盈利达到 {sell_profit_target:g}%，且 x&gt;x1 时，才按信号把仓位减回 x1×w0。信号按当日收盘计算，下一交易日收盘成交；执行卖出时仍要求净盈利不低于 {sell_profit_target:g}%，否则取消卖单；买入也只在目标仓位高于当前仓位时执行。单边费用 {fee:g}%；现金无利息；不使用杠杆；用指数价格，不含分红，也不考虑 ETF 跟踪误差。</p>
+            <p><b>策略规则：</b>初始仓位 {initial_weight:g}%、w0={base_weight:g}%；x=w/w0。有效上限 = min(x1×w0, {max_position:g}%)。若 k&lt;{k_cap_text} 且当前仓位低于有效上限，按信号买入至有效上限。卖出不再使用 x2：只有持仓相对平均成本（含买入费用）的净盈利达到 {sell_profit_target:g}%，且当前仓位高于有效上限时，才按信号把仓位减回有效上限。信号按当日收盘计算，下一交易日收盘成交；执行卖出时仍要求净盈利不低于 {sell_profit_target:g}%，否则取消卖单；买入也只在目标仓位高于当前仓位时执行。单边费用 {fee:g}%；现金无利息；不使用杠杆；用指数价格，不含分红，也不考虑 ETF 跟踪误差。</p>
             <p><b>K 参数：</b>本页宽基使用 c1={c1:.1f}，原全局参数 c1={baseline_c1:.1f}。过去一年 K 触顶暂停天数从 {pause_old}/{lookback} 降到 {pause_new}/{lookback}；这增加了加仓机会，也增加了风险暴露。</p>
             <p><b>全历史连续执行</b>（{html.escape(str(bt.get("full_start_date", "")))} 至 {html.escape(str(bt.get("full_end_date", "")))}）：累计收益 <b class="{full_return_class}">{full_return_text}</b>，最大回撤 <b class="{full_mdd_class}">{full_mdd_text}</b>，平均仓位 {full_avg_exposure:.1f}%。</p>
             {rolling_html}
@@ -1877,6 +1885,45 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
           </div>
         </details>
       </section>
+    """
+
+
+def render_benchmark_strategy_note(broad: dict[str, Any]) -> str:
+    position = broad.get("position_model") or {}
+    bt = broad.get("backtest") or {}
+    if not position or not isinstance(bt, dict):
+        return ""
+    try:
+        x1 = float(position["x1"])
+        k_raw = float(position.get("k_raw", position.get("k", 0.0)))
+        w0_demo = float(position.get("default_w0_pct", 30.0))
+        w_demo = float(position.get("default_w_pct", 30.0))
+    except (KeyError, TypeError, ValueError):
+        return ""
+    max_position = float(bt.get("max_position", 1.0)) * 100.0
+    profit_target = float(bt.get("sell_profit_target", 0.10)) * 100.0
+    k_cap = float(bt.get("k_cap", 1.0 / 3.0))
+    k_cap_text = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.3f}"
+    effective_limit = min(x1 * w0_demo, max_position)
+    paused = bool(position.get("k_paused"))
+    if paused:
+        signal_text = (
+            f'当前 k_raw={k_raw:.3f}，达到暂停线，暂停加仓；'
+            "若后续已有持仓盈利达标且高于有效上限，仍按规则减仓。"
+        )
+    else:
+        add_room = max(0.0, effective_limit - w_demo)
+        signal_text = (
+            f'当前 k_raw={k_raw:.3f}，未触发暂停；按默认 {w_demo:g}% 仓位，'
+            f'最多可加到有效上限（差额约 {add_room:.2f}% 总资金）。'
+        )
+    return f"""
+      <div class="strategy-cap-note" id="strategy-guide">
+        <p><b>本页策略参数：</b>最大仓位上限 <b>{max_position:g}%</b>；卖出要求净盈利 ≥ <b>{profit_target:g}%</b>；加仓暂停线 <b>k ≥ {k_cap_text}</b>。</p>
+        <p><b>加仓看：</b>k &lt; {k_cap_text} 且当前仓位低于有效上限；有效上限 = min(x1×w0, 最大仓位上限)。按默认 w0={w0_demo:g}%，当前有效上限为 <b>{effective_limit:.2f}%</b>。{html.escape(signal_text)}</p>
+        <p><b>减仓看：</b>持仓净盈利达到 {profit_target:g}%（当前价 ÷ 平均成本 − 1）且当前仓位高于有效上限，才减回有效上限。每次金额 = 仓位差 × 总资金；不是固定每次扣多少点。</p>
+        <p>上方红绿灯仍是原始 K/x 区间；本策略还要受最大仓位上限和净盈利条件约束，x2 不单独触发卖出。</p>
+      </div>
     """
 
 
@@ -1908,6 +1955,7 @@ def render_benchmark_detail_html(
     )
     position_html = _position_model_html(latest_entry)
     backtest_html = render_benchmark_backtest_html(broad)
+    strategy_note_html = render_benchmark_strategy_note(broad)
     daily_return, daily_class = _signed_market_pct(official.get("daily_return"))
     return20, return20_class = _signed_market_pct(official.get("return20"))
     return60, return60_class = _signed_market_pct(official.get("return60"))
@@ -1936,6 +1984,7 @@ def render_benchmark_detail_html(
         "%%LOG_RETURN_CHART%%": chart_html,
         "%%POSITION_MODEL%%": position_html,
         "%%K_HISTORY_CHART%%": _k_history_chart_html(latest_entry),
+        "%%STRATEGY_CAP_NOTE%%": strategy_note_html,
         "%%BACKTEST%%": backtest_html,
         "%%DAILY_CHART_STYLE%%": _daily_chart_style(),
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),

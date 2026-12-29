@@ -426,6 +426,9 @@ class AnchorTests(unittest.TestCase):
             ["000905", "000852", "932000"],
         )
         for item in broad:
+            expected_cap = {"000905": 0.65, "000852": 0.35, "932000": 0.75}[
+                item["code"]
+            ]
             self.assertGreater(len(item["history"]), 200)
             self.assertIsNotNone(item["log_return"])
             self.assertIsNotNone(item["position_model"])
@@ -438,6 +441,7 @@ class AnchorTests(unittest.TestCase):
                 252,
             )
             self.assertIsNotNone(item["backtest"])
+            self.assertAlmostEqual(item["backtest"]["max_position"], expected_cap)
             self.assertIn("strategy_return", item["backtest"])
             self.assertIn("profit_per_100k", item["backtest"])
             self.assertIn("rolling", item["backtest"])
@@ -469,6 +473,9 @@ class AnchorTests(unittest.TestCase):
             self.assertIn('id="k-history-chart"', page)
             self.assertIn('id="position-model"', page)
             self.assertIn('id="strategy-backtest"', page)
+            self.assertIn('id="strategy-guide"', page)
+            self.assertIn("本页策略参数", page)
+            self.assertIn("当前有效上限", page)
             self.assertIn("10 万元账户盈亏", page)
             self.assertIn("盈利减仓规则", page)
             self.assertIn("不再按 x2 直接卖出", page)
@@ -485,6 +492,10 @@ class AnchorTests(unittest.TestCase):
         self.assertEqual(
             self.config["position_model"]["c1_by_code"],
             {"000905": 1.0, "000852": 1.0, "932000": 1.0},
+        )
+        self.assertEqual(
+            self.config["position_model"]["max_position_pct_by_code"],
+            {"000905": 65.0, "000852": 35.0, "932000": 75.0},
         )
         self.assertEqual(compare_page.count('<td class="index-cell">'), 9)
         self.assertEqual(compare_page.count('<article class="m-cmp-card">'), 9)
