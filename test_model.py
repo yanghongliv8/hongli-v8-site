@@ -426,7 +426,7 @@ class AnchorTests(unittest.TestCase):
             ["000905", "000852", "932000"],
         )
         for item in broad:
-            expected_configured_cap = {"000905": 0.65, "000852": 0.45, "932000": 0.70}[
+            expected_configured_cap = {"000905": 0.30, "000852": 0.30, "932000": 0.10}[
                 item["code"]
             ]
             self.assertGreater(len(item["history"]), 200)
@@ -444,6 +444,11 @@ class AnchorTests(unittest.TestCase):
             self.assertEqual(item["backtest"]["max_position_mode"], "rolling")
             self.assertEqual(item["backtest"]["trend_ma_days"], 40)
             self.assertEqual(item["backtest"]["trend_action"], "block_buy")
+            self.assertAlmostEqual(item["backtest"]["k_cap"], 0.2)
+            self.assertAlmostEqual(item["k_history"]["k_cap"], 0.2)
+            self.assertAlmostEqual(
+                item["position_model"]["parameters"]["k_cap"], 0.2
+            )
             self.assertAlmostEqual(
                 item["backtest"]["configured_max_position"], expected_configured_cap
             )
@@ -452,9 +457,9 @@ class AnchorTests(unittest.TestCase):
                 item["backtest"]["max_position"], dynamic_cap["current_cap"]
             )
             expected_candidates = {
-                "000905": [30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0],
-                "000852": [30.0, 35.0, 40.0, 45.0],
-                "932000": [30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0, 70.0],
+                "000905": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0],
+                "000852": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0],
+                "932000": [5.0, 10.0],
             }[item["code"]]
             self.assertEqual(dynamic_cap["candidates_pct"], expected_candidates)
             self.assertEqual(dynamic_cap["lookback_days"], 40)
@@ -510,6 +515,7 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("最近 10 个交易日的两月窗口", page)
             self.assertIn("最近 40 个交易日", page)
             self.assertIn("不强制卖出", page)
+            self.assertIn("0.20 暂停线", page)
             self.assertIn("x2 不单独触发卖出", page)
             self.assertIn("历史滚动一年", page)
             self.assertIn("对数收益率曲线", page)
@@ -517,6 +523,7 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("宽基参照", page)
             self.assertNotIn("%%", page)
         self.assertEqual(self.config["position_model"]["c1"], 3.0)
+        self.assertAlmostEqual(self.config["position_model"]["k_cap"], 1.0 / 3.0)
         self.assertEqual(
             self.config["position_model"]["sell_profit_target_pct"], 10.0
         )
@@ -526,7 +533,11 @@ class AnchorTests(unittest.TestCase):
         )
         self.assertEqual(
             self.config["position_model"]["max_position_pct_by_code"],
-            {"000905": 65.0, "000852": 45.0, "932000": 70.0},
+            {"000905": 30.0, "000852": 30.0, "932000": 10.0},
+        )
+        self.assertEqual(
+            self.config["position_model"]["k_cap_by_code"],
+            {"000905": 0.2, "000852": 0.2, "932000": 0.2},
         )
         self.assertEqual(self.config["position_model"]["trend_ma_days"], 40)
         self.assertEqual(self.config["position_model"]["trend_action"], "block_buy")
@@ -536,30 +547,17 @@ class AnchorTests(unittest.TestCase):
                 "enabled": True,
                 "lookback_days": 40,
                 "candidates_pct": [
+                    5.0,
+                    10.0,
+                    15.0,
+                    20.0,
+                    25.0,
                     30.0,
-                    35.0,
-                    40.0,
-                    45.0,
-                    50.0,
-                    55.0,
-                    60.0,
-                    65.0,
-                    70.0,
                 ],
                 "candidates_pct_by_code": {
-                    "000905": [30.0, 35.0, 40.0, 45.0, 50.0, 55.0, 60.0, 65.0],
-                    "000852": [30.0, 35.0, 40.0, 45.0],
-                    "932000": [
-                        30.0,
-                        35.0,
-                        40.0,
-                        45.0,
-                        50.0,
-                        55.0,
-                        60.0,
-                        65.0,
-                        70.0,
-                    ],
+                    "000905": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0],
+                    "000852": [5.0, 10.0, 15.0, 20.0, 25.0, 30.0],
+                    "932000": [5.0, 10.0],
                 },
                 "hysteresis_pct": 3.0,
             },

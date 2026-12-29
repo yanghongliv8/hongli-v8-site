@@ -1019,6 +1019,15 @@ def _position_max_weight_for(
     return max(0.0, min(1.0, pct / 100.0))
 
 
+def _position_k_cap_for(
+    code: str, position_config: dict[str, Any]
+) -> float:
+    overrides = position_config.get("k_cap_by_code") or {}
+    if code in overrides:
+        return float(overrides[code])
+    return float(position_config.get("k_cap", 1.0 / 3.0))
+
+
 def position_model_for(
     raw: dict[str, dict[str, Any]],
     code: str,
@@ -1077,7 +1086,7 @@ def position_model_for(
     c1 = _position_c1_for(code, position_config)
     c2 = float(position_config.get("c2", 0.03))
     dd_penalty = float(position_config.get("drawdown_penalty_per_5pct", 0.02))
-    k_cap = float(position_config.get("k_cap", 1.0 / 3.0))
+    k_cap = _position_k_cap_for(code, position_config)
     turnover_term = (
         c2 * max(turnover_amp - 1.0, 0.0)
         if math.isfinite(turnover_amp)
@@ -1151,7 +1160,7 @@ def position_k_history_for(
     c1 = _position_c1_for(code, position_config)
     c2 = float(position_config.get("c2", 0.03))
     dd_penalty = float(position_config.get("drawdown_penalty_per_5pct", 0.02))
-    k_cap = float(position_config.get("k_cap", 1.0 / 3.0))
+    k_cap = _position_k_cap_for(code, position_config)
     points: list[dict[str, Any]] = []
     for end in range(20, len(rows)):
         window = rows[end - 20 : end + 1]
@@ -1237,6 +1246,7 @@ def _simulate_position_strategy(
     cap_by_date: dict[str, float] | None = None,
     trend_ma: dict[str, float] | None = None,
     trend_action: str = "exit",
+    trailing_stop: float | None = None,
 ) -> dict[str, Any] | None:
     """Daily long-only simulation with a separate profit-taking sell rule.
 
@@ -1271,12 +1281,14 @@ def _simulate_position_strategy(
     units = initial_weight / start_price
     cash = 1.0 - units * start_price
     avg_cost = start_price
+    price_peak = start_price
     pending: tuple[str, float, str] | None = None
     buy_count = 0
     sell_count = 0
     loss_sell_count = 0
     trend_exit_count = 0
     trend_loss_sell_count = 0
+    trailing_exit_count = 0
     realized_pnl = 0.0
     fees = 0.0
     curve: list[tuple[str, float, float]] = []
@@ -1314,6 +1326,14 @@ def _simulate_position_strategy(
                     and net_profit(price) >= sell_profit_target
                 ):
                     return ("SELL", 0.0, "profit")
+        if (
+            trailing_stop is not None
+            and units > 0
+            and price_peak > 0
+            and price <= price_peak * (1.0 - trailing_stop)
+            and net_profit(price) >= sell_profit_target
+        ):
+            return ("SELL", 0.0, "trail")
         if (
             x < x1
             and not point.get("k_paused")
@@ -1365,6 +1385,8 @@ def _simulate_position_strategy(
                         trend_loss_sell_count += 1
                 if reason == "trend":
                     trend_exit_count += 1
+                if reason == "trail":
+                    trailing_exit_count += 1
                 realized_pnl += pnl
                 units = target / price
                 cash = wealth - cost - target
@@ -1373,6 +1395,10 @@ def _simulate_position_strategy(
             pending = None
         wealth = units * price + cash
         curve.append((day, wealth, units * price / wealth if wealth > 0 else 0.0))
+        if units > 1e-12:
+            price_peak = max(price_peak, price)
+        else:
+            price_peak = price
         if day != dates[-1]:
             pending = signal(day)
 
@@ -1396,6 +1422,7 @@ def _simulate_position_strategy(
         "loss_sell_count": loss_sell_count,
         "trend_exit_count": trend_exit_count,
         "trend_loss_sell_count": trend_loss_sell_count,
+        "trailing_exit_count": trailing_exit_count,
         "realized_pnl": realized_pnl,
         "fees": fees,
         "avg_exposure": sum(item[2] for item in curve) / len(curve),
@@ -1429,6 +1456,7 @@ def _select_dynamic_caps(
     sell_profit_target: float,
     trend_ma: dict[str, float] | None,
     trend_action: str,
+    trailing_stop: float | None,
     candidates: list[float],
     lookback: int,
     hysteresis: float,
@@ -1461,6 +1489,7 @@ def _select_dynamic_caps(
             max_weight=candidate,
             trend_ma=trend_ma,
             trend_action=trend_action,
+            trailing_stop=trailing_stop,
         )
         if not result:
             return None, None
@@ -1572,6 +1601,12 @@ def position_strategy_backtest_for(
     configured_max_weight = _position_max_weight_for(code, position_config)
     trend_ma_days = int(position_config.get("trend_ma_days", 0) or 0)
     trend_action = str(position_config.get("trend_action", "exit"))
+    trailing_stop_raw = position_config.get("trailing_stop_pct")
+    trailing_stop = (
+        float(trailing_stop_raw) / 100.0
+        if trailing_stop_raw not in (None, 0, 0.0)
+        else None
+    )
     trend_ma = (
         _moving_average_by_date(rows, trend_ma_days) if trend_ma_days > 0 else None
     )
@@ -1598,6 +1633,7 @@ def position_strategy_backtest_for(
             sell_profit_target=sell_profit_target,
             trend_ma=trend_ma,
             trend_action=trend_action,
+            trailing_stop=trailing_stop,
             candidates=[float(value) / 100.0 for value in candidates_pct],
             lookback=int(dynamic_config.get("lookback_days", 40)),
             hysteresis=float(dynamic_config.get("hysteresis_pct", 0.0)) / 100.0,
@@ -1618,6 +1654,7 @@ def position_strategy_backtest_for(
         cap_by_date=cap_by_date,
         trend_ma=trend_ma,
         trend_action=trend_action,
+        trailing_stop=trailing_stop,
     )
     if not last:
         return None
@@ -1632,6 +1669,7 @@ def position_strategy_backtest_for(
         cap_by_date=cap_by_date,
         trend_ma=trend_ma,
         trend_action=trend_action,
+        trailing_stop=trailing_stop,
     )
     if not full:
         return None
@@ -1718,6 +1756,9 @@ def position_strategy_backtest_for(
         "dynamic_max_position": dynamic_meta,
         "trend_action": trend_action,
         "trend_ma_days": trend_ma_days,
+        "trailing_stop_pct": (
+            trailing_stop * 100.0 if trailing_stop is not None else None
+        ),
         "trend_ma_latest": (
             trend_ma.get(last["end_date"]) if trend_ma is not None else None
         ),
@@ -1743,6 +1784,7 @@ def position_strategy_backtest_for(
         "loss_sell_count": last["loss_sell_count"],
         "trend_exit_count": last["trend_exit_count"],
         "trend_loss_sell_count": last["trend_loss_sell_count"],
+        "trailing_exit_count": last["trailing_exit_count"],
         "realized_pnl": last["realized_pnl"],
         "fees": last["fees"],
         "avg_exposure": last["avg_exposure"],
@@ -1763,6 +1805,7 @@ def position_strategy_backtest_for(
         "full_loss_sell_count": full["loss_sell_count"],
         "full_trend_exit_count": full["trend_exit_count"],
         "full_trend_loss_sell_count": full["trend_loss_sell_count"],
+        "full_trailing_exit_count": full["trailing_exit_count"],
         "full_realized_pnl": full["realized_pnl"],
         "two_month_days": two_month_days,
         "two_month_start_date": two_month_start_date,

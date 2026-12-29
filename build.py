@@ -784,6 +784,8 @@ def _position_band(
     x: float,
     position: dict[str, Any],
 ) -> tuple[str, str, str]:
+    k_cap = float((position.get("parameters") or {}).get("k_cap", 1.0 / 3.0))
+    k_cap_label = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.2f}"
     x1 = float(position["x1"])
     x2 = float(position["x2"])
     two_x1 = float(position["two_x1"])
@@ -802,8 +804,8 @@ def _position_band(
     if position.get("k_paused"):
         return (
             "yellow",
-            "黄灯 · 暂停加仓（k≥1/3）",
-            "今日 k≥1/3 触发暂停加仓、只减不加；改小 w/w0 只会改变 x，不会解除这个暂停。",
+            f"黄灯 · 暂停加仓（k≥{k_cap_label}）",
+            f"今日 k≥{k_cap_label} 触发暂停加仓、只减不加；改小 w/w0 只会改变 x，不会解除这个暂停。",
         )
     if x > x1 + 0.05:
         return (
@@ -843,6 +845,11 @@ def _position_model_html(entry: dict[str, Any]) -> str:
     k_paused = bool(position.get("k_paused"))
     source = html.escape(str(position.get("source", "")))
     data_date = html.escape(str(position.get("date", "")))
+    params = position.get("parameters") or {}
+    k_cap_value = float(params.get("k_cap", 1.0 / 3.0))
+    k_cap_label = "1/3" if abs(k_cap_value - 1.0 / 3.0) < 1e-6 else f"{k_cap_value:.2f}"
+    k_cap_root = model._solve_position_roots(k_cap_value)
+    min_x1_text = f"{k_cap_root[0]:.4f}" if k_cap_root else "—"
     default_w = float(position.get("default_w_pct", 30.0))
     default_w0 = float(position.get("default_w0_pct", 30.0))
     gauge_max = max(two_x1 * 1.15, x2 * 1.15, 1.0)
@@ -884,7 +891,9 @@ def _position_model_html(entry: dict[str, Any]) -> str:
     )
     marker_left = max(0.0, min(100.0, x_initial / gauge_max * 100.0))
     paused_badge = (
-        '<span class="position-badge">k≥1/3 暂停加仓</span>' if k_paused else ""
+        f'<span class="position-badge">k≥{k_cap_label} 暂停加仓</span>'
+        if k_paused
+        else ""
     )
     turnover = position.get("turnover_amp")
     turnover_text = (
@@ -911,11 +920,10 @@ def _position_model_html(entry: dict[str, Any]) -> str:
     data_json = json.dumps(
         data_payload, ensure_ascii=False, separators=(",", ":")
     ).replace("</", "<\\/")
-    params = position.get("parameters") or {}
     c1_text = f"{float(params.get('c1', 3.0)):g}"
     c2_text = f"{float(params.get('c2', 0.03)):g}"
     drawdown_text = f"{float(params.get('drawdown_penalty_per_5pct', 0.02)):g}"
-    kcap_text = f"{float(params.get('k_cap', 1 / 3)):.4f}"
+    kcap_text = k_cap_label
     coefficients = (
         f"c1={c1_text}、c2={c2_text}、回撤惩罚={drawdown_text}/5%"
     )
@@ -932,7 +940,7 @@ def _position_model_html(entry: dict[str, Any]) -> str:
             <label class="position-field">基准仓位 w0（%，核心仓位）<input id="position-w0" type="number" min="0.01" max="200" step="0.1" value="{w0_initial:.1f}" inputmode="decimal"></label>
           </div>
         </div>
-        <p class="position-unit-hint"><b>w</b> = 当前仓位，<b>w0</b> = 基准/核心仓位；都按“占总资金 %”填写，<b>满仓填 100</b>。x=w/w0 是相对基准的倍数，不是满仓比例，也不是日收益率百分比。改 w/w0 只会改变 x 和对应的区间结果；<b>k、x1、x2 是按当天行情算的，改 w/w0 不会改变它们</b>。当前 k≥1/3 时，无论 x 多小都会暂停加仓。</p>
+        <p class="position-unit-hint"><b>w</b> = 当前仓位，<b>w0</b> = 基准/核心仓位；都按“占总资金 %”填写，<b>满仓填 100</b>。x=w/w0 是相对基准的倍数，不是满仓比例，也不是日收益率百分比。改 w/w0 只会改变 x 和对应的区间结果；<b>k、x1、x2 是按当天行情算的，改 w/w0 不会改变它们</b>。当前 k≥{k_cap_label} 时，无论 x 多小都会暂停加仓。</p>
         <div class="position-meta">
           <span>数据日 <b>{data_date}</b></span>
           <span>来源 <b>{source}</b></span>
@@ -945,7 +953,7 @@ def _position_model_html(entry: dict[str, Any]) -> str:
           <div class="position-stat"><span>x1 最优 / 停加线</span><b>{x1:.4f}</b><small>f'(x)=0 · 归一化仓位</small></div>
           <div class="position-stat"><span>x2 盈亏 / 减仓线</span><b>{x2:.4f}</b><small>f(x)=0 · 归一化仓位</small></div>
           <div class="position-stat"><span>2x1 翻倍禁区</span><b>{two_x1:.4f}</b><small>2x1 &gt; x2 · 禁止翻倍</small></div>
-          <div class="position-stat"><span>k 估算 {paused_badge}</span><b>{k:.3f}</b><small>k_raw={k_raw:.3f} · 上限 {float(params.get('k_cap', 1/3)):.4f}</small></div>
+          <div class="position-stat"><span>k 估算 {paused_badge}</span><b>{k:.3f}</b><small>k_raw={k_raw:.3f} · 上限 {k_cap_value:.4f}</small></div>
         </div>
         <div class="position-gauge">
           <div class="position-gauge-track">{zone_html}</div>
@@ -960,12 +968,12 @@ def _position_model_html(entry: dict[str, Any]) -> str:
               <h3>1. 你只需要填 W 和 W0</h3>
               <p><b>w（当前仓位 %）</b>：你现在实际持仓占总资金的比例；满仓填 <b>100</b>，不要填 1。</p>
               <p><b>w0（基准仓位 %）</b>：你自己选的核心/基准仓位，<b>不是满仓</b>；攻略示例用 30%。</p>
-              <p class="position-help-formula">x = w / w0。x=1 表示“正好等于你的基准仓位”，不是满仓；x1 也是相对 w0 的倍数，不是满仓比例或收益率百分比。按当前 k≤1/3 的设定，x1 最小约 1.3247，x1 不会等于 1。</p>
+              <p class="position-help-formula">x = w / w0。x=1 表示“正好等于你的基准仓位”，不是满仓；x1 也是相对 w0 的倍数，不是满仓比例或收益率百分比。按当前 k≤{k_cap_label} 的设定，x1 最小约 {min_x1_text}，x1 不会等于 1。</p>
             </div>
             <div class="position-help-block">
               <h3>2. k、x1、x2 怎么读</h3>
               <ul class="position-help-list">
-                <li><b>k 估算</b>：摩擦系数，由近20日年化波动、20日最大回撤、近5/20日成交额放大估算；k 越大越保守，k≥1/3 就暂停加仓。</li>
+                <li><b>k 估算</b>：摩擦系数，由近20日年化波动、20日最大回撤、近5/20日成交额放大估算；k 越大越保守，k≥{k_cap_label} 就暂停加仓。</li>
                 <li><b>x1 最优/停加线</b>：x≥x1 停止加仓；x 在 x1 附近是“最优持有”。</li>
                 <li><b>x2 盈亏/减仓线</b>：x≥x2 开始减仓；等价的实际仓位是 x2×w0。</li>
                 <li><b>2x1 翻倍禁区</b>：x≥2x1 禁止加仓、禁止翻倍。</li>
@@ -973,20 +981,20 @@ def _position_model_html(entry: dict[str, Any]) -> str:
             </div>
             <div class="position-help-block">
               <h3>3. 红绿灯怎么执行</h3>
-              <p><b>绿</b>：可分批加（仅 k&lt;1/3 且 x&lt;x1）；<b>黄</b>：停止加仓（x≈x1 或 k≥1/3）；<b>橙</b>：只持不加；<b>红</b>：减仓；<b>深色</b>：翻倍禁区。</p>
+              <p><b>绿</b>：可分批加（仅 k&lt;{k_cap_label} 且 x&lt;x1）；<b>黄</b>：停止加仓（x≈x1 或 k≥{k_cap_label}）；<b>橙</b>：只持不加；<b>红</b>：减仓；<b>深色</b>：翻倍禁区。</p>
               <p class="position-help-note">日常先看颜色框就够了：绿色才加；黄色/橙色不加；红色/禁区减仓不加。k 和 x1/x2 是解释和算阈值的，不用每天重算一遍。</p>
-              <p class="position-help-note">注意：k 是按当天行情估算的，改 w/w0 只会移动 x 的刻度，不会改变 k 或解除 k≥1/3 的暂停；只有当行情让 k 回落到 1/3 以下，才可能重新出现绿区可加。</p>
+              <p class="position-help-note">注意：k 是按当天行情估算的，改 w/w0 只会移动 x 的刻度，不会改变 k 或解除 k≥{k_cap_label} 的暂停；只有当行情让 k 回落到 {k_cap_label} 以下，才可能重新出现绿区可加。</p>
             </div>
             <div class="position-help-block">
               <h3>4. 哪些参数能改</h3>
               <p><b>页面只改 w、w0</b>（即时生效，浏览器记住）。后台 <code>config.json → position_model</code> 可改 <code>c1</code>、<code>c2</code>、<code>drawdown_penalty_per_5pct</code>、<code>k_cap</code>：本页当前 c1={c1_text}、c2={c2_text}、回撤惩罚={drawdown_text}/5%、k_cap={kcap_text}。</p>
               <p><code>c1</code> 是20日波动项系数；<code>c2</code> 是成交额放大项系数；回撤惩罚是每 5% 回撤对 k 的增量。调大更保守，调小更宽松，改完要重新发布页面。</p>
-              <p><code>k_cap</code> 达到即暂停加仓，保持 1/3 即可，不建议超过 1/3。<code>default_w_pct</code> / <code>default_w0_pct</code> 只是初始示例值；<code>etf_for_index</code> 是数据映射（930955→515100 ETF，其余暂用指数日线代理）。σ20、回撤、成交额放大、20日涨跌，以及其他非上述参数的数值，都是行情数据或计算结果，不能直接手改。</p>
+              <p><code>k_cap</code> 达到即暂停加仓；本页当前 k_cap={kcap_text}。<code>default_w_pct</code> / <code>default_w0_pct</code> 只是初始示例值；<code>etf_for_index</code> 是数据映射（930955→515100 ETF，其余暂用指数日线代理）。σ20、回撤、成交额放大、20日涨跌，以及其他非上述参数的数值，都是行情数据或计算结果，不能直接手改。</p>
               <p class="position-help-note">本页数据源：{source}。20日窗口、5/20成交额窗口目前写在代码里。</p>
             </div>
           </div>
         </details>
-        <p class="position-foot">攻略口径：x=w/w0；k=min(k_cap, c1×σ20 + c2×max(成交额放大−1,0) + 回撤惩罚×|20日最大回撤|/5%)；{coefficients}；σ20=20日简单收益年化波动。k≥1/3暂停加仓、只减不加。上方日收益率图的两条虚线仍是日收益历史分位参考，不是本卡片的仓位阈值。</p>
+        <p class="position-foot">攻略口径：x=w/w0；k=min(k_cap, c1×σ20 + c2×max(成交额放大−1,0) + 回撤惩罚×|20日最大回撤|/5%)；{coefficients}；σ20=20日简单收益年化波动。k≥{k_cap_label}暂停加仓、只减不加。上方日收益率图的两条虚线仍是日收益历史分位参考，不是本卡片的仓位阈值。</p>
         <script type="application/json" id="position-model-data">{data_json}</script>
         <script>
 {_position_model_script()}
@@ -1018,6 +1026,7 @@ def _k_history_chart_html(entry: dict[str, Any]) -> str:
     position = entry.get("latest", {}).get("position_model") or {}
     parameters = position.get("parameters") or {}
     k_cap = float(history.get("k_cap", parameters.get("k_cap", 1.0 / 3.0)))
+    k_cap_label = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.2f}"
     c1 = float(history.get("c1", parameters.get("c1", 3.0)))
     source = html.escape(str(history.get("source") or position.get("source") or ""))
     dates = [str(point["date"]) for point in points]
@@ -1044,7 +1053,7 @@ def _k_history_chart_html(entry: dict[str, Any]) -> str:
     guides = [
         {
             "key": "k_cap",
-            "label": "1/3 暂停线",
+            "label": f"{k_cap_label} 暂停线",
             "value": round(k_cap, 6),
             "color": "rgba(180, 83, 9, .76)",
         }
@@ -1067,7 +1076,7 @@ def _k_history_chart_html(entry: dict[str, Any]) -> str:
         f'最新 17:00 <span class="chart-summary-date">{latest_date}</span>：'
         f'k_raw <b>{latest_raw:.3f}</b> / 实际 k <b>{latest_k:.3f}</b>'
         + (
-            "（封顶，k≥1/3 暂停加仓）"
+            f"（封顶，k≥{k_cap_label} 暂停加仓）"
             if paused
             else "（未触发暂停）"
         )
@@ -1081,7 +1090,7 @@ def _k_history_chart_html(entry: dict[str, Any]) -> str:
         "实际 k（封顶后）</span>"
         '<span class="chart-legend-item">'
         '<span class="chart-legend-dot" style="background:rgba(180,83,9,.76)"></span>'
-        "1/3 暂停线</span>"
+        f"{k_cap_label} 暂停线</span>"
     )
     buttons_html = "".join(
         f'<button type="button" class="chart-range'
@@ -1102,7 +1111,7 @@ def _k_history_chart_html(entry: dict[str, Any]) -> str:
           <div>
             <span class="chart-kicker">POSITION FRICTION · DAILY K</span>
             <h2 id="k-history-chart-title">K 值历史 · 每日估算</h2>
-            <p class="chart-sub">每日 17:00 后按滚动 20 日窗口重算；曲线同时显示 k_raw 和封顶后的实际 k，虚线为 1/3 暂停线。移动鼠标或点按曲线查看当天数值。</p>
+            <p class="chart-sub">每日 17:00 后按滚动 20 日窗口重算；曲线同时显示 k_raw 和封顶后的实际 k，虚线为 {k_cap_label} 暂停线。移动鼠标或点按曲线查看当天数值。</p>
           </div>
           <div class="chart-controls" role="group" aria-label="K 值时间范围">
             {buttons_html}
@@ -1816,7 +1825,7 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
         float(bt.get("configured_max_position", bt.get("max_position", 1.0))) * 100.0
     )
     k_cap = float(bt.get("k_cap", 1.0 / 3.0))
-    k_cap_text = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.3f}"
+    k_cap_text = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.2f}"
     buy_count = int(bt.get("buy_count", 0))
     sell_count = int(bt.get("sell_count", 0))
     loss_sell_count = int(bt.get("loss_sell_count", 0))
@@ -2062,7 +2071,7 @@ def render_benchmark_strategy_note(broad: dict[str, Any]) -> str:
     )
     profit_target = float(bt.get("sell_profit_target", 0.10)) * 100.0
     k_cap = float(bt.get("k_cap", 1.0 / 3.0))
-    k_cap_text = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.3f}"
+    k_cap_text = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.2f}"
     dynamic = bt.get("dynamic_max_position") or {}
     dynamic_caps = [float(value) for value in dynamic.get("candidates_pct", [])]
     cap_span_text = (
@@ -2116,7 +2125,7 @@ def render_benchmark_strategy_note(broad: dict[str, Any]) -> str:
             )
     return f"""
       <div class="strategy-cap-note" id="strategy-guide">
-        <p><b>本页策略参数：</b>动态上限 <b>{cap_span_text}</b>（当前 <b>{max_position:g}%</b>，每天按最近 {int(dynamic.get("lookback_days", 40) or 40)} 个交易日重选）；{ma_days} 日均线只过滤买入、不强制卖出；净盈利 ≥ <b>{profit_target:g}%</b> 才做盈利减仓；加仓暂停线 <b>k ≥ {k_cap_text}</b>。当前模拟仓位约 <b>{latest_exposure:.1f}%</b>（高于上限但净盈利不足 {profit_target:g}% 时不会减仓）。</p>
+        <p><b>本页策略参数：</b>动态上限 <b>{cap_span_text}</b>（当前 <b>{max_position:g}%</b>，每天按最近 {int(dynamic.get("lookback_days", 40) or 40)} 个交易日重选）；{ma_days} 日均线只过滤买入、不强制卖出；净盈利 ≥ <b>{profit_target:g}%</b> 才做盈利减仓；加仓暂停线 <b>k ≥ {k_cap_text}</b>。当前模拟仓位约 <b>{latest_exposure:.1f}%</b>；即使仓位高于上限，净盈利未达到 {profit_target:g}% 也不会减仓。</p>
         <p><b>加仓看：</b>先看均线：<b>{ma_state_text}</b>（收盘 {close_text} / {ma_days}日均线 {ma_text}）。只有站上均线、k &lt; {k_cap_text} 且当前仓位低于有效上限时才加仓；有效上限 = min(x1×w0, 当前动态上限 {max_position:g}%)。按默认 w0={w0_demo:g}%，当前有效上限为 <b>{effective_limit:.2f}%</b>。{html.escape(signal_text)}</p>
         <p><b>减仓看：</b>均线不触发卖出；只有净盈利达到 {profit_target:g}%（当前价 ÷ 平均成本 − 1）且仓位高于有效上限，才减回有效上限。每次金额 = 仓位差 × 总资金。</p>
         <p>每天收盘后会用最近 {int(dynamic.get("lookback_days", 40) or 40)} 个交易日重新比较候选上限，再决定第二天的动态上限；页面回测卡里有重选依据和最近 10 个交易日记录。x2 不单独触发卖出。</p>
