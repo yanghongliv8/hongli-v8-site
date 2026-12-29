@@ -19614,12 +19614,21 @@
       "date": "2026-12-28",
       "score": 50.26,
       "valuation_pct": 27.25,
-      "macro_pct": 59.32,
+      "macro_pct": 59.27,
       "technical_pct": 44.43,
-      "overall_pct": 31.48,
+      "overall_pct": 31.43,
       "log_return": 0.37
+    },
+    {
+      "date": "2026-12-29",
+      "score": 50.18,
+      "valuation_pct": 26.59,
+      "macro_pct": 56.88,
+      "technical_pct": 44.61,
+      "overall_pct": 30.72,
+      "log_return": 0.38
     }
   ],
-  "generated_at": "2026-12-29 17:43",
-  "latest_date": "2026-12-28"
+  "generated_at": "2026-12-29 18:30",
+  "latest_date": "2026-12-29"
 }
