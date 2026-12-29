@@ -1222,13 +1222,15 @@ def _simulate_position_strategy(
     initial_weight: float,
     base_weight: float,
     fee: float = 0.001,
+    sell_profit_target: float = 0.10,
 ) -> dict[str, Any] | None:
-    """Daily long-only simulation of the page's x-threshold discipline.
+    """Daily long-only simulation with a separate profit-taking sell rule.
 
-    The model itself does not define a trade size for "分批".  This backtest
-    uses one explicit convention: on a green signal (k below cap and x below
-    x1), buy to x1 * base_weight; on x >= x2 sell back to x1 * base_weight.
-    Orders are generated at the close and executed at the next close.
+    Buying uses the page's x1 gate.  Selling is deliberately not driven by x2:
+    only a position whose net unrealized profit reaches ``sell_profit_target``
+    may be trimmed, and only the part above x1 * base_weight is sold.  Orders
+    are generated at the close and executed at the next close only if the same
+    side condition still holds; a loss-making sell is cancelled.
     """
     usable = [
         point
@@ -1250,12 +1252,21 @@ def _simulate_position_strategy(
     start_price = float(prices[dates[0]])
     units = initial_weight / start_price
     cash = 1.0 - units * start_price
-    pending: float | None = None
-    trades = 0
+    avg_cost = start_price
+    pending: tuple[str, float] | None = None
+    buy_count = 0
+    sell_count = 0
+    loss_sell_count = 0
+    realized_pnl = 0.0
     fees = 0.0
     curve: list[tuple[str, float, float]] = []
 
-    def signal(day: str) -> float | None:
+    def net_profit(price: float) -> float:
+        if avg_cost <= 0:
+            return -1.0
+        return price * (1.0 - fee) / avg_cost - 1.0
+
+    def signal(day: str) -> tuple[str, float] | None:
         price = float(prices[day])
         wealth = units * price + cash
         if wealth <= 0:
@@ -1265,19 +1276,20 @@ def _simulate_position_strategy(
         roots = root_cache[round(float(point["k"]), 8)]
         if roots is None:
             return None
-        x1, x2 = roots
+        x1, _x2 = roots
         if x < x1 and not point.get("k_paused"):
-            return min(1.0, base_weight * x1)
-        if x >= x2:
-            return min(1.0, base_weight * x1)
+            return ("BUY", min(1.0, base_weight * x1))
+        if x > x1 * (1.0 + 1e-6) and net_profit(price) >= sell_profit_target:
+            return ("SELL", min(1.0, base_weight * x1))
         return None
 
     pending = signal(dates[0])
     for day in dates:
         price = float(prices[day])
         if day != dates[0] and pending is not None:
+            side, target_weight = pending
             wealth = units * price + cash
-            target = min(wealth, max(0.0, pending * wealth))
+            target = min(wealth, max(0.0, target_weight * wealth))
             current = units * price
             trade = target - current
             cost = abs(trade) * fee
@@ -1285,11 +1297,31 @@ def _simulate_position_strategy(
                 target = max(0.0, wealth - cost)
                 trade = target - current
                 cost = abs(trade) * fee
-            if abs(trade) > 1e-12:
-                trades += 1
+            if side == "BUY" and trade > 1e-12:
+                bought = trade / price
+                new_units = units + bought
+                if new_units > 0:
+                    avg_cost = (
+                        units * avg_cost + bought * price + cost
+                    ) / new_units
+                units = target / price
+                cash = wealth - cost - target
+                buy_count += 1
                 fees += cost
-            units = target / price
-            cash = wealth - cost - target
+            elif (
+                side == "SELL"
+                and trade < -1e-12
+                and net_profit(price) >= sell_profit_target
+            ):
+                sold = -trade / price
+                pnl = (price - avg_cost) * sold - cost
+                if pnl < 0:
+                    loss_sell_count += 1
+                realized_pnl += pnl
+                units = target / price
+                cash = wealth - cost - target
+                sell_count += 1
+                fees += cost
             pending = None
         wealth = units * price + cash
         curve.append((day, wealth, units * price / wealth if wealth > 0 else 0.0))
@@ -1310,7 +1342,11 @@ def _simulate_position_strategy(
         "return": final_wealth - 1.0,
         "index_return": index_return,
         "max_drawdown": max_drawdown,
-        "trades": trades,
+        "trades": buy_count + sell_count,
+        "buy_count": buy_count,
+        "sell_count": sell_count,
+        "loss_sell_count": loss_sell_count,
+        "realized_pnl": realized_pnl,
         "fees": fees,
         "avg_exposure": sum(item[2] for item in curve) / len(curve),
         "curve": curve,
@@ -1330,7 +1366,9 @@ def position_strategy_backtest_for(
     The page has no author-defined order size, so the exact profit depends on
     the execution convention.  This uses the documented convention in build
     docs/backtest card: start 30% invested / 70% cash, buy to x1*w0 on green
-    signals, trim back to x1*w0 on x >= x2, next-close execution, 0.1% fee.
+    signals, and trim only the part above x1*w0 after net unrealized profit
+    reaches the configured target.  K/x2 is no longer a standalone sell
+    trigger.  Orders execute at the next close; 0.1% one-way fee.
     """
     position_config = config.get("position_model") or {}
     history = position_k_history_for(raw, code, config)
@@ -1343,6 +1381,9 @@ def position_strategy_backtest_for(
         return None
     base_weight = float(position_config.get("default_w0_pct", 30.0)) / 100.0
     initial_weight = float(position_config.get("default_w_pct", 30.0)) / 100.0
+    sell_profit_target = (
+        float(position_config.get("sell_profit_target_pct", 10.0)) / 100.0
+    )
     last_points = points[-min(lookback, len(points)) :]
     last = _simulate_position_strategy(
         last_points,
@@ -1350,6 +1391,7 @@ def position_strategy_backtest_for(
         initial_weight=initial_weight,
         base_weight=base_weight,
         fee=fee,
+        sell_profit_target=sell_profit_target,
     )
     if not last:
         return None
@@ -1359,6 +1401,7 @@ def position_strategy_backtest_for(
         initial_weight=initial_weight,
         base_weight=base_weight,
         fee=fee,
+        sell_profit_target=sell_profit_target,
     )
     if not full:
         return None
@@ -1422,6 +1465,7 @@ def position_strategy_backtest_for(
         "initial_weight": initial_weight,
         "base_weight": base_weight,
         "fee": fee,
+        "sell_profit_target": sell_profit_target,
         "c1": k_override,
         "baseline_c1": baseline_c1,
         "strategy_return": last["return"],
@@ -1430,6 +1474,10 @@ def position_strategy_backtest_for(
         "profit_per_100k": last["return"] * 100000.0,
         "max_drawdown": last["max_drawdown"],
         "trades": last["trades"],
+        "buy_count": last["buy_count"],
+        "sell_count": last["sell_count"],
+        "loss_sell_count": last["loss_sell_count"],
+        "realized_pnl": last["realized_pnl"],
         "fees": last["fees"],
         "avg_exposure": last["avg_exposure"],
         "k_paused_days": paused_days,
@@ -1440,6 +1488,14 @@ def position_strategy_backtest_for(
         "full_end_date": full["end_date"],
         "full_strategy_return": full["return"],
         "full_index_return": full["index_return"],
+        "full_max_drawdown": full["max_drawdown"],
+        "full_avg_exposure": full["avg_exposure"],
+        "full_fees": full["fees"],
+        "full_trades": full["trades"],
+        "full_buy_count": full["buy_count"],
+        "full_sell_count": full["sell_count"],
+        "full_loss_sell_count": full["loss_sell_count"],
+        "full_realized_pnl": full["realized_pnl"],
     }
 
 

@@ -441,6 +441,11 @@ class AnchorTests(unittest.TestCase):
             self.assertIn("strategy_return", item["backtest"])
             self.assertIn("profit_per_100k", item["backtest"])
             self.assertIn("rolling", item["backtest"])
+            self.assertAlmostEqual(item["backtest"]["sell_profit_target"], 0.10)
+            self.assertEqual(item["backtest"]["loss_sell_count"], 0)
+            self.assertEqual(item["backtest"]["full_loss_sell_count"], 0)
+            self.assertGreater(item["backtest"]["sell_count"], 0)
+            self.assertGreater(item["backtest"]["full_sell_count"], 0)
             for field in ("daily_return", "return20", "return60"):
                 self.assertIsNotNone(item["official"][field])
             self.assertGreater(item["official"]["close"], 0)
@@ -465,12 +470,18 @@ class AnchorTests(unittest.TestCase):
             self.assertIn('id="position-model"', page)
             self.assertIn('id="strategy-backtest"', page)
             self.assertIn("10 万元账户盈亏", page)
+            self.assertIn("盈利减仓规则", page)
+            self.assertIn("不再按 x2 直接卖出", page)
+            self.assertIn("亏损卖出 <b>0</b>", page)
             self.assertIn("历史滚动一年", page)
             self.assertIn("对数收益率曲线", page)
             self.assertIn("仓位纪律模型", page)
             self.assertIn("宽基参照", page)
             self.assertNotIn("%%", page)
         self.assertEqual(self.config["position_model"]["c1"], 3.0)
+        self.assertEqual(
+            self.config["position_model"]["sell_profit_target_pct"], 10.0
+        )
         self.assertEqual(
             self.config["position_model"]["c1_by_code"],
             {"000905": 1.0, "000852": 1.0, "932000": 1.0},

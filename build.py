@@ -1810,6 +1810,20 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
     c1 = float(bt.get("c1", 3.0))
     baseline_c1 = float(bt.get("baseline_c1", 3.0))
     fee = float(bt.get("fee", 0.001)) * 100.0
+    sell_profit_target = float(bt.get("sell_profit_target", 0.10)) * 100.0
+    buy_count = int(bt.get("buy_count", 0))
+    sell_count = int(bt.get("sell_count", 0))
+    loss_sell_count = int(bt.get("loss_sell_count", 0))
+    full_buy_count = int(bt.get("full_buy_count", 0))
+    full_sell_count = int(bt.get("full_sell_count", 0))
+    full_loss_sell_count = int(bt.get("full_loss_sell_count", 0))
+    full_return_text, full_return_class = _signed_market_pct(
+        float(bt.get("full_strategy_return", 0.0))
+    )
+    full_mdd_text, full_mdd_class = _signed_market_pct(
+        float(bt.get("full_max_drawdown", 0.0))
+    )
+    full_avg_exposure = float(bt.get("full_avg_exposure", 0.0)) * 100.0
     rolling = bt.get("rolling") or {}
     annual = bt.get("annual") or []
     annual_html = ""
@@ -1840,25 +1854,26 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
     return f"""
       <section class="card backtest-card" id="strategy-backtest" aria-labelledby="backtest-title">
         <div class="panel-head">
-          <h2 id="backtest-title">仓位纪律回测 · 最近一年</h2>
+          <h2 id="backtest-title">仓位纪律回测 · 盈利减仓规则</h2>
           <span>{start_date} → {end_date}</span>
         </div>
-        <p class="benchmark-note">以 <b>10 万元总资金</b>、起始 <b>{initial_weight:g}%</b> 仓位（{base_weight:g}% 为 w0）计算。这里不是作者原榜的收益口径，而是按页面规则固定的一条可复算策略；加仓金额没有作者给出的原始值，见下方假设。</p>
+        <p class="benchmark-note">以 <b>10 万元总资金</b>、起始 <b>{initial_weight:g}%</b> 仓位（{base_weight:g}% 为 w0）计算。<b>卖出规则已独立：不再按 x2 直接卖出；只有当持仓相对平均成本净盈利达到 {sell_profit_target:g}% 且 x&gt;x1 时，才把超过 x1×w0 的部分减掉。</b>K 只决定是否允许加仓和 x1 上限，不单独触发卖单。加仓金额没有作者给出的原始值，见下方假设。</p>
         <div class="benchmark-stat-grid">
           <div class="benchmark-stat"><span>近一年策略账户盈亏</span><b class="{strategy_class}">{strategy_text}</b><small>最近 {lookback} 个交易日</small></div>
           <div class="benchmark-stat"><span>10 万元账户盈亏</span><b class="{profit_class}">{profit_text}</b><small>起始 {initial_weight:g}% 指数 + {100 - initial_weight:g}% 现金</small></div>
-          <div class="benchmark-stat"><span>最大回撤</span><b class="{mdd_class}">{mdd_text}</b><small>平均仓位 {avg_exposure:.1f}% · {int(bt.get("trades", 0))} 笔交易</small></div>
+          <div class="benchmark-stat"><span>最大回撤</span><b class="{mdd_class}">{mdd_text}</b><small>平均仓位 {avg_exposure:.1f}% · 买入 {buy_count} / 卖出 {sell_count}</small></div>
           <div class="benchmark-stat"><span>K≥1/3 暂停天数</span><b class="benchmark-flat">{pause_new}/{lookback}</b><small>调整前 {pause_old}/{lookback} · 宽基 c1={c1:.1f}</small></div>
         </div>
-        <p class="backtest-line">同期指数 <b class="{index_class}">{index_text}</b>；30% 静态持仓 <b class="{static_class}">{static_text}</b>。策略在最近一年{("亏损" if float(bt.get("strategy_return", 0.0)) < 0 else "盈利")}；历史结果不构成未来收益承诺。</p>
+        <p class="backtest-line">同期指数 <b class="{index_class}">{index_text}</b>；30% 静态持仓 <b class="{static_class}">{static_text}</b>。最近一年亏损卖出 <b>{loss_sell_count}</b> 次；全历史买入 {full_buy_count} 次、卖出 {full_sell_count} 次，其中亏损卖出 <b>{full_loss_sell_count}</b> 次。历史结果不构成未来收益承诺。</p>
         <details class="backtest-details">
           <summary>回测规则、年度收益和滚动一年分布（点开）</summary>
           <div class="backtest-body">
-            <p><b>策略规则：</b>初始仓位 {initial_weight:g}%、w0={base_weight:g}%；x=w/w0。若 k&lt;1/3 且 x&lt;x1，按信号买入至 x1×w0；若 x≥x2，卖出回到 x1×w0；k≥1/3 时不买，但仍按 x2 执行减仓。信号按当日收盘数据计算，下一交易日收盘成交；单边费用 {fee:g}%；现金无利息；不使用杠杆；用指数价格，不含分红，也不考虑 ETF 跟踪误差。</p>
+            <p><b>策略规则：</b>初始仓位 {initial_weight:g}%、w0={base_weight:g}%；x=w/w0。若 k&lt;1/3 且 x&lt;x1，按信号买入至 x1×w0。卖出不再使用 x2：只有持仓相对平均成本（含买入费用）的净盈利达到 {sell_profit_target:g}%，且 x&gt;x1 时，才按信号把仓位减回 x1×w0。信号按当日收盘计算，下一交易日收盘成交；执行卖出时仍要求净盈利不低于 {sell_profit_target:g}%，否则取消卖单；买入也只在目标仓位高于当前仓位时执行。单边费用 {fee:g}%；现金无利息；不使用杠杆；用指数价格，不含分红，也不考虑 ETF 跟踪误差。</p>
             <p><b>K 参数：</b>本页宽基使用 c1={c1:.1f}，原全局参数 c1={baseline_c1:.1f}。过去一年 K 触顶暂停天数从 {pause_old}/{lookback} 降到 {pause_new}/{lookback}；这增加了加仓机会，也增加了风险暴露。</p>
+            <p><b>全历史连续执行</b>（{html.escape(str(bt.get("full_start_date", "")))} 至 {html.escape(str(bt.get("full_end_date", "")))}）：累计收益 <b class="{full_return_class}">{full_return_text}</b>，最大回撤 <b class="{full_mdd_class}">{full_mdd_text}</b>，平均仓位 {full_avg_exposure:.1f}%。</p>
             {rolling_html}
             {('<p class="benchmark-note">历史自然年策略收益（连续执行，非每年重新起步；带 * 为年内数据）：</p><div class="backtest-years">' + annual_html + "</div>") if annual_html else ""}
-            <p class="benchmark-note"><b>口径限制：</b>这套模型的原始规则只规定区间，不规定“分批”的具体金额；上述“按信号调到 x1×w0”是为了得到可复算利润而固定的假设。若改用固定每次 5%、不同初始仓位或其他成交时点，结果会变化。回测不是实盘，不是收益承诺。</p>
+            <p class="benchmark-note"><b>口径限制：</b>这套模型的原始规则只规定仓位区间，不规定“分批”的具体金额；上述“盈利才减回 x1×w0”是为了得到可复算利润而固定的假设。若改用其他盈利阈值、清仓/固定股数卖出、不同初始仓位或成交时点，结果会变化。回测不是实盘，不是收益承诺。</p>
           </div>
         </details>
       </section>

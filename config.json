@@ -360,6 +360,7 @@
     "k_cap": 0.3333333333333333,
     "default_w_pct": 30.0,
     "default_w0_pct": 30.0,
+    "sell_profit_target_pct": 10.0,
     "etf_for_index": {
       "930955": "kline_515100"
     }
