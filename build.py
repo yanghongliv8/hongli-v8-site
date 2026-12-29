@@ -1018,6 +1018,7 @@ def _k_history_chart_html(entry: dict[str, Any]) -> str:
     position = entry.get("latest", {}).get("position_model") or {}
     parameters = position.get("parameters") or {}
     k_cap = float(history.get("k_cap", parameters.get("k_cap", 1.0 / 3.0)))
+    c1 = float(history.get("c1", parameters.get("c1", 3.0)))
     source = html.escape(str(history.get("source") or position.get("source") or ""))
     dates = [str(point["date"]) for point in points]
     first_date = date.fromisoformat(dates[0])
@@ -1092,7 +1093,7 @@ def _k_history_chart_html(entry: dict[str, Any]) -> str:
     footnote = (
         "K 值按每个交易日 17:00 官方收盘数据重算；14:40 盘中估算不写入。"
         "k_raw 使用滚动 20 日年化波动、20 日最大回撤和近5/20日成交额放大；"
-        f"实际 k = min({k_cap:.4f}, k_raw)。数据源：{source}。"
+        f"实际 k = min({k_cap:.4f}, k_raw)；本页 c1={c1:.1f}。数据源：{source}。"
         "K、x1、x2 与 w/w0 无关；20日窗口的起点为各序列可用样本起点。"
     )
     return f"""
@@ -1772,6 +1773,98 @@ def _signed_market_pct(value: float | None) -> tuple[str, str]:
     return f"{percent:+.2f}%", css
 
 
+def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
+    bt = broad.get("backtest")
+    if not isinstance(bt, dict):
+        return (
+            '<section class="card backtest-card" id="strategy-backtest">'
+            "<h2>仓位纪律回测</h2>"
+            '<p class="benchmark-note">该宽基的回测数据尚未生成。</p>'
+            "</section>"
+        )
+    strategy_text, strategy_class = _signed_market_pct(
+        float(bt.get("strategy_return", 0.0))
+    )
+    index_text, index_class = _signed_market_pct(float(bt.get("index_return", 0.0)))
+    static_text, static_class = _signed_market_pct(
+        float(bt.get("static_return", 0.0))
+    )
+    mdd_text, mdd_class = _signed_market_pct(float(bt.get("max_drawdown", 0.0)))
+    profit = float(bt.get("profit_per_100k", 0.0))
+    profit_class = (
+        "benchmark-up"
+        if profit > 0
+        else "benchmark-down"
+        if profit < 0
+        else "benchmark-flat"
+    )
+    profit_text = f"{profit:+,.0f} 元"
+    pause_new = int(bt.get("k_paused_days", 0))
+    pause_old = int(bt.get("k_paused_days_before_override", 0))
+    lookback = int(bt.get("lookback_days", 252))
+    avg_exposure = float(bt.get("avg_exposure", 0.0)) * 100.0
+    start_date = html.escape(str(bt.get("start_date", "")))
+    end_date = html.escape(str(bt.get("end_date", "")))
+    base_weight = float(bt.get("base_weight", 0.3)) * 100.0
+    initial_weight = float(bt.get("initial_weight", 0.3)) * 100.0
+    c1 = float(bt.get("c1", 3.0))
+    baseline_c1 = float(bt.get("baseline_c1", 3.0))
+    fee = float(bt.get("fee", 0.001)) * 100.0
+    rolling = bt.get("rolling") or {}
+    annual = bt.get("annual") or []
+    annual_html = ""
+    for item in annual:
+        if str(item.get("year", "")) < "2016":
+            continue
+        year_value = float(item.get("return", 0.0))
+        year_text, year_class = _signed_market_pct(year_value)
+        marker = "*" if item.get("partial") else ""
+        annual_html += (
+            '<span class="backtest-year">'
+            f'<span>{html.escape(str(item.get("year", "")))}{marker}</span>'
+            f'<b class="{year_class}">{year_text}</b></span>'
+        )
+    rolling_html = ""
+    if rolling:
+        rolling_html = (
+            '<p class="benchmark-note">'
+            f'历史滚动一年（从 {html.escape(str(bt.get("full_start_date", "")))} '
+            "起的全部历史连续执行）："
+            f'<b>{int(rolling.get("windows", 0)):,}</b> 个 252 日窗口，'
+            f'<b>{float(rolling.get("negative_share", 0.0)) * 100:.1f}%</b> 亏损，'
+            f'中位数 <b>{float(rolling.get("median", 0.0)) * 100:+.1f}%</b>，'
+            f'最差 <b>{float(rolling.get("worst", 0.0)) * 100:+.1f}%</b>，'
+            f'最好 <b>{float(rolling.get("best", 0.0)) * 100:+.1f}%</b>。'
+            "</p>"
+        )
+    return f"""
+      <section class="card backtest-card" id="strategy-backtest" aria-labelledby="backtest-title">
+        <div class="panel-head">
+          <h2 id="backtest-title">仓位纪律回测 · 最近一年</h2>
+          <span>{start_date} → {end_date}</span>
+        </div>
+        <p class="benchmark-note">以 <b>10 万元总资金</b>、起始 <b>{initial_weight:g}%</b> 仓位（{base_weight:g}% 为 w0）计算。这里不是作者原榜的收益口径，而是按页面规则固定的一条可复算策略；加仓金额没有作者给出的原始值，见下方假设。</p>
+        <div class="benchmark-stat-grid">
+          <div class="benchmark-stat"><span>近一年策略账户盈亏</span><b class="{strategy_class}">{strategy_text}</b><small>最近 {lookback} 个交易日</small></div>
+          <div class="benchmark-stat"><span>10 万元账户盈亏</span><b class="{profit_class}">{profit_text}</b><small>起始 {initial_weight:g}% 指数 + {100 - initial_weight:g}% 现金</small></div>
+          <div class="benchmark-stat"><span>最大回撤</span><b class="{mdd_class}">{mdd_text}</b><small>平均仓位 {avg_exposure:.1f}% · {int(bt.get("trades", 0))} 笔交易</small></div>
+          <div class="benchmark-stat"><span>K≥1/3 暂停天数</span><b class="benchmark-flat">{pause_new}/{lookback}</b><small>调整前 {pause_old}/{lookback} · 宽基 c1={c1:.1f}</small></div>
+        </div>
+        <p class="backtest-line">同期指数 <b class="{index_class}">{index_text}</b>；30% 静态持仓 <b class="{static_class}">{static_text}</b>。策略在最近一年{("亏损" if float(bt.get("strategy_return", 0.0)) < 0 else "盈利")}；历史结果不构成未来收益承诺。</p>
+        <details class="backtest-details">
+          <summary>回测规则、年度收益和滚动一年分布（点开）</summary>
+          <div class="backtest-body">
+            <p><b>策略规则：</b>初始仓位 {initial_weight:g}%、w0={base_weight:g}%；x=w/w0。若 k&lt;1/3 且 x&lt;x1，按信号买入至 x1×w0；若 x≥x2，卖出回到 x1×w0；k≥1/3 时不买，但仍按 x2 执行减仓。信号按当日收盘数据计算，下一交易日收盘成交；单边费用 {fee:g}%；现金无利息；不使用杠杆；用指数价格，不含分红，也不考虑 ETF 跟踪误差。</p>
+            <p><b>K 参数：</b>本页宽基使用 c1={c1:.1f}，原全局参数 c1={baseline_c1:.1f}。过去一年 K 触顶暂停天数从 {pause_old}/{lookback} 降到 {pause_new}/{lookback}；这增加了加仓机会，也增加了风险暴露。</p>
+            {rolling_html}
+            {('<p class="benchmark-note">历史自然年策略收益（连续执行，非每年重新起步；带 * 为年内数据）：</p><div class="backtest-years">' + annual_html + "</div>") if annual_html else ""}
+            <p class="benchmark-note"><b>口径限制：</b>这套模型的原始规则只规定区间，不规定“分批”的具体金额；上述“按信号调到 x1×w0”是为了得到可复算利润而固定的假设。若改用固定每次 5%、不同初始仓位或其他成交时点，结果会变化。回测不是实盘，不是收益承诺。</p>
+          </div>
+        </details>
+      </section>
+    """
+
+
 def render_benchmark_detail_html(
     broad: dict[str, Any],
     bundle: dict[str, Any],
@@ -1799,6 +1892,7 @@ def render_benchmark_detail_html(
         {"points": broad.get("history") or []},
     )
     position_html = _position_model_html(latest_entry)
+    backtest_html = render_benchmark_backtest_html(broad)
     daily_return, daily_class = _signed_market_pct(official.get("daily_return"))
     return20, return20_class = _signed_market_pct(official.get("return20"))
     return60, return60_class = _signed_market_pct(official.get("return60"))
@@ -1827,6 +1921,7 @@ def render_benchmark_detail_html(
         "%%LOG_RETURN_CHART%%": chart_html,
         "%%POSITION_MODEL%%": position_html,
         "%%K_HISTORY_CHART%%": _k_history_chart_html(latest_entry),
+        "%%BACKTEST%%": backtest_html,
         "%%DAILY_CHART_STYLE%%": _daily_chart_style(),
         "%%GENERATED_AT%%": html.escape(str(bundle["generated_at"])),
         "%%FETCH_NOTE%%": html.escape(_fetch_note(bundle["fetch"], config)),

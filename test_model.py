@@ -431,6 +431,16 @@ class AnchorTests(unittest.TestCase):
             self.assertIsNotNone(item["position_model"])
             self.assertIsNotNone(item["k_history"])
             self.assertGreater(len(item["k_history"]["points"]), 200)
+            self.assertEqual(item["position_model"]["parameters"]["c1"], 1.0)
+            self.assertEqual(item["k_history"]["c1"], 1.0)
+            self.assertLess(
+                sum(point["k_paused"] for point in item["k_history"]["points"][-252:]),
+                252,
+            )
+            self.assertIsNotNone(item["backtest"])
+            self.assertIn("strategy_return", item["backtest"])
+            self.assertIn("profit_per_100k", item["backtest"])
+            self.assertIn("rolling", item["backtest"])
             for field in ("daily_return", "return20", "return60"):
                 self.assertIsNotNone(item["official"][field])
             self.assertGreater(item["official"]["close"], 0)
@@ -453,10 +463,18 @@ class AnchorTests(unittest.TestCase):
             self.assertIn('id="log-return-chart"', page)
             self.assertIn('id="k-history-chart"', page)
             self.assertIn('id="position-model"', page)
+            self.assertIn('id="strategy-backtest"', page)
+            self.assertIn("10 万元账户盈亏", page)
+            self.assertIn("历史滚动一年", page)
             self.assertIn("对数收益率曲线", page)
             self.assertIn("仓位纪律模型", page)
             self.assertIn("宽基参照", page)
             self.assertNotIn("%%", page)
+        self.assertEqual(self.config["position_model"]["c1"], 3.0)
+        self.assertEqual(
+            self.config["position_model"]["c1_by_code"],
+            {"000905": 1.0, "000852": 1.0, "932000": 1.0},
+        )
         self.assertEqual(compare_page.count('<td class="index-cell">'), 9)
         self.assertEqual(compare_page.count('<article class="m-cmp-card">'), 9)
         broad_section = compare_page.split('id="broad-compare"', 1)[1].split(

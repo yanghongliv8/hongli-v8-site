@@ -1002,6 +1002,13 @@ def _solve_position_roots(k: float) -> tuple[float, float] | None:
     return x1, x2
 
 
+def _position_c1_for(code: str, position_config: dict[str, Any]) -> float:
+    overrides = position_config.get("c1_by_code") or {}
+    if code in overrides:
+        return float(overrides[code])
+    return float(position_config.get("c1", 3.0))
+
+
 def position_model_for(
     raw: dict[str, dict[str, Any]],
     code: str,
@@ -1057,7 +1064,7 @@ def position_model_for(
         if long_average > 0:
             turnover_amp = short_average / long_average
 
-    c1 = float(position_config.get("c1", 3.0))
+    c1 = _position_c1_for(code, position_config)
     c2 = float(position_config.get("c2", 0.03))
     dd_penalty = float(position_config.get("drawdown_penalty_per_5pct", 0.02))
     k_cap = float(position_config.get("k_cap", 1.0 / 3.0))
@@ -1131,7 +1138,7 @@ def position_k_history_for(
             rows = etf_rows
             source_label = f"{source_key.replace('kline_', '')} ETF 日线"
 
-    c1 = float(position_config.get("c1", 3.0))
+    c1 = _position_c1_for(code, position_config)
     c2 = float(position_config.get("c2", 0.03))
     dd_penalty = float(position_config.get("drawdown_penalty_per_5pct", 0.02))
     k_cap = float(position_config.get("k_cap", 1.0 / 3.0))
@@ -1203,7 +1210,236 @@ def position_k_history_for(
         "window_start": rows[0][0],
         "window_end": points[-1]["date"],
         "k_cap": k_cap,
+        "c1": c1,
         "points": points,
+    }
+
+
+def _simulate_position_strategy(
+    points: list[dict[str, Any]],
+    prices: dict[str, float],
+    *,
+    initial_weight: float,
+    base_weight: float,
+    fee: float = 0.001,
+) -> dict[str, Any] | None:
+    """Daily long-only simulation of the page's x-threshold discipline.
+
+    The model itself does not define a trade size for "分批".  This backtest
+    uses one explicit convention: on a green signal (k below cap and x below
+    x1), buy to x1 * base_weight; on x >= x2 sell back to x1 * base_weight.
+    Orders are generated at the close and executed at the next close.
+    """
+    usable = [
+        point
+        for point in points
+        if point.get("date") in prices and point.get("k") is not None
+    ]
+    if len(usable) < 2:
+        return None
+    root_cache: dict[float, tuple[float, float] | None] = {}
+    for point in usable:
+        k = round(float(point["k"]), 8)
+        if k not in root_cache:
+            root_cache[k] = _solve_position_roots(k)
+    usable = [point for point in usable if root_cache[round(float(point["k"]), 8)]]
+    if len(usable) < 2:
+        return None
+    by_date = {point["date"]: point for point in usable}
+    dates = [point["date"] for point in usable]
+    start_price = float(prices[dates[0]])
+    units = initial_weight / start_price
+    cash = 1.0 - units * start_price
+    pending: float | None = None
+    trades = 0
+    fees = 0.0
+    curve: list[tuple[str, float, float]] = []
+
+    def signal(day: str) -> float | None:
+        price = float(prices[day])
+        wealth = units * price + cash
+        if wealth <= 0:
+            return None
+        x = (units * price / wealth) / base_weight if base_weight > 0 else 0.0
+        point = by_date[day]
+        roots = root_cache[round(float(point["k"]), 8)]
+        if roots is None:
+            return None
+        x1, x2 = roots
+        if x < x1 and not point.get("k_paused"):
+            return min(1.0, base_weight * x1)
+        if x >= x2:
+            return min(1.0, base_weight * x1)
+        return None
+
+    pending = signal(dates[0])
+    for day in dates:
+        price = float(prices[day])
+        if day != dates[0] and pending is not None:
+            wealth = units * price + cash
+            target = min(wealth, max(0.0, pending * wealth))
+            current = units * price
+            trade = target - current
+            cost = abs(trade) * fee
+            if target + cost > wealth:
+                target = max(0.0, wealth - cost)
+                trade = target - current
+                cost = abs(trade) * fee
+            if abs(trade) > 1e-12:
+                trades += 1
+                fees += cost
+            units = target / price
+            cash = wealth - cost - target
+            pending = None
+        wealth = units * price + cash
+        curve.append((day, wealth, units * price / wealth if wealth > 0 else 0.0))
+        if day != dates[-1]:
+            pending = signal(day)
+
+    final_wealth = curve[-1][1]
+    peak = curve[0][1]
+    max_drawdown = 0.0
+    for _, wealth, _ in curve:
+        peak = max(peak, wealth)
+        max_drawdown = min(max_drawdown, wealth / peak - 1.0)
+    index_return = prices[dates[-1]] / prices[dates[0]] - 1.0
+    return {
+        "start_date": dates[0],
+        "end_date": dates[-1],
+        "days": len(dates),
+        "return": final_wealth - 1.0,
+        "index_return": index_return,
+        "max_drawdown": max_drawdown,
+        "trades": trades,
+        "fees": fees,
+        "avg_exposure": sum(item[2] for item in curve) / len(curve),
+        "curve": curve,
+    }
+
+
+def position_strategy_backtest_for(
+    raw: dict[str, dict[str, Any]],
+    code: str,
+    config: dict[str, Any],
+    *,
+    fee: float = 0.001,
+    lookback: int = 252,
+) -> dict[str, Any] | None:
+    """Backtest the page's position thresholds with explicit assumptions.
+
+    The page has no author-defined order size, so the exact profit depends on
+    the execution convention.  This uses the documented convention in build
+    docs/backtest card: start 30% invested / 70% cash, buy to x1*w0 on green
+    signals, trim back to x1*w0 on x >= x2, next-close execution, 0.1% fee.
+    """
+    position_config = config.get("position_model") or {}
+    history = position_k_history_for(raw, code, config)
+    if not history:
+        return None
+    rows = _position_rows_from_index(raw, code, "")
+    prices = {row[0]: row[1] for row in rows}
+    points = [point for point in history.get("points", []) if point.get("date") in prices]
+    if len(points) < 30:
+        return None
+    base_weight = float(position_config.get("default_w0_pct", 30.0)) / 100.0
+    initial_weight = float(position_config.get("default_w_pct", 30.0)) / 100.0
+    last_points = points[-min(lookback, len(points)) :]
+    last = _simulate_position_strategy(
+        last_points,
+        prices,
+        initial_weight=initial_weight,
+        base_weight=base_weight,
+        fee=fee,
+    )
+    if not last:
+        return None
+    full = _simulate_position_strategy(
+        points,
+        prices,
+        initial_weight=initial_weight,
+        base_weight=base_weight,
+        fee=fee,
+    )
+    if not full:
+        return None
+
+    values = [item[1] for item in full["curve"]]
+    rolling_returns = [
+        values[index] / values[index - lookback] - 1.0
+        for index in range(lookback, len(values))
+    ]
+    if rolling_returns:
+        sorted_returns = sorted(rolling_returns)
+        middle = len(sorted_returns) // 2
+        median = (
+            sorted_returns[middle]
+            if len(sorted_returns) % 2
+            else (sorted_returns[middle - 1] + sorted_returns[middle]) / 2.0
+        )
+        rolling = {
+            "windows": len(rolling_returns),
+            "negative_share": sum(1 for value in rolling_returns if value < 0)
+            / len(rolling_returns),
+            "worst": min(rolling_returns),
+            "median": median,
+            "best": max(rolling_returns),
+        }
+    else:
+        rolling = None
+
+    annual: list[dict[str, Any]] = []
+    curve = full["curve"]
+    years = sorted({day[:4] for day, _, _ in curve})
+    for year in years:
+        year_items = [item for item in curve if item[0].startswith(year)]
+        if not year_items:
+            continue
+        previous = [item for item in curve if item[0] < year_items[0][0]]
+        start_value = previous[-1][1] if previous else 1.0
+        annual.append(
+            {
+                "year": year,
+                "return": year_items[-1][1] / start_value - 1.0,
+                "partial": year in {years[0], years[-1]},
+            }
+        )
+
+    k_override = float(history.get("c1", position_config.get("c1", 3.0)))
+    baseline_c1 = float(position_config.get("c1", 3.0))
+    last_k_points = history["points"][-len(last_points):]
+    paused_days = sum(1 for point in last_k_points if point.get("k_paused"))
+    paused_before = 0
+    for point in last_k_points:
+        sigma = float(point.get("sigma20", 0.0))
+        before_raw = float(point["k_raw"]) - k_override * sigma + baseline_c1 * sigma
+        if before_raw >= float(history.get("k_cap", 1.0 / 3.0)) - 1e-12:
+            paused_before += 1
+
+    return {
+        "start_date": last["start_date"],
+        "end_date": last["end_date"],
+        "lookback_days": len(last_points),
+        "initial_weight": initial_weight,
+        "base_weight": base_weight,
+        "fee": fee,
+        "c1": k_override,
+        "baseline_c1": baseline_c1,
+        "strategy_return": last["return"],
+        "index_return": last["index_return"],
+        "static_return": initial_weight * last["index_return"],
+        "profit_per_100k": last["return"] * 100000.0,
+        "max_drawdown": last["max_drawdown"],
+        "trades": last["trades"],
+        "fees": last["fees"],
+        "avg_exposure": last["avg_exposure"],
+        "k_paused_days": paused_days,
+        "k_paused_days_before_override": paused_before,
+        "rolling": rolling,
+        "annual": annual,
+        "full_start_date": full["start_date"],
+        "full_end_date": full["end_date"],
+        "full_strategy_return": full["return"],
+        "full_index_return": full["index_return"],
     }
 
 
@@ -1353,6 +1589,7 @@ def market_benchmark_details(
                 "history": history,
                 "position_model": position,
                 "k_history": position_k_history_for(raw, code, config),
+                "backtest": position_strategy_backtest_for(raw, code, config),
             }
         )
     return details
