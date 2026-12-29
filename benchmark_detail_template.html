@@ -346,6 +346,13 @@
     .backtest-details summary { cursor: pointer; color: #5d687a; font-size: 11px; font-weight: 700; }
     .backtest-body { margin-top: 9px; }
     .backtest-body p { margin: 7px 0 0; color: #7f899a; font-size: 10.5px; line-height: 1.75; }
+    .cap-reselect, .cap-history { margin-top: 12px; }
+    .cap-reselect > p, .cap-history > p { margin: 0 0 6px; color: #7f899a; font-size: 10.5px; line-height: 1.65; }
+    .cap-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-family: var(--num); font-size: 10.5px; }
+    .cap-table th, .cap-table td { padding: 6px 8px; border-bottom: 1px solid var(--line-soft); text-align: right; white-space: nowrap; }
+    .cap-table th { color: var(--muted); font-weight: 700; background: rgba(247, 249, 253, .7); }
+    .cap-table th:first-child, .cap-table td:first-child { text-align: left; }
+    .cap-table tr.cap-selected td { background: rgba(236, 248, 250, .8); color: #155e75; font-weight: 700; }
     .backtest-years { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
     .backtest-year {
       min-width: 74px;
@@ -408,7 +415,7 @@
         <ul>
           <li>本页是中证500 / 中证1000 / 中证2000 的宽基表现参照，和九只红利指数共用同一套「对数收益率曲线 + 仓位纪律模型」页面结构。</li>
           <li><b>对数收益率</b>：日对数收益率 = 100×ln(当日收盘 / 前一交易日收盘)，可直接跨期相加；下方曲线支持近1月 / 近3月 / 近6月 / 近1年 / 全部。</li>
-          <li><b>仓位纪律</b>：x = 当前仓位 w ÷ 基准仓位 w0；k 由近20日波动、20日最大回撤和近5/20日成交额放大估算，x1、x2 由 f(x) 求解。宽基三页单独使用 c1=1.0 的 K 校准，避免高波动下全年都卡在暂停加仓；九只红利页仍用 c1=3.0。下方回测采用独立的盈利减仓规则：净盈利达到 10% 且当前仓位高于有效上限（min(x1×w0, 本页最大仓位上限)）才减回有效上限，不再把 x2 当卖点。该模型不是红利评分。</li>
+          <li><b>仓位纪律</b>：x = 当前仓位 w ÷ 基准仓位 w0；k 由近20日波动、20日最大回撤和近5/20日成交额放大估算，x1、x2 由 f(x) 求解。宽基三页单独使用 c1=1.0 的 K 校准，避免高波动下全年都卡在暂停加仓；九只红利页仍用 c1=3.0。下方回测新增两月均线与每日重选上限：40日均线过滤、每天用最近40个交易日在30%–70%中重选上限；收盘跌破均线会清仓（可能亏损卖出）。其他卖出仍要求净盈利达到 10% 且当前仓位高于有效上限（min(x1×w0, 当前动态上限)）才减回，不再把 x2 当卖点。该模型不是红利评分。</li>
           <li>宽基三只暂无对应作者评分、五因子评分和作者固定偏移校准；因此本页不显示综合评分卡。</li>
           <li>数据来源：中证指数有限公司日线行情；数据日 %%LATEST_DATE%%，生成于 %%GENERATED_AT%%（Asia/Shanghai）。%%FETCH_NOTE%%</li>
         </ul>

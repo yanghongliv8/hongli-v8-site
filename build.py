@@ -1812,14 +1812,21 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
     fee = float(bt.get("fee", 0.001)) * 100.0
     sell_profit_target = float(bt.get("sell_profit_target", 0.10)) * 100.0
     max_position = float(bt.get("max_position", 1.0)) * 100.0
+    configured_max_position = (
+        float(bt.get("configured_max_position", bt.get("max_position", 1.0))) * 100.0
+    )
     k_cap = float(bt.get("k_cap", 1.0 / 3.0))
     k_cap_text = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.3f}"
     buy_count = int(bt.get("buy_count", 0))
     sell_count = int(bt.get("sell_count", 0))
     loss_sell_count = int(bt.get("loss_sell_count", 0))
+    trend_exit_count = int(bt.get("trend_exit_count", 0))
+    trend_loss_sell_count = int(bt.get("trend_loss_sell_count", 0))
     full_buy_count = int(bt.get("full_buy_count", 0))
     full_sell_count = int(bt.get("full_sell_count", 0))
     full_loss_sell_count = int(bt.get("full_loss_sell_count", 0))
+    full_trend_exit_count = int(bt.get("full_trend_exit_count", 0))
+    full_trend_loss_sell_count = int(bt.get("full_trend_loss_sell_count", 0))
     full_return_text, full_return_class = _signed_market_pct(
         float(bt.get("full_strategy_return", 0.0))
     )
@@ -1827,8 +1834,40 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
         float(bt.get("full_max_drawdown", 0.0))
     )
     full_avg_exposure = float(bt.get("full_avg_exposure", 0.0)) * 100.0
+    two_month_text, two_month_class = _signed_market_pct(
+        bt.get("two_month_return")
+    )
+    two_month_mdd_text, two_month_mdd_class = _signed_market_pct(
+        bt.get("two_month_max_drawdown")
+    )
+    two_month_days = int(bt.get("two_month_days", 40) or 40)
+    two_month_start_date = html.escape(
+        str(bt.get("two_month_start_date") or "")
+    )
     rolling = bt.get("rolling") or {}
     annual = bt.get("annual") or []
+    dynamic = bt.get("dynamic_max_position") or {}
+    dynamic_caps = [float(value) for value in dynamic.get("candidates_pct", [])]
+    cap_span_text = (
+        f"{min(dynamic_caps):g}%–{max(dynamic_caps):g}%"
+        if dynamic_caps
+        else f"{configured_max_position:g}%"
+    )
+    cap_current_text = f"{max_position:g}%"
+    ma_days = int(bt.get("trend_ma_days", 0) or 0)
+    cap_lookback = int(dynamic.get("lookback_days", lookback) or lookback)
+    hysteresis = float(dynamic.get("hysteresis_pct", 0.0))
+    latest_ma = bt.get("trend_ma_latest")
+    above_ma = bt.get("above_trend_ma")
+    latest_close = bt.get("latest_close")
+    ma_text = f"{float(latest_ma):,.2f}" if latest_ma is not None else "—"
+    close_text = f"{float(latest_close):,.2f}" if latest_close is not None else "—"
+    if above_ma is True:
+        ma_state_text = "站上 40 日均线"
+    elif above_ma is False:
+        ma_state_text = "低于 40 日均线"
+    else:
+        ma_state_text = "均线数据不足"
     annual_html = ""
     for item in annual:
         if str(item.get("year", "")) < "2016":
@@ -1854,34 +1893,123 @@ def render_benchmark_backtest_html(broad: dict[str, Any]) -> str:
             f'最好 <b>{float(rolling.get("best", 0.0)) * 100:+.1f}%</b>。'
             "</p>"
         )
+    dynamic_note = ""
+    if dynamic:
+        dynamic_note = (
+            f"每日用过去 <b>{cap_lookback}</b> 个交易日在 <b>{cap_span_text}</b> "
+            f"中重选最大仓位（5% 一档）；新上限的 {cap_lookback} 日策略收益"
+            f"需比原上限高出 <b>{hysteresis:g}</b> 个百分点才切换。"
+        )
+    trend_note = (
+        f"收盘价不高于 <b>{ma_days}</b> 日均线时，下一交易日收盘清仓；"
+        "重新站上均线后按 K/x 规则买入。均线退出可能亏损卖出。"
+        if ma_days > 0
+        else ""
+    )
+    candidate_rows = dynamic.get("candidate_returns") or []
+    candidate_table = ""
+    if candidate_rows:
+        selected_cap = max_position
+        rows_html = []
+        all_zero_returns = True
+        for item in candidate_rows:
+            cap_pct = float(item.get("cap_pct", 0.0))
+            trailing_return = float(item.get("return", 0.0))
+            if abs(trailing_return) > 1e-12:
+                all_zero_returns = False
+            cap_class = "cap-selected" if abs(cap_pct - selected_cap) < 1e-6 else ""
+            return_text, return_class = _signed_market_pct(trailing_return)
+            rows_html.append(
+                f'<tr class="{cap_class}"><td>{cap_pct:g}%</td>'
+                f'<td class="{return_class}">{return_text}</td>'
+                f'<td>{"当前" if cap_class else ""}</td></tr>'
+            )
+        zero_note = (
+            '<p class="benchmark-note">当前低于均线，各候选上限都按清仓处理，'
+            "最近 40 个交易日的策略收益相同，因此上限保持不变；"
+            "重新站上均线后才会重新比较。</p>"
+            if all_zero_returns and above_ma is False
+            else ""
+        )
+        candidate_table = (
+            '<div class="cap-reselect">'
+            "<p><b>当前重选依据</b>"
+            f"（{html.escape(str(dynamic.get('latest_window_start') or ''))}"
+            f" → {end_date}）：候选上限的最近 {cap_lookback} 个交易日策略收益。</p>"
+            '<table class="cap-table"><thead><tr>'
+            "<th>候选上限</th><th>最近两个月策略收益</th><th>选中</th>"
+            f"</tr></thead><tbody>{''.join(rows_html)}</tbody></table>"
+            f"{zero_note}</div>"
+        )
+    history_rows = dynamic.get("history") or []
+    history_table = ""
+    if history_rows:
+        history_html_rows = []
+        for item in history_rows[-10:]:
+            day = html.escape(str(item.get("date", "")))
+            window_start = html.escape(str(item.get("window_start") or "—"))
+            item_close = item.get("close")
+            item_ma = item.get("ma")
+            item_close_text = (
+                f"{float(item_close):,.2f}" if item_close is not None else "—"
+            )
+            item_ma_text = f"{float(item_ma):,.2f}" if item_ma is not None else "—"
+            item_above = item.get("above_ma")
+            state_text = (
+                "站上"
+                if item_above is True
+                else "跌破"
+                if item_above is False
+                else "—"
+            )
+            history_html_rows.append(
+                "<tr>"
+                f"<td>{day}</td><td>{window_start}</td>"
+                f"<td>{item_close_text}</td><td>{item_ma_text}</td>"
+                f"<td>{state_text}</td><td>{float(item.get('cap_pct', 0.0)):g}%</td>"
+                "</tr>"
+            )
+        history_table = (
+            '<div class="cap-history">'
+            "<p><b>最近 10 个交易日的两月窗口与重选上限</b>"
+            "（窗口起点为比较回报的 40 日前收盘；日线更新后自动重算）。</p>"
+            '<table class="cap-table"><thead><tr>'
+            "<th>日期</th><th>窗口起点</th><th>收盘</th><th>40日均线</th>"
+            "<th>状态</th><th>重选上限</th>"
+            f"</tr></thead><tbody>{''.join(history_html_rows)}</tbody></table></div>"
+        )
     return f"""
       <section class="card backtest-card" id="strategy-backtest" aria-labelledby="backtest-title">
         <div class="panel-head">
-          <h2 id="backtest-title">仓位纪律回测 · 盈利减仓规则</h2>
+          <h2 id="backtest-title">仓位纪律回测 · 两月均线 + 每日重选上限</h2>
           <span>{start_date} → {end_date}</span>
         </div>
         <div class="strategy-param-strip">
-          <span>最大仓位上限 <b>{max_position:g}%</b></span>
-          <span>净盈利卖出阈值 <b>{sell_profit_target:g}%</b></span>
+          <span>动态上限 <b>{cap_span_text}</b>（当前 {cap_current_text}）</span>
+          <span>均线窗口 <b>{ma_days}日</b></span>
+          <span>重选窗口 <b>{cap_lookback}日</b></span>
+          <span>净盈利阈值 <b>{sell_profit_target:g}%</b></span>
           <span>加仓暂停线 <b>k ≥ {k_cap_text}</b></span>
         </div>
-        <p class="benchmark-note">以 <b>10 万元总资金</b>、起始 <b>{initial_weight:g}%</b> 仓位（{base_weight:g}% 为 w0）计算。本页策略的有效仓位上限 = <b>min(x1×w0, {max_position:g}%)</b>。卖出规则已独立：不再按 x2 直接卖出；只有持仓相对平均成本的净盈利达到 {sell_profit_target:g}% 且当前仓位高于有效上限时，才把超过部分减回有效上限。K 只决定是否允许加仓和 x1 上限，不单独触发卖单。加仓金额没有作者给出的原始值，见下方假设。</p>
+        <p class="benchmark-note">以 <b>10 万元总资金</b>、起始 <b>{initial_weight:g}%</b> 仓位（{base_weight:g}% 为 w0）计算。{dynamic_note}{trend_note}有效仓位上限 = <b>min(x1×w0, 当前动态上限)</b>。净盈利达到 {sell_profit_target:g}% 且仓位高于有效上限时，才把超过部分减回有效上限；x2 不再单独触发卖出。K 只决定是否允许加仓和 x1 上限。</p>
         <div class="benchmark-stat-grid">
           <div class="benchmark-stat"><span>近一年策略账户盈亏</span><b class="{strategy_class}">{strategy_text}</b><small>最近 {lookback} 个交易日</small></div>
           <div class="benchmark-stat"><span>10 万元账户盈亏</span><b class="{profit_class}">{profit_text}</b><small>起始 {initial_weight:g}% 指数 + {100 - initial_weight:g}% 现金</small></div>
           <div class="benchmark-stat"><span>最大回撤</span><b class="{mdd_class}">{mdd_text}</b><small>平均仓位 {avg_exposure:.1f}% · 买入 {buy_count} / 卖出 {sell_count}</small></div>
           <div class="benchmark-stat"><span>K≥{k_cap_text} 暂停天数</span><b class="benchmark-flat">{pause_new}/{lookback}</b><small>调整前 {pause_old}/{lookback} · 宽基 c1={c1:.1f}</small></div>
         </div>
-        <p class="backtest-line">同期指数 <b class="{index_class}">{index_text}</b>；30% 静态持仓 <b class="{static_class}">{static_text}</b>。最近一年亏损卖出 <b>{loss_sell_count}</b> 次；全历史买入 {full_buy_count} 次、卖出 {full_sell_count} 次，其中亏损卖出 <b>{full_loss_sell_count}</b> 次。历史结果不构成未来收益承诺。</p>
+        <p class="backtest-line">同期指数 <b class="{index_class}">{index_text}</b>；30% 静态持仓 <b class="{static_class}">{static_text}</b>。当前收盘 {close_text}，40日均线 {ma_text}，<b>{ma_state_text}</b>。最近 {two_month_days} 个交易日（{two_month_start_date} 起）策略账户 <b class="{two_month_class}">{two_month_text}</b>，区间回撤 <b class="{two_month_mdd_class}">{two_month_mdd_text}</b>。最近一年均线退出 {trend_exit_count} 次（亏损卖出 {trend_loss_sell_count} 次）；全历史买入 {full_buy_count} 次、卖出 {full_sell_count} 次，其中亏损卖出 <b>{full_loss_sell_count}</b> 次，均线退出 {full_trend_exit_count} 次。历史结果不构成未来收益承诺。</p>
         <details class="backtest-details">
-          <summary>回测规则、年度收益和滚动一年分布（点开）</summary>
+          <summary>回测规则、每日重选记录、年度收益和滚动一年分布（点开）</summary>
           <div class="backtest-body">
-            <p><b>策略规则：</b>初始仓位 {initial_weight:g}%、w0={base_weight:g}%；x=w/w0。有效上限 = min(x1×w0, {max_position:g}%)。若 k&lt;{k_cap_text} 且当前仓位低于有效上限，按信号买入至有效上限。卖出不再使用 x2：只有持仓相对平均成本（含买入费用）的净盈利达到 {sell_profit_target:g}%，且当前仓位高于有效上限时，才按信号把仓位减回有效上限。信号按当日收盘计算，下一交易日收盘成交；执行卖出时仍要求净盈利不低于 {sell_profit_target:g}%，否则取消卖单；买入也只在目标仓位高于当前仓位时执行。单边费用 {fee:g}%；现金无利息；不使用杠杆；用指数价格，不含分红，也不考虑 ETF 跟踪误差。</p>
+            <p><b>策略规则：</b>初始仓位 {initial_weight:g}%、w0={base_weight:g}%；x=w/w0。{dynamic_note}{trend_note}有效上限 = min(x1×w0, 当前动态上限)。若收盘站上均线、k&lt;{k_cap_text} 且当前仓位低于有效上限，按信号买入至有效上限。收盘跌破均线是独立的清仓信号，不受“盈利才卖”限制；其他卖出不再使用 x2：只有持仓相对平均成本（含买入费用）的净盈利达到 {sell_profit_target:g}%，且当前仓位高于有效上限时，才按信号把仓位减回有效上限。信号按当日收盘计算，下一交易日收盘成交；盈利减仓执行时仍要求净盈利不低于 {sell_profit_target:g}%，否则取消卖单；买入也只在目标仓位高于当前仓位时执行。单边费用 {fee:g}%；现金无利息；不使用杠杆；用指数价格，不含分红，也不考虑 ETF 跟踪误差。</p>
             <p><b>K 参数：</b>本页宽基使用 c1={c1:.1f}，原全局参数 c1={baseline_c1:.1f}。过去一年 K 触顶暂停天数从 {pause_old}/{lookback} 降到 {pause_new}/{lookback}；这增加了加仓机会，也增加了风险暴露。</p>
-            <p><b>全历史连续执行</b>（{html.escape(str(bt.get("full_start_date", "")))} 至 {html.escape(str(bt.get("full_end_date", "")))}）：累计收益 <b class="{full_return_class}">{full_return_text}</b>，最大回撤 <b class="{full_mdd_class}">{full_mdd_text}</b>，平均仓位 {full_avg_exposure:.1f}%。</p>
+            <p><b>全历史连续执行</b>（{html.escape(str(bt.get("full_start_date", "")))} 至 {html.escape(str(bt.get("full_end_date", "")))}）：累计收益 <b class="{full_return_class}">{full_return_text}</b>，最大回撤 <b class="{full_mdd_class}">{full_mdd_text}</b>，平均仓位 {full_avg_exposure:.1f}%；均线退出 {full_trend_exit_count} 次，其中亏损卖出 {full_trend_loss_sell_count} 次。</p>
+            {candidate_table}
+            {history_table}
             {rolling_html}
             {('<p class="benchmark-note">历史自然年策略收益（连续执行，非每年重新起步；带 * 为年内数据）：</p><div class="backtest-years">' + annual_html + "</div>") if annual_html else ""}
-            <p class="benchmark-note"><b>口径限制：</b>这套模型的原始规则只规定仓位区间，不规定“分批”的具体金额；上述“盈利才减回 x1×w0”是为了得到可复算利润而固定的假设。若改用其他盈利阈值、清仓/固定股数卖出、不同初始仓位或成交时点，结果会变化。回测不是实盘，不是收益承诺。</p>
+            <p class="benchmark-note"><b>口径限制：</b>这套模型的原始规则只规定仓位区间，不规定“分批”的具体金额；40日均线退出、每天用最近40日重选仓位上限、均线退出可能亏损卖出，都是为了得到可复算结果而加入的假设。若改用其他均线窗口、重选窗口、候选上限、切换缓冲、盈利阈值、清仓/固定股数卖出、不同初始仓位或成交时点，结果会变化。回测不是实盘，不是收益承诺。</p>
           </div>
         </details>
       </section>
@@ -1901,12 +2029,39 @@ def render_benchmark_strategy_note(broad: dict[str, Any]) -> str:
     except (KeyError, TypeError, ValueError):
         return ""
     max_position = float(bt.get("max_position", 1.0)) * 100.0
+    configured_max_position = (
+        float(bt.get("configured_max_position", bt.get("max_position", 1.0))) * 100.0
+    )
     profit_target = float(bt.get("sell_profit_target", 0.10)) * 100.0
     k_cap = float(bt.get("k_cap", 1.0 / 3.0))
     k_cap_text = "1/3" if abs(k_cap - 1.0 / 3.0) < 1e-6 else f"{k_cap:.3f}"
+    dynamic = bt.get("dynamic_max_position") or {}
+    dynamic_caps = [float(value) for value in dynamic.get("candidates_pct", [])]
+    cap_span_text = (
+        f"{min(dynamic_caps):g}%–{max(dynamic_caps):g}%"
+        if dynamic_caps
+        else f"{configured_max_position:g}%"
+    )
+    ma_days = int(bt.get("trend_ma_days", 0) or 0)
+    above_ma = bt.get("above_trend_ma")
+    latest_ma = bt.get("trend_ma_latest")
+    latest_close = bt.get("latest_close")
+    ma_text = f"{float(latest_ma):,.2f}" if latest_ma is not None else "—"
+    close_text = f"{float(latest_close):,.2f}" if latest_close is not None else "—"
+    if above_ma is True:
+        ma_state_text = "站上均线，允许按 K 规则买入"
+    elif above_ma is False:
+        ma_state_text = "低于均线，当前按策略应持有现金"
+    else:
+        ma_state_text = "均线数据不足"
     effective_limit = min(x1 * w0_demo, max_position)
     paused = bool(position.get("k_paused"))
-    if paused:
+    if above_ma is False:
+        signal_text = (
+            f"当前收盘 {close_text} 低于 {ma_days} 日均线 {ma_text}，"
+            "策略处于清仓状态；重新站上均线后才允许买入。"
+        )
+    elif paused:
         signal_text = (
             f'当前 k_raw={k_raw:.3f}，达到暂停线，暂停加仓；'
             "若后续已有持仓盈利达标且高于有效上限，仍按规则减仓。"
@@ -1925,10 +2080,10 @@ def render_benchmark_strategy_note(broad: dict[str, Any]) -> str:
             )
     return f"""
       <div class="strategy-cap-note" id="strategy-guide">
-        <p><b>本页策略参数：</b>最大仓位上限 <b>{max_position:g}%</b>；卖出要求净盈利 ≥ <b>{profit_target:g}%</b>；加仓暂停线 <b>k ≥ {k_cap_text}</b>。</p>
-        <p><b>加仓看：</b>k &lt; {k_cap_text} 且当前仓位低于有效上限；有效上限 = min(x1×w0, 最大仓位上限)。按默认 w0={w0_demo:g}%，当前有效上限为 <b>{effective_limit:.2f}%</b>。{html.escape(signal_text)}</p>
-        <p><b>减仓看：</b>持仓净盈利达到 {profit_target:g}%（当前价 ÷ 平均成本 − 1）且当前仓位高于有效上限，才减回有效上限。每次金额 = 仓位差 × 总资金；不是固定每次扣多少点。</p>
-        <p>上方红绿灯仍是原始 K/x 区间；本策略还要受最大仓位上限和净盈利条件约束，x2 不单独触发卖出。</p>
+        <p><b>本页策略参数：</b>动态上限 <b>{cap_span_text}</b>（当前 <b>{max_position:g}%</b>，每天按最近 {int(dynamic.get("lookback_days", 40) or 40)} 个交易日重选）；{ma_days} 日均线过滤；净盈利 ≥ <b>{profit_target:g}%</b> 才做盈利减仓；加仓暂停线 <b>k ≥ {k_cap_text}</b>。</p>
+        <p><b>加仓看：</b>先看均线：<b>{ma_state_text}</b>（收盘 {close_text} / {ma_days}日均线 {ma_text}）。只有站上均线、k &lt; {k_cap_text} 且当前仓位低于有效上限时才加仓；有效上限 = min(x1×w0, 当前动态上限 {max_position:g}%)。按默认 w0={w0_demo:g}%，当前有效上限为 <b>{effective_limit:.2f}%</b>。{html.escape(signal_text)}</p>
+        <p><b>减仓看：</b>收盘跌破 {ma_days} 日均线时，策略要求下一交易日收盘清仓，这一步可能亏损卖出；其余情况只有净盈利达到 {profit_target:g}%（当前价 ÷ 平均成本 − 1）且仓位高于有效上限，才减回有效上限。每次金额 = 仓位差 × 总资金。</p>
+        <p>每天收盘后会用最近 {int(dynamic.get("lookback_days", 40) or 40)} 个交易日重新比较候选上限，再决定第二天的动态上限；页面回测卡里有重选依据和最近 10 个交易日记录。x2 不单独触发卖出。</p>
       </div>
     """
 
