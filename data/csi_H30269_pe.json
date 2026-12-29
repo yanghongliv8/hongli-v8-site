@@ -19909,6 +19909,12 @@
       "indexName": "红利低波",
       "indexNameEn": "CSI Dividend Low Volatility",
       "peg": 8.54
+    },
+    {
+      "tradeDate": "20261229",
+      "indexName": "红利低波",
+      "indexNameEn": "CSI Dividend Low Volatility",
+      "peg": 8.57
     }
   ],
   "success": true

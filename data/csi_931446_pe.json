@@ -10531,6 +10531,12 @@
       "indexName": "东证红利低波",
       "indexNameEn": "DFH Dividend Low Volatility",
       "peg": 9.26
+    },
+    {
+      "tradeDate": "20261229",
+      "indexName": "东证红利低波",
+      "indexNameEn": "DFH Dividend Low Volatility",
+      "peg": 9.3
     }
   ],
   "success": true

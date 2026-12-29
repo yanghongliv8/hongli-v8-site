@@ -52453,6 +52453,24 @@
       "tradingValue": 2030.0,
       "consNumber": 500.0,
       "peg": 20.83
+    },
+    {
+      "tradeDate": "20261229",
+      "indexCode": "000905",
+      "indexNameCnAll": "中证小盘500指数",
+      "indexNameCn": "中证500",
+      "indexNameEnAll": "CSI Smallcap 500 Index",
+      "indexNameEn": "CSI 500",
+      "open": 6314.06,
+      "high": 6355.47,
+      "low": 6256.09,
+      "close": 6316.01,
+      "change": 4.05,
+      "changePct": 0.06,
+      "tradingVol": 11811054700.0,
+      "tradingValue": 1934.22,
+      "consNumber": 500.0,
+      "peg": 20.82
     }
   ],
   "success": true

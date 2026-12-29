@@ -52453,6 +52453,24 @@
       "tradingValue": 295.87,
       "consNumber": 50.0,
       "peg": 8.54
+    },
+    {
+      "tradeDate": "20261229",
+      "indexCode": "H30269",
+      "indexNameCnAll": "中证红利低波动指数",
+      "indexNameCn": "红利低波",
+      "indexNameEnAll": "CSI Dividend Low Volatility Index",
+      "indexNameEn": "CSI Dividend Low Volatility",
+      "open": 11420.35,
+      "high": 11512.23,
+      "low": 11353.62,
+      "close": 11477.03,
+      "change": 44.03,
+      "changePct": 0.39,
+      "tradingVol": 3275178999.0,
+      "tradingValue": 343.82,
+      "consNumber": 50.0,
+      "peg": 8.57
     }
   ],
   "success": true
