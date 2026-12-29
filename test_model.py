@@ -426,7 +426,7 @@ class AnchorTests(unittest.TestCase):
             ["000905", "000852", "932000"],
         )
         for item in broad:
-            expected_cap = {"000905": 0.65, "000852": 0.35, "932000": 0.75}[
+            expected_cap = {"000905": 0.30, "000852": 0.30, "932000": 0.30}[
                 item["code"]
             ]
             self.assertGreater(len(item["history"]), 200)
@@ -495,7 +495,7 @@ class AnchorTests(unittest.TestCase):
         )
         self.assertEqual(
             self.config["position_model"]["max_position_pct_by_code"],
-            {"000905": 65.0, "000852": 35.0, "932000": 75.0},
+            {"000905": 30.0, "000852": 30.0, "932000": 30.0},
         )
         self.assertEqual(compare_page.count('<td class="index-cell">'), 9)
         self.assertEqual(compare_page.count('<article class="m-cmp-card">'), 9)

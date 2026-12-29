@@ -1913,10 +1913,16 @@ def render_benchmark_strategy_note(broad: dict[str, Any]) -> str:
         )
     else:
         add_room = max(0.0, effective_limit - w_demo)
-        signal_text = (
-            f'当前 k_raw={k_raw:.3f}，未触发暂停；按默认 {w_demo:g}% 仓位，'
-            f'最多可加到有效上限（差额约 {add_room:.2f}% 总资金）。'
-        )
+        if add_room <= 0.005:
+            signal_text = (
+                f"当前 k_raw={k_raw:.3f}，未触发暂停；按默认 {w_demo:g}% 仓位已在上限，"
+                "默认情景下不需要加仓（实际仓位低于上限时再补到上限）。"
+            )
+        else:
+            signal_text = (
+                f'当前 k_raw={k_raw:.3f}，未触发暂停；按默认 {w_demo:g}% 仓位，'
+                f'最多可加到有效上限（差额约 {add_room:.2f}% 总资金）。'
+            )
     return f"""
       <div class="strategy-cap-note" id="strategy-guide">
         <p><b>本页策略参数：</b>最大仓位上限 <b>{max_position:g}%</b>；卖出要求净盈利 ≥ <b>{profit_target:g}%</b>；加仓暂停线 <b>k ≥ {k_cap_text}</b>。</p>
