@@ -19630,14 +19630,14 @@
     },
     {
       "date": "2026-12-30",
-      "score": 43.14,
-      "valuation_pct": 9.42,
-      "macro_pct": 45.13,
+      "score": 42.83,
+      "valuation_pct": 8.48,
+      "macro_pct": 45.53,
       "technical_pct": 25.65,
-      "overall_pct": 16.62,
+      "overall_pct": 14.62,
       "log_return": 1.52
     }
   ],
-  "generated_at": "2026-12-30 17:41",
+  "generated_at": "2026-12-30 19:07",
   "latest_date": "2026-12-30"
 }
