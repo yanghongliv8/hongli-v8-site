@@ -52471,6 +52471,24 @@
       "tradingValue": 2446.47,
       "consNumber": 1000.0,
       "peg": 24.01
+    },
+    {
+      "tradeDate": "20261230",
+      "indexCode": "000852",
+      "indexNameCnAll": "中证1000指数",
+      "indexNameCn": "中证1000",
+      "indexNameEnAll": "CSI 1000 Index",
+      "indexNameEn": "CSI 1000",
+      "open": 5909.95,
+      "high": 5962.99,
+      "low": 5808.89,
+      "close": 5879.39,
+      "change": -54.34,
+      "changePct": -0.92,
+      "tradingVol": 20696945100.0,
+      "tradingValue": 2691.65,
+      "consNumber": 1000.0,
+      "peg": null
     }
   ],
   "success": true
