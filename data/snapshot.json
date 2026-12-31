@@ -211260,7 +211260,7 @@
           "log_return": -0.005104813202038642
         },
         "latest": {
-          "score": 55.38651051967851,
+          "score": 55.386510519678495,
           "valuation_pct": 0.24924184397163124,
           "macro_pct": 0.6755780141843972,
           "technical_pct": 0.3569304964539007,
@@ -211370,7 +211370,7 @@
             }
           },
           "method": "anchored-damped+fixed-offset",
-          "model_total_raw": 88.402896006167,
+          "model_total_raw": 88.40289600616697,
           "model_p_raw": {
             "valuation": 0.4046985815602837,
             "macro": 0.4348404255319149,
@@ -211378,7 +211378,7 @@
             "overall": 0.7495567375886525
           },
           "baseline_values": {
-            "score": 39.83942546672235,
+            "score": 39.83942546672234,
             "valuation_pct": 0.029832624113475197,
             "macro_pct": 0.07099078014184397,
             "technical_pct": 0.3847751773049645,
@@ -225614,9 +225614,13 @@
   "fetch": {
     "offline": false,
     "total": 26,
-    "used_cache": [],
-    "live": 26,
-    "fetched_at": "2026-12-31 20:43"
+    "used_cache": [
+      "kline_511260",
+      "kline_515100",
+      "kline_usdcnh"
+    ],
+    "live": 23,
+    "fetched_at": "2026-12-31 21:50"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -225637,5 +225641,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2026-12-31 20:43"
+  "generated_at": "2026-12-31 21:50"
 }
