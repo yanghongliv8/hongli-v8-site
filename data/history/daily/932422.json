@@ -1324,7 +1324,7 @@
     },
     {
       "date": "2026-12-31",
-      "score": 37.86,
+      "score": 37.87,
       "valuation_pct": 66.18,
       "macro_pct": 81.2,
       "technical_pct": 47.77,
@@ -1332,6 +1332,6 @@
       "log_return": -0.44
     }
   ],
-  "generated_at": "2026-12-31 19:08",
+  "generated_at": "2026-12-31 20:43",
   "latest_date": "2026-12-31"
 }
