@@ -23113,6 +23113,12 @@
       "indexName": "沪深300",
       "indexNameEn": "CSI 300",
       "peg": 13.24
+    },
+    {
+      "tradeDate": "20261231",
+      "indexName": "沪深300",
+      "indexNameEn": "CSI 300",
+      "peg": 13.3
     }
   ],
   "success": true

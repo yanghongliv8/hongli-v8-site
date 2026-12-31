@@ -52471,6 +52471,24 @@
       "tradingValue": 3600.95,
       "consNumber": 300.0,
       "peg": 13.24
+    },
+    {
+      "tradeDate": "20261231",
+      "indexCode": "000300",
+      "indexNameCnAll": "沪深300指数",
+      "indexNameCn": "沪深300",
+      "indexNameEnAll": "CSI 300 Index",
+      "indexNameEn": "CSI 300",
+      "open": 3944.17,
+      "high": 3991.66,
+      "low": 3943.57,
+      "close": 3985.8,
+      "change": 35.28,
+      "changePct": 0.89,
+      "tradingVol": 18694372800.0,
+      "tradingValue": 3847.9,
+      "consNumber": 300.0,
+      "peg": 13.3
     }
   ],
   "success": true

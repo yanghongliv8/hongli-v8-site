@@ -23101,6 +23101,12 @@
       "indexName": "红利指数",
       "indexNameEn": "SSE Dividend",
       "peg": 9.63
+    },
+    {
+      "tradeDate": "20261231",
+      "indexName": "红利指数",
+      "indexNameEn": "SSE Dividend",
+      "peg": 9.53
     }
   ],
   "success": true
