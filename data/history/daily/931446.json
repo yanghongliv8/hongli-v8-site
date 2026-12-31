@@ -12187,14 +12187,14 @@
     },
     {
       "date": "2026-12-30",
-      "score": 34.62,
+      "score": 34.61,
       "valuation_pct": 0.89,
-      "macro_pct": 26.06,
+      "macro_pct": 25.93,
       "technical_pct": 43.38,
-      "overall_pct": 4.48,
+      "overall_pct": 4.46,
       "log_return": 1.11
     }
   ],
-  "generated_at": "2026-12-30 20:41",
+  "generated_at": "2026-12-31 17:44",
   "latest_date": "2026-12-30"
 }
