@@ -2152,14 +2152,14 @@
     },
     {
       "date": "2026-12-31",
-      "score": 71.22,
+      "score": 71.23,
       "valuation_pct": 20.08,
-      "macro_pct": 38.09,
+      "macro_pct": 38.2,
       "technical_pct": 65.96,
       "overall_pct": 42.92,
       "log_return": 0.84
     }
   ],
-  "generated_at": "2026-12-31 20:43",
+  "generated_at": "2026-12-31 22:39",
   "latest_date": "2026-12-31"
 }
