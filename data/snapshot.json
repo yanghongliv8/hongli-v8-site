@@ -225614,13 +225614,9 @@
   "fetch": {
     "offline": false,
     "total": 26,
-    "used_cache": [
-      "kline_511260",
-      "kline_515100",
-      "kline_usdcnh"
-    ],
-    "live": 23,
-    "fetched_at": "2027-01-01 20:50"
+    "used_cache": [],
+    "live": 26,
+    "fetched_at": "2027-01-01 21:56"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -225641,5 +225637,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2027-01-01 20:50"
+  "generated_at": "2027-01-01 21:56"
 }
