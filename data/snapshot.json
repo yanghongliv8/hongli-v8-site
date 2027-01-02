@@ -225620,7 +225620,7 @@
       "kline_usdcnh"
     ],
     "live": 23,
-    "fetched_at": "2027-01-02 21:37"
+    "fetched_at": "2027-01-02 22:24"
   },
   "capture_kind": "close",
   "intraday": null,
@@ -225641,5 +225641,5 @@
     "overall_pct": 74.71,
     "sample_count": 1128
   },
-  "generated_at": "2027-01-02 21:37"
+  "generated_at": "2027-01-02 22:24"
 }
